@@ -1056,28 +1056,9 @@ select:focus {
 .qs14-type { clip-path: inset(0 100% 0 0); animation: qs14-type 1.2s steps(16) both; }
 @keyframes qs14-type { to { clip-path: inset(0 0 0 0); } }
 
-/* the segmented control's selected fill landing after the fields are typed */
+/* a value the booking filled in, fading into its form row */
 .qs14-fade { animation: qs14-fade 0.45s ease both; }
 @keyframes qs14-fade { from { opacity: 0; } to { opacity: 1; } }
-
-/* the ticket feeding up out of the printer slot. Stepped rather than smooth:
-   a thermal printer advances paper in bursts, and the stutter is what makes it
-   read as printing rather than sliding. Clipped by its overflow-hidden mask. */
-.qs14-feed { animation: qs14-feed 1.6s linear both; }
-@keyframes qs14-feed {
-  0%   { transform: translateY(100%); }
-  18%  { transform: translateY(74%); }
-  34%  { transform: translateY(62%); }
-  52%  { transform: translateY(38%); }
-  72%  { transform: translateY(16%); }
-  100% { transform: translateY(0); }
-}
-/* printer chassis buzzing while it feeds */
-.qs14-print { animation: qs14-print 0.16s linear infinite; }
-@keyframes qs14-print { 0%, 100% { transform: translateY(-0.06cqw); } 50% { transform: translateY(0.06cqw); } }
-/* printer status LED */
-.qs14-led { animation: qs14-led 0.55s steps(1) infinite; }
-@keyframes qs14-led { 0%, 50% { opacity: 1; } 50.01%, 100% { opacity: 0.25; } }
 
 /* the feature phone jolting as an SMS lands */
 .qs14-buzz { animation: qs14-buzz 0.5s ease-in-out; }
@@ -1096,8 +1077,8 @@ select:focus {
 @media (prefers-reduced-motion: reduce) {
   .qs14-type { animation: none !important; clip-path: none !important; }
   .qs14-fade { animation: none !important; opacity: 1 !important; }
-  .qs14-feed, .qs14-truck { animation: none !important; transform: none !important; }
-  .qs14-print, .qs14-led, .qs14-buzz { animation: none !important; }
+  .qs14-truck { animation: none !important; transform: none !important; }
+  .qs14-buzz { animation: none !important; }
 }
 
 /* ---- Automatic Location Detection (feature 12): geofence draw + on-device test ----

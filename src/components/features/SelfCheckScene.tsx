@@ -7,32 +7,34 @@ import { DRIVER_POOLS } from "./driverPools";
 import { TruckArt, TruckDefs } from "./TruckArt";
 import { FlagRO, FlagGB, FlagDE, FlagPL, FlagHU, FlagBG, FlagFR, FlagNL } from "@/components/icons/flags";
 
-// QRGo Self (feature 14) — an ANNOUNCED, not-yet-built counter kiosk. The scene
-// stages the whole flow the page argues for, left to right on one office
-// counter: a tablet on a stand runs the same check-in form the driver app uses,
-// a receipt printer beside it prints his ticket, and a plain feature phone —
-// the entire point of the feature — receives the SMS code and, later, the ramp.
-// The window above the counter looks onto the yard, so the loop closes where the
-// driver actually goes. Client player (8 staged steps, crossfaded tablet
-// screens); a fully-populated static frame on reduced-motion.
+// QRGo Self (feature 14): the counter tablet as Logistiq's apps/driver-self ships it.
+// Left to right on one office counter: a tablet on a stand, locked in the check-in
+// app, and the driver's plain feature phone, the whole point of the feature. The
+// tablet runs the real flow: "Touch here to check in", the booking found by its
+// code, the form filled from it, "Is this your number?", then "Check-in registered"
+// with the check-in code in large type; the same code lands on the handset by SMS
+// (apps/dashboard/app/api/kiosk/checkin/route.ts, step 6), and later the ramp. No
+// printer and no SMS code to type: the product has neither. The window above the
+// counter looks onto the yard, so the loop closes where the driver actually goes.
+// Client player (7 staged steps, crossfaded tablet screens); a fully-populated
+// static frame on reduced-motion. Every word on the glass is the tablet's own
+// (kiosk_strings.dart), in the page's language.
 //
-// Deliberately NOT labelled: the name / truck / type fields carry no caption
-// text because the copy block only authors `uiPhone` as a field label. They read
-// from their icon + their real typed value (the driver's own name and plate),
-// which is both legible at tablet scale and honest about the real form's shape:
-// Driver Full Name / Phone Number / Truck Number / Unloading·Loading·Both.
+// The name / truck rows carry no caption: they read from their icon and their
+// real value (the driver's own name and plate), which the booking fills in.
 
 // Step machine — one dwell per stage of the story. STATIC is the reduced-motion
 // frame and deliberately sorts last, so every `step >= X` reveal below lights up
 // for it without a special case; only the handful of "this stage only" states
 // (which screen is up, the truck, the spotlight) test it explicitly.
-const REFERENCE = "DL-2026-4471";
-const S = { COUNTER: 0, FORM: 1, PHONE: 2, CODE: 3, VERIFY: 4, TICKET: 5, SMS: 6, RAMP: 7, STATIC: 8 } as const;
-const DWELL = [2600, 4600, 3000, 4000, 2200, 4400, 3000, 3400]; // ≈ 27s loop
+const S = { HOME: 0, LOOKUP: 1, FORM: 2, CONFIRM: 3, DONE: 4, SMS: 5, RAMP: 6, STATIC: 7 } as const;
+const DWELL = [2600, 3800, 4000, 3000, 4400, 3000, 3400]; // ≈ 24s loop
 
-// the ticket's check-in reference + the code that lands on the feature phone
-const CHECKIN_ID = "a3f8c1d2";
-const SMS_CODE = "418902";
+// The booking's code as people see it (the dashboard's BookingCodeChip: 7KM 4XPQ, the
+// example the database never mints) and the check-in's code (CI-YYMMDD-NNNN, migration
+// 173's next_checkin_reference_code), both fixed literals: SSR-deterministic.
+const BOOKING_CODE = "7KM 4XPQ";
+const CHECKIN_CODE = "CI-261128-0042";
 
 // The number the driver types is locale-matched, like his name and plate: a
 // German page must not show a Romanian mobile. Numerals are literals (all are
@@ -51,43 +53,12 @@ const PHONES: Record<Locale, { flag: typeof FlagRO; dial: string; num: string }>
 const HDR = "linear-gradient(to right, #2563eb, #1d4ed8)";
 
 const UserIc = <><circle cx="12" cy="8" r="3.4" /><path d="M5 21a7 7 0 0 1 14 0" /></>;
-const BarcodeIc = <path d="M4 5v14M7 5v14M10 5v10M13 5v14M16 5v10M20 5v14" />;
 const TruckIc = <><path d="M1 6h13v8H1zM14 9h4l3 3v2h-7z" /><circle cx="5" cy="17" r="1.6" /><circle cx="18" cy="17" r="1.6" /></>;
 const PhoneIc = <path d="M5 4h4l2 5-3 2a12 12 0 0 0 5 5l2-3 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z" />;
 const MailIc = <><rect x="2" y="5" width="20" height="14" rx="2" /><path d="M2.5 6.5 12 13l9.5-6.5" /></>;
 const CheckIc = <path d="M4 12.5l5 5L20 6.5" />;
-const KeyIc = <><rect x="3" y="11" width="18" height="10" rx="2" /><path d="M7 11V7a5 5 0 0 1 10 0v4" /></>;
-const PrinterIc = <><path d="M6 9V3h12v6" /><rect x="2" y="9" width="20" height="8" rx="2" /><path d="M6 14h12v7H6z" /></>;
-
-// A plausible, deterministic QR for the printed ticket — the real product
-// renders a QRCodeSVG of the check-in id. Module scope + an LCG seed so the
-// pattern is stable across renders (Math.random here would break hydration).
-const QR_CELLS: [number, number][] = (() => {
-  const N = 21, out: [number, number][] = [];
-  const finder = (x: number, y: number) => (x < 8 && y < 8) || (x >= N - 8 && y < 8) || (x < 8 && y >= N - 8);
-  let s = 14071450;
-  for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
-    s = (s * 1103515245 + 12345) & 0x7fffffff;
-    if (finder(x, y)) continue;
-    if ((s >>> 16) % 100 < 45) out.push([x, y]);
-  }
-  return out;
-})();
-function QRBlock() {
-  return (
-    <svg viewBox="0 0 21 21" className="w-full h-full" shapeRendering="crispEdges">
-      <rect width="21" height="21" fill="#fff" />
-      {QR_CELLS.map(([x, y], i) => <rect key={i} x={x} y={y} width="1" height="1" fill="#1f2937" />)}
-      {([[0, 0], [14, 0], [0, 14]] as const).map(([x, y], i) => (
-        <g key={i} fill="#1f2937">
-          <rect x={x} y={y} width="7" height="7" />
-          <rect x={x + 1} y={y + 1} width="5" height="5" fill="#fff" />
-          <rect x={x + 2} y={y + 2} width="3" height="3" />
-        </g>
-      ))}
-    </svg>
-  );
-}
+const HeadsetIc = <><path d="M4 14v-2a8 8 0 0 1 16 0v2" /><rect x="3" y="14" width="4" height="6" rx="1.5" /><rect x="17" y="14" width="4" height="6" rx="1.5" /></>;
+const TouchIc = <><path d="M9 11V5.5a1.5 1.5 0 0 1 3 0V11" /><path d="M12 10.5a1.5 1.5 0 0 1 3 0V12a1.5 1.5 0 0 1 3 0v3a6 6 0 0 1-6 6h-1a6 6 0 0 1-5-2.7L3.5 14a1.5 1.5 0 0 1 2.4-1.8L9 15" /></>;
 
 // the official QRGo mark on a white tile — same treatment as the other scenes
 function QLogo({ s }: { s: string }) {
@@ -101,16 +72,17 @@ function Ic({ d, cls, w = "1.9" }: { d: ReactNode; cls: string; w?: string }) {
   return <svg viewBox="0 0 24 24" className={cls} fill="none" stroke="currentColor" strokeWidth={w} strokeLinecap="round" strokeLinejoin="round">{d}</svg>;
 }
 
-// One reused form row: the icon says what it is, the typed value proves it.
-// `on` mounts the value, which is what fires its type-in animation exactly once.
-function FormRow({ icon, value, on, delay, mono }: { icon: ReactNode; value: string; on: boolean; delay: string; mono?: boolean }) {
+// One reused form row: the icon says what it is, the value proves it. `on` mounts
+// the value, which fires its animation exactly once: typed in, or (`filled`) faded in
+// as the booking's details land in the form.
+function FormRow({ icon, value, on, delay, mono, filled }: { icon: ReactNode; value: string; on: boolean; delay: string; mono?: boolean; filled?: boolean }) {
   return (
     <span className={`rounded-[0.8cqw] border bg-[#0b1219] px-[1.2cqw] py-[0.95cqw] flex items-center gap-[1cqw] min-w-0 transition-colors duration-300 ${on ? "border-slate-600" : "border-slate-700/60"}`}>
       <Ic d={icon} cls="w-[2cqw] h-[2cqw] text-blue-400 shrink-0" />
       {/* the name is the longest value the row ever holds (up to ~14 chars across
           the pools), so it runs a step smaller than the short mono plate */}
       {on
-        ? <span className={`qs14-type text-slate-100 truncate ${mono ? "font-mono font-bold tracking-wide text-[1.5cqw]" : "font-medium text-[1.4cqw]"}`} style={{ animationDelay: delay }}>{value}</span>
+        ? <span className={`${filled ? "qs14-fade" : "qs14-type"} text-slate-100 truncate ${mono ? "font-mono font-bold tracking-wide text-[1.5cqw]" : "font-medium text-[1.4cqw]"}`} style={{ animationDelay: delay }}>{value}</span>
         : <span className="h-[0.9cqw] w-[45%] rounded-full bg-slate-700/70" />}
     </span>
   );
@@ -140,7 +112,7 @@ function FeaturePhone({ screen, codeLabel, notify, buzzKey }: { screen: "idle" |
             {screen === "code" ? (
               <>
                 <span className="text-[0.95cqw] text-slate-400 leading-none truncate max-w-full">{codeLabel}</span>
-                <span className="text-[2.1cqw] font-mono font-bold text-white tracking-[0.15em] leading-none">{SMS_CODE}</span>
+                <span className="text-[1.02cqw] font-mono font-bold text-white leading-none whitespace-nowrap">{CHECKIN_CODE}</span>
               </>
             ) : (
               <span className="text-[1.15cqw] font-semibold text-white leading-tight">{notify}</span>
@@ -191,13 +163,13 @@ export function SelfCheckScene({ t, locale }: { t: Translations; locale: Locale 
   const ph = PHONES[locale];
   const Flag = ph.flag;
 
-  const [step, setStep] = useState<number>(S.COUNTER);
+  const [step, setStep] = useState<number>(S.HOME);
   const rootRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Static frame: the tablet parks on the confirmed form (so uiForm, uiPhone,
-    // uiSmsCode and uiVerify all stay readable) while the ticket, the SMS and the
-    // parked truck are all forced on — one frame that still tells the whole story.
+    // Static frame: the tablet parks on its closing screen (the check-in code in
+    // large type) while the handset shows the ramp and the truck stands at it —
+    // one frame that still tells the whole story.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setStep(S.STATIC); return; }
     let cancelled = false, visible = true;
@@ -216,12 +188,15 @@ export function SelfCheckScene({ t, locale }: { t: Translations; locale: Locale 
     return () => { cancelled = true; io.disconnect(); };
   }, []);
 
-  // which tablet screen is up, and what each prop on the counter is doing
+  // which tablet screen is up, and what the handset and the yard are doing
   const reduced = step === S.STATIC;
-  const screen = reduced ? "form" : step === S.COUNTER ? "home" : step <= S.VERIFY ? "form" : "ticket";
-  const ticketOut = step >= S.TICKET;
-  const printing = step === S.TICKET;
-  const phoneScreen: "idle" | "code" | "notify" = step === S.CODE || step === S.VERIFY ? "code" : step >= S.SMS ? "notify" : "idle";
+  const screen = reduced ? "done"
+    : step === S.HOME ? "home"
+    : step === S.LOOKUP ? "lookup"
+    : step === S.FORM || step === S.CONFIRM ? "form"
+    : step === S.DONE ? "done" : "home";
+  const confirmUp = step === S.CONFIRM;
+  const phoneScreen: "idle" | "code" | "notify" = step === S.DONE ? "code" : step >= S.SMS ? "notify" : "idle";
   const truckIn = reduced || step === S.RAMP;
   const rampLit = step >= S.SMS;
   // spotlight: the object the story is on stays lit, the rest step back a little
@@ -283,117 +258,109 @@ export function SelfCheckScene({ t, locale }: { t: Translations; locale: Locale 
         </div>
       </div>
 
-      {/* ---- the counter itself: tablet, printer, his own handset ---- */}
-      <div className="flex-1 min-h-0 flex items-end justify-center gap-[3cqw]">
+      {/* ---- the counter itself: the tablet and his own handset ---- */}
+      <div className="flex-1 min-h-0 flex items-end justify-center gap-[5cqw]">
         {/* ============ tablet on a stand ============ */}
-        <div className={`flex flex-col items-center shrink-0 transition-opacity duration-500 ${lit(step <= S.VERIFY)}`}>
-          <div className={`relative w-[42.5cqw] rounded-[2.2cqw] bg-gradient-to-b from-slate-600 via-slate-700 to-slate-800 shadow-2xl transition-shadow duration-500 ${ring(step <= S.VERIFY)}`} style={{ aspectRatio: "1.44 / 1" }}>
+        <div className={`flex flex-col items-center shrink-0 transition-opacity duration-500 ${lit(step <= S.DONE)}`}>
+          <div className={`relative w-[50cqw] rounded-[2.2cqw] bg-gradient-to-b from-slate-600 via-slate-700 to-slate-800 shadow-2xl transition-shadow duration-500 ${ring(step <= S.DONE)}`} style={{ aspectRatio: "1.6 / 1" }}>
             <span className="absolute inset-[0.7cqw] rounded-[1.7cqw] bg-black" />
             {/* front camera, on the long edge — this tablet lives in landscape */}
             <span className="absolute left-[1.1cqw] top-1/2 -translate-y-1/2 w-[0.45cqw] h-[0.45cqw] rounded-full bg-slate-800" />
-            <div className="absolute inset-[1.9cqw] rounded-[1.1cqw] overflow-hidden bg-[#0f1720]">
-              {/* ---- home: the branded QRGo Self attract screen ---- */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-[1.6cqw] transition-opacity duration-500" style={{ opacity: screen === "home" ? 1 : 0 }}>
-                <QLogo s="7cqw" />
-                <span className="text-white font-bold text-[3.2cqw]">{f.uiKiosk}</span>
-                <span className="relative mt-[0.6cqw] rounded-full px-[3.4cqw] py-[1.2cqw] text-white font-semibold text-[1.7cqw] shadow-lg" style={{ background: HDR }}>
-                  {f.uiForm}
-                  {/* the tap that starts it */}
-                  <span className="absolute inset-0 rounded-full border-[0.3cqw] border-blue-400/60 animate-ping" style={{ animationDuration: "2s" }} />
+            <div className="absolute inset-[1.9cqw] rounded-[1.1cqw] overflow-hidden bg-[#0f1720] flex flex-col">
+              {/* ---- the tablet's header, on every screen: the green Assistance
+                  button (an audio call to the operators on duty), the marks, the
+                  language ---- */}
+              <div className="flex items-center justify-between gap-[1cqw] px-[1.2cqw] py-[0.8cqw] shrink-0 border-b border-slate-800">
+                <span className="inline-flex items-center gap-[0.6cqw] rounded-full bg-green-600 px-[1.1cqw] py-[0.45cqw] text-white font-semibold text-[1.15cqw] whitespace-nowrap">
+                  <Ic d={HeadsetIc} cls="w-[1.3cqw] h-[1.3cqw]" w="2.2" />{f.uiAssist}
+                </span>
+                <span className="flex items-center gap-[0.8cqw] min-w-0">
+                  <QLogo s="2.6cqw" />
+                  <span className="text-white font-bold text-[1.4cqw] truncate">{f.uiKiosk}</span>
+                </span>
+                <span className="inline-flex items-center gap-[0.5cqw] rounded-full border border-slate-600 px-[0.8cqw] py-[0.35cqw] text-slate-300 text-[1.05cqw] font-semibold uppercase">
+                  <Flag className="w-[1.6cqw] h-[1.2cqw] rounded-[0.15cqw]" />{locale}
                 </span>
               </div>
 
-              {/* ---- form: the same check-in form, laid out for landscape ---- */}
-              <div className="absolute inset-0 flex flex-col transition-opacity duration-500" style={{ opacity: screen === "form" ? 1 : 0 }}>
-                <div className="flex items-center gap-[1.2cqw] px-[1.4cqw] py-[0.9cqw] shrink-0" style={{ background: HDR }}>
-                  <QLogo s="3cqw" />
-                  <span className="flex flex-col leading-tight min-w-0">
-                    <span className="text-white font-bold text-[1.6cqw] truncate">{f.uiKiosk}</span>
-                    <span className="text-blue-100 text-[1.2cqw] truncate">{f.uiForm}</span>
+              <div className="relative flex-1 min-h-0">
+                {/* ---- home: Welcome! · Touch here to check in ---- */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-[1.2cqw] transition-opacity duration-500" style={{ opacity: screen === "home" ? 1 : 0 }}>
+                  <span className="text-white font-bold text-[3.4cqw]">{f.uiWelcome}</span>
+                  <span className="relative inline-flex items-center gap-[0.8cqw] rounded-full px-[2.6cqw] py-[1.1cqw] text-white font-semibold text-[1.6cqw] shadow-lg max-w-[90%]" style={{ background: HDR }}>
+                    <Ic d={TouchIc} cls="w-[1.9cqw] h-[1.9cqw] shrink-0" w="2" />
+                    <span className="truncate">{f.uiTouch}</span>
+                    {/* the tap that starts it */}
+                    {screen === "home" && !reduced && <span className="absolute inset-0 rounded-full border-[0.3cqw] border-blue-400/60 animate-ping" style={{ animationDuration: "2s" }} />}
                   </span>
                 </div>
-                <div className="flex-1 min-h-0 grid grid-cols-2 gap-[1.5cqw] p-[1.2cqw]">
-                  {/* who + what he drives */}
-                  <div className="flex flex-col justify-between gap-[1cqw] min-w-0">
-                    <FormRow icon={UserIc} value={driver.name} on={step >= S.FORM} delay="0.35s" />
-                    <FormRow icon={TruckIc} value={driver.plate} on={step >= S.FORM} delay="1.9s" mono />
-                    {/* the reference he was given for this delivery — typed, not picked */}
-                    <span className="flex flex-col gap-[0.6cqw] min-w-0">
-                      <span className="flex items-center gap-[0.7cqw] text-[1.25cqw] font-semibold text-slate-400">
-                        <Ic d={BarcodeIc} cls="w-[1.4cqw] h-[1.4cqw] text-blue-400" />{f.uiReference}
-                      </span>
-                      <FormRow icon={BarcodeIc} value={REFERENCE} on={step >= S.FORM} delay="2.5s" mono />
-                    </span>
-                  </div>
 
-                  {/* his number, then the code that proves it */}
-                  <div className="flex flex-col justify-between gap-[1cqw] min-w-0">
-                    <span className="flex flex-col gap-[0.6cqw] min-w-0">
+                {/* ---- the booking, found by its code ---- */}
+                <div className="absolute inset-0 flex flex-col justify-center gap-[1.4cqw] px-[4cqw] transition-opacity duration-500" style={{ opacity: screen === "lookup" ? 1 : 0 }}>
+                  <span className="text-slate-400 text-[1.35cqw] font-semibold">{f.uiLookup}</span>
+                  <span className="rounded-[0.8cqw] border border-blue-500 bg-[#0b1219] px-[1.4cqw] py-[1.1cqw] flex items-center gap-[0.6cqw]">
+                    {step === S.LOOKUP
+                      ? <span className="qs14-type font-mono font-bold text-white text-[2.4cqw] tracking-[0.12em]" style={{ animationDelay: "0.3s" }}>{BOOKING_CODE}</span>
+                      : <span className="h-[1.2cqw] w-[30%] rounded-full bg-slate-700/70" />}
+                    {step === S.LOOKUP && <span className="ch-caret w-[0.16cqw] h-[2.2cqw] bg-blue-400 shrink-0" />}
+                  </span>
+                  <span className="min-h-[3.6cqw]">
+                    {step === S.LOOKUP && (
+                      <span className="flex items-center gap-[0.8cqw] rounded-[0.8cqw] bg-green-500/15 border border-green-500/50 text-green-300 px-[1.2cqw] py-[0.8cqw] text-[1.3cqw] font-semibold" style={{ animation: "chpop 0.4s ease both", animationDelay: "1.9s" }}>
+                        <Ic d={CheckIc} cls="w-[1.6cqw] h-[1.6cqw] shrink-0" w="2.6" />{f.uiFound}
+                      </span>
+                    )}
+                  </span>
+                </div>
+
+                {/* ---- the form, filled from the booking; his phone typed ---- */}
+                <div className="absolute inset-0 flex flex-col transition-opacity duration-500" style={{ opacity: screen === "form" ? 1 : 0 }}>
+                  <span className="px-[1.6cqw] pt-[1cqw] text-slate-400 text-[1.25cqw] font-semibold">{f.uiForm}</span>
+                  <div className="flex-1 min-h-0 grid grid-cols-2 gap-[1.5cqw] p-[1.2cqw] content-start">
+                    <FormRow icon={UserIc} value={driver.name} on={step >= S.FORM} delay="0.2s" filled />
+                    <FormRow icon={TruckIc} value={driver.plate} on={step >= S.FORM} delay="0.5s" mono filled />
+                    <span className="col-span-2 flex flex-col gap-[0.6cqw] min-w-0">
                       <span className="flex items-center gap-[0.7cqw] text-[1.25cqw] font-semibold text-slate-400">
                         <Ic d={PhoneIc} cls="w-[1.4cqw] h-[1.4cqw] text-blue-400" />{f.uiPhone}
                       </span>
-                      {/* every locale's number has to fit here unclipped — the
-                          longest is de (+49 151 2345 6789) — hence the small
-                          mono type and tight gaps rather than a truncation. */}
-                      <span className={`rounded-[0.8cqw] bg-[#0b1219] border px-[1cqw] py-[1cqw] flex items-center gap-[0.6cqw] min-w-0 transition-colors duration-300 ${step === S.PHONE ? "border-blue-500" : step > S.PHONE ? "border-slate-600" : "border-slate-700/60"}`}>
+                      <span className={`rounded-[0.8cqw] bg-[#0b1219] border px-[1cqw] py-[1cqw] flex items-center gap-[0.6cqw] min-w-0 transition-colors duration-300 ${step === S.FORM ? "border-blue-500" : "border-slate-600"}`}>
                         <Flag className="w-[1.9cqw] h-[1.4cqw] rounded-[0.2cqw] shrink-0" />
-                        <span className="text-slate-400 text-[1.1cqw] font-mono shrink-0">{ph.dial}</span>
-                        {step >= S.PHONE
-                          ? <span className="qs14-type text-slate-100 text-[1.1cqw] font-mono font-medium truncate" style={{ animationDelay: "0.3s" }}>{ph.num}</span>
-                          : <span className="h-[0.9cqw] w-[50%] rounded-full bg-slate-700/70" />}
-                        {step === S.PHONE && <span className="ch-caret w-[0.16cqw] h-[1.5cqw] bg-blue-400 shrink-0" />}
-                      </span>
-                    </span>
-
-                    <span className="flex flex-col gap-[0.6cqw] min-w-0">
-                      <span className={`flex items-center gap-[0.7cqw] text-[1.25cqw] font-semibold transition-colors duration-300 ${step >= S.CODE ? "text-slate-400" : "text-slate-600"}`}>
-                        <Ic d={KeyIc} cls={`w-[1.4cqw] h-[1.4cqw] ${step >= S.CODE ? "text-blue-400" : "text-slate-600"}`} />{f.uiSmsCode}
-                      </span>
-                      {/* 6 boxes, filling as he keys in what the handset shows */}
-                      <span className="grid grid-cols-6 gap-[0.6cqw]">
-                        {SMS_CODE.split("").map((d, i) => (
-                          <span key={i} className={`rounded-[0.6cqw] border bg-[#0b1219] py-[0.9cqw] text-center font-mono font-bold text-[1.6cqw] leading-none transition-colors duration-300 ${step >= S.CODE ? "border-slate-600 text-white" : "border-slate-700/60 text-transparent"}`}>
-                            {step >= S.CODE
-                              ? <span className="inline-block" style={{ animation: "chpop 0.3s ease both", animationDelay: `${0.9 + i * 0.18}s` }}>{d}</span>
-                              : "0"}
-                          </span>
-                        ))}
-                      </span>
-                    </span>
-
-                    {/* Confirm is on screen from the start but DEAD until the SMS
-                        code is in — that is the whole point of the step, and a
-                        button that only appears once it works teaches nothing.
-                        It enables at S.VERIFY, i.e. the moment the code lands. */}
-                    <span className="h-[3.6cqw] flex items-end shrink-0">
-                      <span
-                        aria-disabled={step < S.VERIFY}
-                        className={`w-full rounded-[0.8cqw] border py-[0.7cqw] flex items-center justify-center gap-[0.7cqw] text-[1.4cqw] font-bold transition-colors duration-300 ${
-                          step >= S.VERIFY
-                            ? "bg-green-500/15 border-green-500/50 text-green-300"
-                            : "bg-slate-800/60 border-slate-700 text-slate-600"
-                        }`}
-                        style={step >= S.VERIFY ? { animation: "chpop 0.4s ease both" } : undefined}
-                      >
-                        <Ic d={CheckIc} cls="w-[1.7cqw] h-[1.7cqw]" w="2.6" />
-                        {step >= S.VERIFY ? f.uiVerify : f.uiConfirm}
+                        <span className="text-slate-400 text-[1.3cqw] font-mono shrink-0">{ph.dial}</span>
+                        {step >= S.FORM
+                          ? <span className="qs14-type text-slate-100 text-[1.3cqw] font-mono font-medium truncate" style={{ animationDelay: "1.2s" }}>{ph.num}</span>
+                          : <span className="h-[0.9cqw] w-[40%] rounded-full bg-slate-700/70" />}
+                        {step === S.FORM && <span className="ch-caret w-[0.16cqw] h-[1.5cqw] bg-blue-400 shrink-0" />}
                       </span>
                     </span>
                   </div>
+                  {/* "Is this your number?" — a card that stands on its own over the
+                      form, centred, never darkening it (the tablet's KioskCardUp) */}
+                  {confirmUp && (
+                    <div className="absolute inset-0 flex items-center justify-center">
+                      <div className="w-[70%] rounded-[1.4cqw] border border-slate-600 bg-[#152030] shadow-2xl px-[2cqw] py-[1.6cqw] flex flex-col items-center gap-[1cqw]" style={{ animation: "chpop 0.35s ease both" }}>
+                        <span className="text-white font-bold text-[1.7cqw] text-center">{f.uiConfirmQ}</span>
+                        <span className="flex items-center gap-[0.7cqw]">
+                          <Flag className="w-[2.1cqw] h-[1.55cqw] rounded-[0.2cqw] shrink-0" />
+                          <span className="font-mono font-bold text-white text-[2cqw] whitespace-nowrap">{ph.dial} {ph.num}</span>
+                        </span>
+                        <span className="rounded-full bg-green-600 px-[3cqw] py-[0.7cqw] text-white font-bold text-[1.4cqw]" style={{ animation: "chpop 0.3s ease both", animationDelay: "1.4s" }}>{f.uiYes}</span>
+                      </div>
+                    </div>
+                  )}
                 </div>
-              </div>
 
-              {/* ---- done: the kiosk's closing screen while the ticket prints ---- */}
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-[1.2cqw] transition-opacity duration-500" style={{ opacity: screen === "ticket" ? 1 : 0 }}>
-                <span className="w-[7cqw] h-[7cqw] rounded-full bg-green-500/15 border-[0.35cqw] border-green-500/50 text-green-400 flex items-center justify-center">
-                  <Ic d={CheckIc} cls="w-[3.6cqw] h-[3.6cqw]" w="2.6" />
-                </span>
-                <span className="text-green-300 font-bold text-[2.4cqw]">{f.uiVerify}</span>
-                <span className="flex items-center gap-[1.4cqw] text-slate-400 text-[1.3cqw]">
-                  <span className="font-mono font-bold text-slate-200">{driver.plate}</span>
-                  <span className="w-px h-[1.4cqw] bg-slate-600" />
-                  <span className="font-mono">{CHECKIN_ID}</span>
-                </span>
+                {/* ---- done: Check-in registered, the code in large type ---- */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-[0.9cqw] transition-opacity duration-500" style={{ opacity: screen === "done" ? 1 : 0 }}>
+                  <span className="w-[5.6cqw] h-[5.6cqw] rounded-full bg-green-500/15 border-[0.35cqw] border-green-500/50 text-green-400 flex items-center justify-center">
+                    <Ic d={CheckIc} cls="w-[3cqw] h-[3cqw]" w="2.6" />
+                  </span>
+                  <span className="text-green-300 font-bold text-[2.2cqw]">{f.uiDone}</span>
+                  <span className="text-slate-400 text-[1.2cqw] font-semibold">{f.uiCodeLabel}</span>
+                  <span className="font-mono font-bold text-white text-[3cqw] tracking-wide whitespace-nowrap">{CHECKIN_CODE}</span>
+                  <span className="flex items-center gap-[0.6cqw] text-slate-400 text-[1.2cqw]">
+                    <Ic d={MailIc} cls="w-[1.4cqw] h-[1.4cqw] text-blue-400" />{f.uiSmsSent}
+                  </span>
+                </div>
               </div>
             </div>
           </div>
@@ -402,50 +369,9 @@ export function SelfCheckScene({ t, locale }: { t: Translations; locale: Locale 
           <span className="w-[16cqw] h-[1.6cqw] rounded-[0.8cqw] bg-gradient-to-b from-slate-600 to-slate-800 shadow-lg shrink-0" />
         </div>
 
-        {/* ============ receipt printer + the ticket he leaves with ============ */}
-        <div className={`w-[15cqw] shrink-0 flex flex-col items-center transition-opacity duration-500 ${lit(step >= S.TICKET)}`}>
-          {/* mask: the paper is clipped to everything above the slot */}
-          <div className="h-[17cqw] w-[12cqw] overflow-hidden flex items-end shrink-0">
-            {ticketOut && (
-              <div className="qs14-feed w-full">
-                {/* tear-off edge, first thing out of the slot */}
-                <svg viewBox="0 0 60 3" preserveAspectRatio="none" className="w-full h-[0.7cqw] block" fill="#f1f5f9">
-                  <path d="M0 3V1.2l3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2 3-1.2 3 1.2V3z" />
-                </svg>
-                <div className="bg-slate-100 px-[0.9cqw] pb-[0.9cqw] pt-[0.4cqw] flex flex-col items-center gap-[0.5cqw]">
-                  <span className="text-slate-900 font-bold text-[1.15cqw] uppercase tracking-[0.1em]">{f.uiTicket}</span>
-                  <span className="w-full border-t border-dashed border-slate-400" />
-                  <span className="w-[7.4cqw] h-[7.4cqw] block">
-                    <QRBlock />
-                  </span>
-                  <span className="text-slate-900 font-mono font-bold text-[1.3cqw] tracking-wide">{driver.plate}</span>
-                  {/* the reference he typed, printed under the plate */}
-                  <span className="text-slate-700 font-mono font-bold text-[1.05cqw] tracking-wide">{REFERENCE}</span>
-                  <span className="text-slate-500 font-mono text-[1cqw]">{CHECKIN_ID}</span>
-                  <svg viewBox="0 0 60 8" preserveAspectRatio="none" className="w-full h-[1.2cqw] block" fill="#0f172a">
-                    {[0, 3, 5, 9, 12, 14, 18, 22, 25, 27, 31, 35, 38, 42, 45, 47, 51, 54, 57].map((x, i) => (
-                      <rect key={i} x={x} y="0" width={i % 3 === 0 ? 1.6 : 0.8} height="8" />
-                    ))}
-                  </svg>
-                </div>
-              </div>
-            )}
-          </div>
-          {/* printer body */}
-          <div className={`relative w-full h-[8.5cqw] rounded-[1cqw] bg-gradient-to-b from-[#243040] to-[#1b2532] border border-slate-600 shadow-xl flex flex-col items-center justify-end gap-[0.7cqw] pb-[1cqw] shrink-0 ${printing ? "qs14-print" : ""} ${ring(step === S.TICKET)}`}>
-            {/* the slot the paper came out of */}
-            <span className="absolute top-[0.7cqw] inset-x-[1.2cqw] h-[0.7cqw] rounded-full bg-black/80 border border-slate-700 shadow-inner" />
-            <span className={`inline-flex items-center gap-[0.6cqw] rounded-full border px-[0.9cqw] py-[0.35cqw] text-[1.05cqw] font-semibold transition-colors duration-300 ${printing ? "bg-blue-500/15 border-blue-500/50 text-blue-300" : "bg-slate-800/70 border-slate-600 text-slate-500"}`}>
-              <span className={`w-[0.7cqw] h-[0.7cqw] rounded-full ${printing ? "qs14-led bg-green-400" : "bg-slate-600"}`} />
-              {f.uiPrinting}
-            </span>
-            <Ic d={PrinterIc} cls="w-[2cqw] h-[2cqw] text-slate-600" />
-          </div>
-        </div>
-
         {/* ============ his own handset — no smartphone in sight ============ */}
-        <div className={`flex flex-col items-center transition-opacity duration-500 ${lit(step === S.CODE || step === S.SMS)}`}>
-          <FeaturePhone screen={phoneScreen} codeLabel={f.uiSmsCode} notify={f.uiSmsNotify} buzzKey={step} />
+        <div className={`flex flex-col items-center transition-opacity duration-500 ${lit(step === S.DONE || step === S.SMS)}`}>
+          <FeaturePhone screen={phoneScreen} codeLabel={f.uiSmsCodeWord} notify={f.uiSmsNotify} buzzKey={step} />
         </div>
       </div>
 

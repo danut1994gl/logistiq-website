@@ -9,7 +9,8 @@ import { FeatureBenefitsSection } from "./FeatureBenefitsSection";
 import { FeatureFAQSection } from "./FeatureFAQSection";
 
 // Driver Self Check / QRGo Self (feature 14) rich showcase: the counter kiosk
-// journey — form, SMS-confirmed number, printed ticket, SMS guidance, ramp 12.
+// journey — booking code, form, number confirmed on screen, the check-in code on
+// the glass and by SMS, SMS guidance, ramp 12.
 // Server Component.
 export function SelfCheckShowcase({ t, locale }: { t: Translations; locale: Locale }) {
   const f = t.f14Page;

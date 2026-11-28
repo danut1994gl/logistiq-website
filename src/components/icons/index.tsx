@@ -8,8 +8,8 @@ export const QrCodeIcon = () => (
   </svg>
 );
 
-// Driver Self Check (QRGo Self): a counter kiosk — tablet on a stand with a
-// printed ticket coming out of it.
+// Driver Self Check (QRGo Self): a counter kiosk — tablet on a stand with the
+// driver's handset beside it.
 export const KioskIcon = () => (
   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4h11a1 1 0 011 1v9a1 1 0 01-1 1H4a1 1 0 01-1-1V5a1 1 0 011-1z" />
