@@ -41,7 +41,9 @@ describe("integrations scene (f16)", () => {
     for (const [id, hub] of Object.entries(HUBS)) {
       const start = html.indexOf(`data-layout="${id}"`);
       expect(start, id).toBeGreaterThan(-1);
-      const svg = html.slice(start, html.indexOf("</svg>", start));
+      // up to the next geometry (the drawing nests <svg>s, the iOS mark among them)
+      const next = html.indexOf("data-layout=", start + 1);
+      const svg = html.slice(start, next < 0 ? undefined : next);
       const label = (l: string) => {
         const esc = escape(l).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
         const m = new RegExp(`<text x="([\\d.]+)" y="([\\d.]+)"[^>]*>${esc}</text>`).exec(svg);

@@ -215,9 +215,31 @@ function PortalNode({ x, y }: { x: number; y: number }) {
   );
 }
 
-// The QRGo Driver apps: three phones, each a driver's check-in on their own screen.
+// The QRGo Driver apps: three phones, one per way a driver checks in: the Android app, the
+// iOS app and QRGo Web in the browser (until 2026-11-28 each screen showed a check mark). The
+// Apple mark is the one the site's App Store button draws (MobileAppShowcase).
+const APPLE = "M17.05 12.7c-.03-2.5 2.04-3.7 2.13-3.76-1.16-1.7-2.97-1.93-3.61-1.96-1.54-.16-3 .9-3.78.9-.78 0-1.98-.88-3.25-.86-1.67.03-3.21.97-4.07 2.47-1.73 3-.44 7.45 1.25 9.88.82 1.19 1.8 2.53 3.08 2.48 1.24-.05 1.71-.8 3.21-.8 1.49 0 1.92.8 3.23.77 1.33-.02 2.18-1.21 3-2.41.94-1.38 1.33-2.72 1.35-2.79-.03-.01-2.59-1-2.62-3.94M14.6 4.98c.68-.83 1.14-1.98 1.02-3.13-.98.04-2.18.65-2.89 1.48-.63.73-1.19 1.9-1.04 3.02 1.1.08 2.22-.55 2.91-1.37";
 function DriversNode({ x, y }: { x: number; y: number }) {
-  const cols = ["#38bdf8", "#22c55e", "#f59e0b"];
+  const icons = [
+    // Android: the robot's head and body
+    <g key="android" fill="#3ddc84">
+      <path d="M-8 -1 a8 8 0 0 1 16 0 z" />
+      <circle cx={-3.4} cy={-4} r={1.1} fill="#141d28" />
+      <circle cx={3.4} cy={-4} r={1.1} fill="#141d28" />
+      <path d="M-4.6 -7.6 l-2 -3 M4.6 -7.6 l2 -3" stroke="#3ddc84" strokeWidth={1.4} strokeLinecap="round" />
+      <rect x={-8} y={0.6} width={16} height={9.5} rx={2} />
+    </g>,
+    // iOS: the Apple mark
+    <svg key="ios" x={-10} y={-12} width={20} height={20} viewBox="0 0 24 24">
+      <path d={APPLE} fill="#e2e8f0" />
+    </svg>,
+    // the web: a globe
+    <g key="web" fill="none" stroke="#38bdf8" strokeWidth={1.6}>
+      <circle cx={0} cy={-1.5} r={9} />
+      <ellipse cx={0} cy={-1.5} rx={4} ry={9} />
+      <path d="M-9 -1.5 h18 M-7.6 -6.3 h15.2 M-7.6 3.3 h15.2" />
+    </g>,
+  ];
   return (
     <Card x={x} y={y}>
       {[-56, 0, 56].map((dx, i) => (
@@ -225,11 +247,9 @@ function DriversNode({ x, y }: { x: number; y: number }) {
           <rect x={-19} y={-40} width={38} height={80} rx={8} fill="#0f1720" stroke="#475569" strokeWidth="1.5" />
           <rect x={-5} y={-35} width={10} height={2.6} rx={1.3} fill="#475569" />
           <rect x={-14} y={-29} width={28} height={58} rx={3} fill="#141d28" />
-          <g stroke={cols[i]} strokeWidth="2.6" fill="none" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M-7 -2 l4 4 l8 -9" />
-          </g>
-          <rect x={-10} y={14} width={20} height={2.6} rx={1.3} fill="#334155" />
-          <rect x={-10} y={20} width={14} height={2.6} rx={1.3} fill="#2a3644" />
+          <g transform="translate(0 -2)">{icons[i]}</g>
+          <rect x={-10} y={16} width={20} height={2.6} rx={1.3} fill="#334155" />
+          <rect x={-10} y={22} width={14} height={2.6} rx={1.3} fill="#2a3644" />
         </g>
       ))}
     </Card>
