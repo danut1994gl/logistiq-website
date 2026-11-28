@@ -250,7 +250,7 @@ export const translations = {
       notif1B: "Rampa 4 — gata de încărcare",
       notif2T: "Instrucțiune nouă",
       notif2B: "Folosiți intrarea B, prezentați-vă întâi la pază",
-      notif3T: "Sunteți chemat la birou",
+      notif3T: "Chemare la birou",
       notif3B: "Aduceți CMR-ul și actul de identitate",
       notif4T: "Status actualizat",
       notif4B: "Încărcarea a început la Rampa 4",
