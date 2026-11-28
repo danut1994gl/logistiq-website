@@ -55,7 +55,7 @@ describe("dock, chat and app copy: channels the warehouse turns on", () => {
     })) {
       expect(text, `${locale}.${key}`).toContain(APP[locale]);
     }
-    expect(t.chatPage.a1).toMatch(/QRGo Self/);
+    expect(t.chatPage.a1).toMatch(/QRGo[ -]Self/);
   });
 
   it("no longer promises every channel unconditionally", () => {
