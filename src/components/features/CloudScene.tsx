@@ -17,6 +17,12 @@ import { LogistiqCloud } from "./LogistiqCloud";
 // spot, random timing, random warehouse), which CSS delays can only fake. The
 // cloud's breathing and the warehouse<->cloud packets stay pure CSS.
 // SSR renders zero phones, so there is nothing to mismatch on hydration.
+//
+// Every warehouse also has a QRGo Self tablet on its office counter, linked to it for good
+// (warehouse 2 has two), where a driver without a usable phone checks in. The player runs
+// check-ins on them too, at random, through the same three states; between check-ins a
+// tablet shows the QR code it waits with. SSR renders every tablet waiting (owner,
+// 2026-11-28). The cabling pill stays true: a tablet works over Wi-Fi.
 
 const CX = 600, CY = 330;          // cloud centre — everything is measured from here
 
@@ -51,9 +57,24 @@ function edgePoint(fx: number, fy: number, n: { x: number; y: number }) {
 
 type Phone = { id: number; w: number; slot: number; state: 0 | 1 | 2; leaving?: boolean; driver?: boolean };
 
+// The QRGo Self tablets: under their warehouse, their link running beside the warehouse's
+// name (x clear of it), clear of every phone slot. Warehouse 2 has two.
+const TABLETS = [
+  { w: 0, x: 250 },
+  { w: 1, x: 950 },
+  { w: 1, x: 1110 },
+  { w: 2, x: 250 },
+  { w: 3, x: 950 },
+];
+const TAB_DY = 130; // a tablet's centre below its warehouse's (the lower ones' names stay inside the frame)
+const TAB_HW = 34, TAB_HH = 23;
+// -1: waiting with its QR code; 0..2: a check-in's states, as a phone's
+type TabletState = -1 | 0 | 1 | 2;
+
 const DocIc = <><rect x="4" y="2.5" width="16" height="19" rx="2" /><path d="M8 8h8M8 12h8M8 16h5" /></>;
 const HourIc = <path d="M6 2h12M6 22h12M7 2v3l5 5 5-5V2M7 22v-3l5-5 5 5v3" />;
 const SeenIc = <path d="M1 13l4 4L14 7M10 15l1.5 1.5L21 7" />;
+const QrIc = <path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h2v2h-2zM18 18h2v2h-2zM14 18h2M18 14h2" />;
 const STATE = [
   { ic: DocIc, col: "#60a5fa" },   // filling the check-in in
   { ic: HourIc, col: "#f59e0b" },  // waiting for the operator
@@ -80,6 +101,34 @@ function Warehouse({ x, y, label }: { x: number; y: number; label: string }) {
         </g>
       ))}
       <text x={0} y={72} textAnchor="middle" fill="#cbd5e1" style={{ fontSize: 17, fontWeight: 600 }}>{label}</text>
+    </g>
+  );
+}
+
+// A QRGo Self tablet on its warehouse's counter, linked to it for good: the tablet on its
+// stand, the check-in on its screen (or its QR code while it waits), and its name.
+function SelfTablet({ i, state, label }: { i: number; state: TabletState; label: string }) {
+  const t = TABLETS[i], n = NODES[t.w];
+  const y = n.y + TAB_DY;
+  const top = n.y + WH_HH;
+  const st = state < 0 ? { ic: QrIc, col: "#7dd3fc" } : STATE[state];
+  return (
+    <g>
+      <line x1={t.x} y1={y - TAB_HH} x2={t.x} y2={top} stroke="#3b82f6" strokeOpacity="0.7" strokeWidth="2" />
+      <circle cx={t.x} cy={top} r={3.4} fill="#3b82f6" />
+      <circle className="cl9-ppkt" cx={t.x} cy={y - TAB_HH} r={3.4} fill="#38bdf8"
+        style={{ ["--dx" as string]: "0px", ["--dy" as string]: `${top - (y - TAB_HH)}px`, animationDelay: `${i * 0.35}s` }} />
+      <g transform={`translate(${t.x} ${y})`}>
+        <rect x={-7} y={TAB_HH - 1} width={14} height={8} fill="#475569" />
+        <rect x={-16} y={TAB_HH + 6} width={32} height={3.5} rx={1.75} fill="#475569" />
+        <rect x={-TAB_HW} y={-TAB_HH} width={TAB_HW * 2} height={TAB_HH * 2} rx={6} fill="#0f1720" stroke="#475569" strokeWidth="1.4" />
+        <rect x={-TAB_HW + 5} y={-TAB_HH + 5} width={TAB_HW * 2 - 10} height={TAB_HH * 2 - 10} rx={3} fill="#141d28" />
+        {/* scaled about its own centre as it swaps (the phones' icons scale from the canvas's corner) */}
+        <g key={state} className="cl9-icon" style={{ color: st.col, transformBox: "fill-box", transformOrigin: "center" }}>
+          <svg x={-10} y={-10} width={20} height={20} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{st.ic}</svg>
+        </g>
+        <text x={0} y={TAB_HH + 26} textAnchor="middle" fill="#93c5fd" style={{ fontSize: 12.5, fontWeight: 600 }}>{label}</text>
+      </g>
     </g>
   );
 }
@@ -118,6 +167,7 @@ function DriverPhone({ p, label }: { p: Phone; label?: string }) {
 export function CloudScene({ t }: { t: Translations }) {
   const f = t.f9Page;
   const [phones, setPhones] = useState<Phone[]>([]);
+  const [tablets, setTablets] = useState<TabletState[]>(() => TABLETS.map(() => -1 as TabletState));
   const rootRef = useRef<HTMLDivElement>(null);
   const idRef = useRef(0);
 
@@ -129,6 +179,7 @@ export function CloudScene({ t }: { t: Translations }) {
       // the effect returns, so there are no cascading renders to worry about.
       // eslint-disable-next-line react-hooks/set-state-in-effect
       setPhones(NODES.map((_, w) => ({ id: w, w, slot: w % SLOTS.length, state: (w % 3) as 0 | 1 | 2, driver: w === 0 })));
+      setTablets([2, -1, 0, 1, -1]);
       return;
     }
     let cancelled = false, visible = true;
@@ -169,7 +220,27 @@ export function CloudScene({ t }: { t: Translations }) {
       setTimeout(tick, 500 + Math.random() * 900);
     };
     const to = setTimeout(tick, 400);
-    return () => { cancelled = true; clearTimeout(to); io.disconnect(); };
+
+    // A check-in at a QRGo Self tablet: a waiting one, at random, through the same three
+    // states as a phone, then back to waiting.
+    const setTab = (i: number, st: TabletState) => setTablets((c) => c.map((v, j) => (j === i ? st : v)));
+    const kiosk = () => {
+      if (cancelled) return;
+      if (visible) {
+        setTablets((cur) => {
+          const idle = cur.map((v, i) => (v < 0 ? i : -1)).filter((i) => i >= 0);
+          if (!idle.length) return cur;
+          const i = idle[Math.floor(Math.random() * idle.length)];
+          setTimeout(() => { if (!cancelled) setTab(i, 1); }, 1300);
+          setTimeout(() => { if (!cancelled) setTab(i, 2); }, 2600);
+          setTimeout(() => { if (!cancelled) setTab(i, -1); }, 4000);
+          return cur.map((v, j) => (j === i ? 0 : v));
+        });
+      }
+      setTimeout(kiosk, 900 + Math.random() * 1600);
+    };
+    const kt = setTimeout(kiosk, 700);
+    return () => { cancelled = true; clearTimeout(to); clearTimeout(kt); io.disconnect(); };
   }, []);
 
   return (
@@ -198,6 +269,7 @@ export function CloudScene({ t }: { t: Translations }) {
           );
         })}
 
+        {TABLETS.map((_, i) => <SelfTablet key={`t${i}`} i={i} state={tablets[i]} label={f.uiSelf} />)}
         {NODES.map((n, i) => <Warehouse key={i} x={n.x} y={n.y} label={`${f.uiWarehouse} ${n.n}`} />)}
         {phones.map((p) => <DriverPhone key={p.id} p={p} label={p.driver ? f.uiDriver : undefined} />)}
 

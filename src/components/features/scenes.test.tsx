@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { renderToString } from "react-dom/server";
 import { IntegrationsScene } from "@/components/features/IntegrationsScene";
+import { CloudScene } from "@/components/features/CloudScene";
 import { GateAccessScene } from "@/components/features/GateAccessScene";
 import { CheckinJourneyScene } from "@/components/features/CheckinJourneyScene";
 import { MultiLanguageScene } from "@/components/features/MultiLanguageScene";
@@ -160,5 +161,20 @@ describe("scene CSS", () => {
     for (const [, id] of SCENE.matchAll(/url\(#(ga15-[a-z]+)\)/g)) {
       expect(SCENE).toContain(`id="${id}"`);
     }
+  });
+});
+
+describe("cloud scene (f9)", () => {
+  // Every warehouse has a QRGo Self tablet linked to it for good, warehouse 2 two (owner,
+  // 2026-11-28): five tablets, each waiting with its QR code in the server's frame.
+  it.each(locales)("links a QRGo Self tablet to every warehouse, two to warehouse 2, in %s", (locale) => {
+    const f = translations[locale].f9Page;
+    const html = renderToString(<CloudScene t={translations[locale]} />);
+    expect(html.split(`>${escape(f.uiSelf)}</text>`).length - 1).toBe(5);
+    // the tablets' links: solid, vertical, from each tablet up to its warehouse's card
+    const links = [...html.matchAll(/<line x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)" stroke="#3b82f6"/g)].map((m) => m.slice(1).map(Number));
+    expect(links).toHaveLength(5);
+    for (const [x1, , x2] of links) expect(x1).toBe(x2);
+    expect(links.filter(([x]) => x > 600 && x < 1200).length).toBe(3); // warehouses 2 (two) and 4 on the right
   });
 });
