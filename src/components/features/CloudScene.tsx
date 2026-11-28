@@ -150,6 +150,8 @@ function DriverPhone({ p, label }: { p: Phone; label?: string }) {
         style={{ ["--dx" as string]: `${x - e.x}px`, ["--dy" as string]: `${y - e.y}px`, animationDelay: "0.9s" }} />
 
       <g transform={`translate(${x} ${y})`}>
+        {/* only this moves as the phone comes and goes; the link above only fades (globals.css) */}
+        <g className="cl9-phone-body">
         <rect x={-17} y={-29} width={34} height={58} rx={6} fill="#0f1720" stroke="#475569" strokeWidth="1.4" />
         <rect x={-4} y={-26} width={8} height={2.4} rx={1.2} fill="#475569" />
         <rect x={-13} y={-21} width={26} height={42} rx={3} fill="#141d28" />
@@ -159,6 +161,7 @@ function DriverPhone({ p, label }: { p: Phone; label?: string }) {
         </g>
         <rect x={-9} y={12} width={18} height={2.6} rx={1.3} fill="#334155" />
         {label && <text x={0} y={44} textAnchor="middle" fill="#64748b" style={{ fontSize: 11, fontWeight: 600 }}>{label}</text>}
+        </g>
       </g>
     </g>
   );
