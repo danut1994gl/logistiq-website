@@ -113,7 +113,7 @@ export function AnalyticsPanel({ t }: { t: Translations }) {
           </div>
         </div>
 
-        <div aria-hidden="true" className="p-3 sm:p-4 lg:p-5 min-h-[600px] sm:min-h-[560px] lg:min-h-[470px] select-none">
+        <div aria-hidden="true" className="p-3 sm:p-4 lg:p-5 min-h-[832px] sm:min-h-[736px] lg:min-h-[620px] select-none">
           <div key={role} className="animate-fade-in">
             {role === 0 ? <WarehouseView a={a} n={n} anim={anim} /> : role === 1 ? <DispatcherView a={a} n={n} anim={anim} /> : <CarrierView a={a} n={n} anim={anim} />}
           </div>
@@ -130,9 +130,9 @@ const mins = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${m %
 function Tile({ label, value, dot }: { label: string; value: ReactNode; dot?: string }) {
   return (
     <div className={card}>
-      <div className="flex items-center gap-1.5">
-        {dot ? <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: dot }} /> : null}
-        <span className="text-[11px] lg:text-xs text-slate-400 leading-tight truncate">{label}</span>
+      <div className="flex items-start gap-1.5">
+        {dot ? <span className="mt-1 h-2 w-2 shrink-0 rounded-full" style={{ background: dot }} /> : null}
+        <span className="text-[11px] lg:text-xs text-slate-400 leading-tight">{label}</span>
       </div>
       <div className="mt-1 text-xl lg:text-2xl font-bold text-white tabular-nums leading-tight">{value}</div>
     </div>
@@ -312,6 +312,11 @@ function DispatcherView({ a, n, anim }: ViewProps) {
           </div>
           <Figures a={a} n={n} f={[12, 1, 11, 37]} />
         </div>
+        <div className={`${card} hidden sm:block`}>
+          <span className={cardTitle}>{a.period}</span>
+          <div className="mt-2"><Chips items={[a.p7d, a.pWeek, a.p30d, a.pMonth]} active={0} /></div>
+          <Figures a={a} n={n} f={[81, 4, 13, 39]} />
+        </div>
         <div className={card}>
           <div className="flex items-baseline justify-between gap-2">
             <span className={cardTitle}>{a.ramps} · {a.dFrozen}</span>
@@ -328,16 +333,16 @@ function DispatcherView({ a, n, anim }: ViewProps) {
             <div className="rounded-lg bg-slate-900/50 px-2.5 py-2"><div className="text-lg font-bold text-amber-300 tabular-nums">{n(2)}</div><div className="text-[10px] lg:text-[11px] text-slate-400 truncate">{a.sWaiting}</div></div>
           </div>
         </div>
-        <div className={`${card} sm:col-span-2 lg:col-span-1`}>
+        <div className={`${card} lg:col-span-3`}>
           <span className={cardTitle}>{a.cTypes}</span>
-          <div className="mt-3 flex items-center gap-4">
+          <div className="mt-3 flex items-center gap-4 lg:gap-6">
             <Donut parts={types.map(([v, c]) => [v, c] as [number, string])} anim={anim} size={84} />
-            <ul className="flex-1 space-y-1.5 text-xs text-slate-300 min-w-0">
+            <ul className="flex-1 space-y-1.5 lg:space-y-0 lg:flex lg:flex-wrap lg:gap-x-10 lg:gap-y-2 text-xs text-slate-300 min-w-0">
               {types.map(([v, c, l], i) => (
                 <li key={i} className="flex items-center gap-2">
                   <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: c }} />
                   <span className="truncate">{l}</span>
-                  <span className="ml-auto tabular-nums font-semibold text-white">{n(v)}</span>
+                  <span className="ml-auto lg:ml-1 tabular-nums font-semibold text-white">{n(v)}</span>
                 </li>
               ))}
             </ul>
@@ -365,7 +370,7 @@ function CarrierView({ a, n, anim }: ViewProps) {
   const R = 15.9155, CIRC = 2 * Math.PI * R;
   return (
     <div className="flex flex-col gap-3 lg:gap-4">
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 lg:gap-3">
+      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2 lg:gap-3">
         {kpis.map(([l, v, c], i) => <Tile key={i} label={l} value={v} dot={c} />)}
       </div>
       <div className="grid gap-3 lg:gap-4 sm:grid-cols-2 lg:grid-cols-3">
@@ -394,7 +399,7 @@ function CarrierView({ a, n, anim }: ViewProps) {
             </ul>
           </div>
         </div>
-        <div className={`${card} sm:col-span-2 lg:col-span-1`}>
+        <div className={`${card} hidden sm:block sm:col-span-2 lg:col-span-1`}>
           <span className={cardTitle}>{a.cTop}</span>
           <ul className="mt-2 space-y-1.5">
             {top.map(([w, v]) => (
