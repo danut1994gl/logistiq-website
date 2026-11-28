@@ -62,11 +62,22 @@ function Dots({ unit }: { unit: string }) {
 }
 
 // WhatsApp-style status ticks: sending (clock) -> sent (1 check) -> delivered
-// (2 grey checks) -> read (2 blue checks).
+// (2 dim checks) -> read (2 bright cyan checks). The double check is two whole
+// checks side by side, a quarter wider than one, and read is cyan, which stands
+// out on the blue bubble (owner, 2026-11-28: until then the second check was a
+// stub over the first, and read was sky-300, both hard to tell from one check).
 function StatusTick({ tick, size, ownLight }: { tick: Tick; size: string; ownLight: string }) {
   if (tick === "sending") return <svg viewBox="0 0 24 24" className={ownLight} style={{ width: size, height: size }} fill="none" stroke="currentColor" strokeWidth="2.4"><circle cx="12" cy="12" r="8" /><path d="M12 8v4.5l3 1.8" strokeLinecap="round" /></svg>;
   if (tick === "sent") return <svg viewBox="0 0 24 24" className={ownLight} style={{ width: size, height: size }} fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 12l5 5L20 6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
-  return <svg viewBox="0 0 24 24" className={tick === "read" ? "text-sky-300" : ownLight} style={{ width: size, height: size }} fill="none" stroke="currentColor" strokeWidth="3"><path d="M1 12l6 6L17 6M8 16l1.5 1.5L22 6" strokeLinecap="round" strokeLinejoin="round" /></svg>;
+  const read = tick === "read";
+  return (
+    <svg viewBox="0 0 30 24" className={read ? "text-cyan-300" : ownLight}
+      style={{ width: `calc(${size} * 1.25)`, height: size }} fill="none" stroke="currentColor"
+      strokeWidth={read ? 3.2 : 2.8} strokeLinecap="round" strokeLinejoin="round">
+      <path d="M2 12.5l5.5 5.5L18 7" />
+      <path d="M12.5 15l3 3L28 7" />
+    </svg>
+  );
 }
 
 export function ChatPlayer({ t, locale }: { t: Translations; locale: Locale }) {
@@ -221,7 +232,7 @@ export function ChatPlayer({ t, locale }: { t: Translations; locale: Locale }) {
                     {m.img ? <ImgMsg w="w-[16cqw]" sending={m.tick === "sending"} /> : <span className="text-white text-[1.5cqw] leading-snug block">{txt(m.k)}</span>}
                     <span className={`flex items-center gap-[0.4cqw] mt-[0.3cqw] text-[1.1cqw] ${own ? "justify-end text-blue-200" : "text-slate-400"}`}>
                       {m.time}
-                      {own && <StatusTick tick={m.tick} size="1.6cqw" ownLight="text-blue-200/80" />}
+                      {own && <StatusTick tick={m.tick} size="1.6cqw" ownLight="text-blue-200/70" />}
                     </span>
                   </div>
                 </div>
@@ -262,7 +273,7 @@ export function ChatPlayer({ t, locale }: { t: Translations; locale: Locale }) {
                     {m.img ? <ImgMsg w="w-[42cqw]" sending={m.tick === "sending"} /> : <span className="text-white text-[4.4cqw] leading-snug block">{txt(m.k)}</span>}
                     <span className={`flex items-center gap-[1cqw] mt-[0.8cqw] text-[3cqw] ${own ? "justify-end text-blue-200" : "text-slate-400"}`}>
                       {m.time}
-                      {own && <StatusTick tick={m.tick} size="3.6cqw" ownLight="text-blue-200/80" />}
+                      {own && <StatusTick tick={m.tick} size="3.6cqw" ownLight="text-blue-200/70" />}
                     </span>
                   </div>
                 </div>
