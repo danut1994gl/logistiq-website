@@ -1,162 +1,436 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { Translations } from "@/lib/i18n/translations";
 import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-// Faithful live analytics panel (feature 5). Mirrors the real dashboard: KPI
-// tiles (check-ins, avg wait, avg completion, dock utilisation with the
-// >85 red / >60 amber / else emerald threshold gauge), a throughput bar chart,
-// a loading/unloading/both type-distribution donut, and a status funnel. Cycles
-// Today / 7 days / 30 days (a real preset) so the numbers + charts re-animate.
-// Client player: pauses off-screen, static on reduced-motion. aria-hidden.
+// Reports & Analytics (feature 5): one panel, three readers. A role switcher shows what the
+// warehouse (its manager, and an owner of several warehouses), a dispatcher and a carrier each
+// see in logistiq.cloud, with sample figures labelled as such. Every tile mirrors a real card of
+// the Logistiq dashboard (origin/main, 2026-11-28):
+//   - warehouse: the home's Live, Statistics (today/yesterday) and Period statistics cards
+//     (components/dashboard/DashboardLiveStats, DashboardStats, DashboardPeriodStats), the ramps
+//     overview, the yard map's utilisation thresholds (>85 red, >60 amber: yard/kpi/*) and the
+//     owner's per-warehouse cards (WarehousesDashboardSection, WarehouseOverviewCard);
+//   - dispatcher: the same cards, bound to its departments, with the department switcher, and the
+//     yard map's department card (docks, utilisation, active, waiting, loading/unloading/both);
+//   - carrier: CarrierDashboardSection's KPIs, 6-month trend, completion ring and top warehouses,
+//     and the Activity page's per-driver table (carrier-activity).
+// The tabs are real buttons; the figures are an illustration (aria-hidden), and the page's
+// AnalyticsAudiences section says the same in text. It cycles the roles until a visitor picks one,
+// pauses off-screen, and holds still under reduced motion. The first render (server and client)
+// is the warehouse with every figure whole, so hydration never differs (CLAUDE.md, rule 6).
 
-// product's canonical chart palette (useChartTheme.ts)
-const C = { loading: "#3b82f6", unloading: "#f97316", both: "#8b5cf6", ok: "#22c55e", warn: "#f59e0b", crit: "#ef4444", cyan: "#22d3ee" };
+type Role = 0 | 1 | 2;
+const ROLES: Role[] = [0, 1, 2];
+const CYCLE_MS = 7000;
+const TWEEN_MS = 800;
 
-type Period = {
-  key: string;
-  checkins: number; wait: number; completion: number; util: number;
-  bars: number[]; // throughput
-  types: [number, number, number]; // loading, unloading, both
-  funnel: number[]; // waiting, confirmed, assigned, in_progress, completed (%)
-};
-
+// the product's chart palette (yard/kpi/hooks/useChartTheme.ts)
+const C = { loading: "#3b82f6", unloading: "#f97316", both: "#8b5cf6", ok: "#10b981", warn: "#f59e0b", crit: "#ef4444", cyan: "#22d3ee" };
 const utilColor = (u: number) => (u > 85 ? C.crit : u > 60 ? C.warn : C.ok);
-const fmtMin = (m: number) => `${m}m`;
+
+// Count-up and chart growth of a role coming on screen: 0 → 1 over TWEEN_MS, ease-out.
+function grow(raf: { current: number }, set: (v: number) => void) {
+  cancelAnimationFrame(raf.current);
+  const start = performance.now();
+  const step = (now: number) => {
+    const p = Math.min(1, (now - start) / TWEEN_MS);
+    set(1 - Math.pow(1 - p, 3));
+    if (p < 1) raf.current = requestAnimationFrame(step);
+  };
+  set(0);
+  raf.current = requestAnimationFrame(step);
+}
+
+const card = "rounded-xl border border-slate-700/80 bg-slate-800/60 p-3 lg:p-4 min-w-0";
+const cardTitle = "text-[11px] lg:text-xs font-semibold uppercase tracking-wide text-slate-400";
 
 export function AnalyticsPanel({ t }: { t: Translations }) {
   const a = t.f5Page;
-  const PERIODS: Period[] = [
-    { key: a.pToday, checkins: 47, wait: 11, completion: 36, util: 72, bars: [3, 5, 4, 7, 9, 8, 11, 9, 6, 5, 4, 3], types: [22, 18, 7], funnel: [100, 92, 74, 40, 32] },
-    { key: a.p7d, checkins: 312, wait: 14, completion: 41, util: 68, bars: [38, 52, 47, 61, 55, 33, 26], types: [140, 122, 50], funnel: [100, 94, 80, 22, 71] },
-    { key: a.p30d, checkins: 1284, wait: 13, completion: 39, util: 76, bars: [42, 55, 61, 48, 66, 72, 58, 63, 70, 51, 44, 68, 74, 59, 62], types: [560, 498, 226], funnel: [100, 95, 83, 12, 79] },
-  ];
-  const [pi, setPi] = useState(0);
-  const [animState, setAnim] = useState(0); // 0..1 progress for count-up + chart grow
   const reduced = usePrefersReducedMotion();
-  // Reduced motion: the first period, fully drawn, and no player.
-  const anim = reduced ? 1 : animState;
+  const [role, setRole] = useState<Role>(0);
+  const [tween, setTween] = useState(1); // 0..1: count-up and chart growth of the role on screen
+  const [picked, setPicked] = useState(false); // a visitor chose a role: the cycle stops
   const rootRef = useRef<HTMLDivElement>(null);
+  const visible = useRef(true);
+  const raf = useRef(0);
+  const anim = reduced ? 1 : tween;
 
   useEffect(() => {
-    if (reduced) return;
-    let cancelled = false, visible = true;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.2 });
-    if (rootRef.current) io.observe(rootRef.current);
-    const sleep = (ms: number) => new Promise<void>((res) => { const s = Date.now(); const tick = () => { if (cancelled) return res(); if (visible && Date.now() - s >= ms) return res(); setTimeout(tick, visible ? 60 : 140); }; setTimeout(tick, 60); });
-    const tween = async (dur: number) => { const start = Date.now(); while (!cancelled) { const p = Math.min(1, (Date.now() - start) / dur); setAnim(visible ? p : 0.0001); if (p >= 1) break; await sleep(40); } };
-    (async () => {
-      let idx = 0;
-      while (!cancelled) {
-        setPi(idx); setAnim(0); await sleep(60);
-        await tween(900);
-        await sleep(3200);
-        idx = (idx + 1) % PERIODS.length;
-      }
-    })();
-    return () => { cancelled = true; io.disconnect(); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced]);
+    const el = rootRef.current;
+    if (!el || typeof IntersectionObserver === "undefined") return;
+    const frame = raf; // the pending count-up frame, a number, not a node
+    const io = new IntersectionObserver(([e]) => { visible.current = e.isIntersecting; }, { threshold: 0.2 });
+    io.observe(el);
+    return () => { io.disconnect(); cancelAnimationFrame(frame.current); };
+  }, []);
 
-  const p = PERIODS[pi];
-  const val = (n: number) => Math.round(n * anim);
-  const kpis = [
-    { label: a.kCheckins, value: val(p.checkins).toLocaleString(), col: "text-cyan-300 bg-cyan-500/15", icon: <path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2M9 12h6M9 16h6" /> },
-    { label: a.kWait, value: fmtMin(val(p.wait)), col: "text-amber-300 bg-amber-500/15", icon: <><circle cx="12" cy="12" r="9" /><path d="M12 7v5l3 2" /></> },
-    { label: a.kCompletion, value: fmtMin(val(p.completion)), col: "text-emerald-300 bg-emerald-500/15", icon: <path d="M9 11l3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11" /> },
-    { label: a.kUtil, value: `${val(p.util)}%`, col: "text-indigo-300 bg-indigo-500/15", gauge: p.util, icon: <path d="M3 12a9 9 0 1 0 18 0M12 12l4-4" /> },
-  ];
+  useEffect(() => {
+    if (reduced || picked) return;
+    const id = setInterval(() => {
+      if (!visible.current || document.hidden) return;
+      setRole((r) => ((r + 1) % ROLES.length) as Role);
+      grow(raf, setTween);
+    }, CYCLE_MS);
+    return () => clearInterval(id);
+  }, [reduced, picked]);
 
-  const maxBar = Math.max(...p.bars);
-  const typeTotal = p.types[0] + p.types[1] + p.types[2] || 1;
-  const donut = [{ v: p.types[0], c: C.loading, l: a.tLoading }, { v: p.types[1], c: C.unloading, l: a.tUnloading }, { v: p.types[2], c: C.both, l: a.tBoth }];
-  const R = 15.9155, CIRC = 2 * Math.PI * R;
-  let acc = 0;
-  const funnelRows = [a.sWaiting, a.sConfirmed, a.sAssigned, a.sProgress, a.sCompleted];
+  const pick = (r: Role) => {
+    setPicked(true);
+    if (r === role) return;
+    setRole(r);
+    if (!reduced) grow(raf, setTween);
+  };
+
+  const n = (v: number) => Math.round(v * anim);
+  const labels = [a.rWh, a.rDisp, a.rCar];
 
   return (
-    <div ref={rootRef} className="@container absolute inset-0 p-[2cqw] text-slate-200 select-none" aria-hidden="true">
-      <div className="w-full h-full rounded-[1.4cqw] bg-slate-900/70 border border-slate-700/70 flex flex-col overflow-hidden">
-        {/* header */}
-        <div className="flex items-center gap-[1.2cqw] px-[1.8cqw] py-[1.1cqw] border-b border-slate-700/70 bg-slate-800/60 shrink-0">
+    <div ref={rootRef} className="p-2 sm:p-4 lg:p-6 text-slate-200">
+      <div className="rounded-2xl border border-slate-700/70 bg-slate-900/70 overflow-hidden">
+        {/* header: the dashboard's bar, the sample-data badge, the role switcher */}
+        <div className="flex flex-wrap items-center gap-x-3 gap-y-2.5 px-3 sm:px-4 py-3 border-b border-slate-700/70 bg-slate-800/60">
           {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src="/logo.svg" alt="" className="w-[2.6cqw] h-[2.6cqw] rounded-[0.6cqw]" />
-          <span className="font-bold text-white text-[2cqw]">{a.uiAnalytics}</span>
-          <span className="ml-auto inline-flex rounded-full bg-slate-800 border border-slate-700 p-[0.3cqw] gap-[0.3cqw]">
-            {PERIODS.map((pp, i) => (
-              <span key={i} className={`rounded-full px-[1.3cqw] py-[0.4cqw] text-[1.25cqw] font-semibold transition-colors ${i === pi ? "bg-cyan-500/25 text-cyan-200" : "text-slate-400"}`}>{pp.key}</span>
-            ))}
+          <img src="/logo.svg" alt="" aria-hidden="true" className="w-6 h-6 rounded-md" />
+          <span className="font-bold text-white text-sm sm:text-base">{a.uiAnalytics}</span>
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-amber-400/30 bg-amber-400/10 px-2 py-0.5 text-[11px] font-semibold text-amber-300">
+            <span className="h-1.5 w-1.5 rounded-full bg-amber-400" aria-hidden="true" />
+            {a.sample}
           </span>
-        </div>
-
-        <div className="flex-1 flex flex-col gap-[1.4cqw] p-[1.6cqw] min-h-0">
-          {/* KPI tiles */}
-          <div className="grid grid-cols-4 gap-[1.4cqw] shrink-0">
-            {kpis.map((k, i) => (
-              <div key={i} className="rounded-[1cqw] border border-slate-700 bg-slate-800/60 p-[1.3cqw] flex flex-col gap-[0.7cqw]">
-                <div className="flex items-center gap-[0.9cqw]">
-                  <span className={`w-[3cqw] h-[3cqw] rounded-[0.8cqw] flex items-center justify-center [&_svg]:w-[1.8cqw] [&_svg]:h-[1.8cqw] ${k.col}`}>
-                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{k.icon}</svg>
-                  </span>
-                  <span className="text-[1.15cqw] text-slate-400 uppercase tracking-wide leading-tight">{k.label}</span>
-                </div>
-                <span className="text-white font-bold text-[3cqw] leading-none tabular-nums">{k.value}</span>
-                {k.gauge !== undefined && (
-                  <span className="block h-[0.7cqw] rounded-full bg-slate-700 overflow-hidden">
-                    <span className="block h-full rounded-full transition-[width] duration-300" style={{ width: `${val(k.gauge)}%`, background: utilColor(k.gauge) }} />
-                  </span>
-                )}
-              </div>
+          <div role="group" aria-label={a.tabsAria} className="w-full sm:w-auto sm:ml-auto grid grid-cols-3 sm:inline-flex rounded-full bg-slate-800 border border-slate-700 p-1 gap-1">
+            {ROLES.map((r) => (
+              <button
+                key={r}
+                type="button"
+                aria-pressed={r === role}
+                onClick={() => pick(r)}
+                className={`rounded-full px-3 sm:px-4 py-1.5 text-xs sm:text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-cyan-400 ${r === role ? "bg-cyan-500/25 text-cyan-100" : "text-slate-400 hover:text-slate-200"}`}
+              >
+                {labels[r]}
+              </button>
             ))}
           </div>
+        </div>
 
-          {/* charts row */}
-          <div className="flex-1 grid grid-cols-3 gap-[1.4cqw] min-h-0">
-            {/* throughput bar chart */}
-            <div className="col-span-2 rounded-[1cqw] border border-slate-700 bg-slate-800/60 p-[1.4cqw] flex flex-col min-h-0">
-              <span className="text-[1.3cqw] font-semibold text-slate-300 mb-[1cqw]">{a.cThroughput}</span>
-              <div className="flex-1 flex items-end gap-[0.7cqw] min-h-0">
-                {p.bars.map((b, i) => (
-                  <span key={i} className="flex-1 rounded-t-[0.4cqw] transition-[height] duration-500" style={{ height: `${(b / maxBar) * 100 * anim}%`, background: `linear-gradient(to top, ${C.cyan}, ${C.cyan}99)`, minHeight: "2%" }} />
-                ))}
-              </div>
-            </div>
-
-            {/* type donut + funnel */}
-            <div className="rounded-[1cqw] border border-slate-700 bg-slate-800/60 p-[1.4cqw] flex flex-col gap-[1cqw] min-h-0">
-              <span className="text-[1.3cqw] font-semibold text-slate-300">{a.cTypes}</span>
-              <div className="flex items-center gap-[1.4cqw]">
-                <svg viewBox="0 0 36 36" className="w-[9cqw] h-[9cqw] -rotate-90 shrink-0">
-                  <circle cx="18" cy="18" r={R} fill="none" stroke="#334155" strokeWidth="4" />
-                  {donut.map((d, i) => {
-                    const frac = (d.v / typeTotal) * anim;
-                    const seg = <circle key={i} cx="18" cy="18" r={R} fill="none" stroke={d.c} strokeWidth="4" strokeDasharray={`${frac * CIRC} ${CIRC}`} strokeDashoffset={-acc * CIRC} strokeLinecap="butt" />;
-                    acc += frac; return seg;
-                  })}
-                </svg>
-                <div className="flex flex-col gap-[0.5cqw]">
-                  {donut.map((d, i) => (
-                    <span key={i} className="flex items-center gap-[0.7cqw] text-[1.15cqw] text-slate-300">
-                      <span className="w-[1.1cqw] h-[1.1cqw] rounded-[0.3cqw]" style={{ background: d.c }} /> {d.l}
-                      <span className="ml-auto tabular-nums text-slate-400">{Math.round((d.v / typeTotal) * 100)}%</span>
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <div className="flex-1 flex flex-col justify-center gap-[0.6cqw] min-h-0">
-                {funnelRows.map((r, i) => (
-                  <span key={i} className="flex items-center gap-[0.8cqw]">
-                    <span className="text-[1.05cqw] text-slate-400 w-[6cqw] shrink-0 truncate">{r}</span>
-                    <span className="flex-1 h-[1.1cqw] rounded-full bg-slate-700 overflow-hidden">
-                      <span className="block h-full rounded-full transition-[width] duration-500" style={{ width: `${p.funnel[i] * anim}%`, background: C.cyan, opacity: 1 - i * 0.13 }} />
-                    </span>
-                  </span>
-                ))}
-              </div>
-            </div>
+        <div aria-hidden="true" className="p-3 sm:p-4 lg:p-5 min-h-[600px] sm:min-h-[560px] lg:min-h-[470px] select-none">
+          <div key={role} className="animate-fade-in">
+            {role === 0 ? <WarehouseView a={a} n={n} anim={anim} /> : role === 1 ? <DispatcherView a={a} n={n} anim={anim} /> : <CarrierView a={a} n={n} anim={anim} />}
           </div>
         </div>
+      </div>
+    </div>
+  );
+}
+
+type ViewProps = { a: Translations["f5Page"]; n: (v: number) => number; anim: number };
+
+const mins = (m: number) => (m < 60 ? `${m} min` : `${Math.floor(m / 60)}h ${m % 60}m`);
+
+function Tile({ label, value, dot }: { label: string; value: ReactNode; dot?: string }) {
+  return (
+    <div className={card}>
+      <div className="flex items-center gap-1.5">
+        {dot ? <span className="h-2 w-2 shrink-0 rounded-full" style={{ background: dot }} /> : null}
+        <span className="text-[11px] lg:text-xs text-slate-400 leading-tight truncate">{label}</span>
+      </div>
+      <div className="mt-1 text-xl lg:text-2xl font-bold text-white tabular-nums leading-tight">{value}</div>
+    </div>
+  );
+}
+
+function Gauge({ pct, anim }: { pct: number; anim: number }) {
+  return (
+    <span className="block h-1.5 rounded-full bg-slate-700 overflow-hidden">
+      <span className="block h-full rounded-full" style={{ width: `${pct * anim}%`, background: utilColor(pct) }} />
+    </span>
+  );
+}
+
+function Chips({ items, active }: { items: string[]; active: number }) {
+  return (
+    <span className="flex flex-wrap gap-1">
+      {items.map((it, i) => (
+        <span key={i} className={`rounded-md px-2 py-0.5 text-[10px] lg:text-[11px] font-semibold whitespace-nowrap ${i === active ? "bg-blue-600 text-white" : "bg-slate-700/60 text-slate-400"}`}>{it}</span>
+      ))}
+    </span>
+  );
+}
+
+function Figures({ a, n, f }: { a: ViewProps["a"]; n: ViewProps["n"]; f: [number, number, number, number] }) {
+  const rows: [string, string, string][] = [
+    [a.kCompleted, `${n(f[0])}`, "text-emerald-300"],
+    [a.kCancelled, `${n(f[1])}`, "text-red-300"],
+    [a.kWait, mins(n(f[2])), "text-amber-300"],
+    [a.kCompletion, mins(n(f[3])), "text-white"],
+  ];
+  return (
+    <div className="mt-3 grid grid-cols-2 gap-2">
+      {rows.map(([l, v, c], i) => (
+        <div key={i} className="rounded-lg bg-slate-900/50 px-2.5 py-2 min-w-0">
+          <div className={`text-lg lg:text-xl font-bold tabular-nums leading-tight ${c}`}>{v}</div>
+          <div className="text-[10px] lg:text-[11px] text-slate-400 leading-tight truncate">{l}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function Ramps({ total, busy, label }: { total: number; busy: number[]; label: (i: number) => string }) {
+  return (
+    <div className="mt-3 grid grid-cols-5 gap-1.5">
+      {Array.from({ length: total }, (_, i) => {
+        const on = busy.includes(i);
+        return (
+          <span key={i} className={`flex h-8 lg:h-9 items-center justify-center rounded-md border text-[10px] font-bold ${on ? "border-orange-400/40 bg-orange-500/15 text-orange-200" : "border-emerald-400/30 bg-emerald-500/10 text-emerald-300"}`}>
+            {on ? (
+              <svg viewBox="0 0 24 24" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 7h11v9H3zM14 10h4l3 3v3h-7" /><circle cx="7" cy="17.5" r="1.5" /><circle cx="17" cy="17.5" r="1.5" /></svg>
+            ) : label(i)}
+          </span>
+        );
+      })}
+    </div>
+  );
+}
+
+function LiveRow({ a, n, v }: { a: ViewProps["a"]; n: ViewProps["n"]; v: [number, number, number, number] }) {
+  const items: [string, string][] = [[a.sWaiting, C.warn], [a.sConfirmed, C.loading], [a.sAssigned, C.both], [a.sProgress, C.ok]];
+  return (
+    <div>
+      <div className="mb-2 flex items-center gap-2">
+        <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-60 animate-ping" /><span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" /></span>
+        <span className={cardTitle}>{a.live}</span>
+      </div>
+      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 lg:gap-3">
+        {items.map(([l, c], i) => <Tile key={i} label={l} value={n(v[i])} dot={c} />)}
+      </div>
+    </div>
+  );
+}
+
+function WarehouseView({ a, n, anim }: ViewProps) {
+  const util = 70;
+  const owners: [string, number, number, number, number][] = [
+    ["Cluj", 6, 5, 38, 14],
+    ["Iași", 2, 3, 21, 9],
+    ["Timișoara", 9, 4, 30, 27],
+  ];
+  return (
+    <div className="flex flex-col gap-3 lg:gap-4">
+      <LiveRow a={a} n={n} v={[6, 3, 4, 5]} />
+      <div className="grid gap-3 lg:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={`${card} hidden lg:block`}>
+          <div className="flex items-center justify-between gap-2">
+            <span className={cardTitle}>{a.pToday}</span>
+            <Chips items={[a.pToday, a.pYesterday]} active={0} />
+          </div>
+          <Figures a={a} n={n} f={[38, 2, 14, 41]} />
+        </div>
+        <div className={card}>
+          <span className={cardTitle}>{a.period}</span>
+          <div className="mt-2"><Chips items={[a.p7d, a.pWeek, a.p30d, a.pMonth]} active={0} /></div>
+          <Figures a={a} n={n} f={[286, 9, 16, 43]} />
+        </div>
+        <div className={card}>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className={cardTitle}>{a.ramps}</span>
+            <span className="text-xs text-slate-300 tabular-nums"><b className="text-white">{n(7)}/10</b> {a.rampsOcc}</span>
+          </div>
+          <Ramps total={10} busy={[0, 1, 3, 4, 6, 7, 8]} label={(i) => `${i + 1}`} />
+          <div className="mt-3 flex items-center justify-between text-[11px] lg:text-xs text-slate-400">
+            <span>{a.kUtil}</span>
+            <span className="font-bold tabular-nums" style={{ color: utilColor(util) }}>{n(util)}%</span>
+          </div>
+          <div className="mt-1"><Gauge pct={util} anim={anim} /></div>
+          <div className="mt-2 flex items-center justify-between text-[11px] lg:text-xs text-slate-400">
+            <span>{a.kDock}</span>
+            <span className="font-bold text-white tabular-nums">{mins(n(48))}</span>
+          </div>
+        </div>
+      </div>
+      <div className={card}>
+        <span className={cardTitle}>{a.owner}</span>
+        <table className="mt-2 w-full text-[11px] lg:text-xs tabular-nums">
+          <thead>
+            <tr className="text-slate-500">
+              <th className="py-1 text-left font-medium" />
+              <th className="py-1 px-1 text-right font-medium">{a.sWaiting}</th>
+              <th className="py-1 px-1 text-right font-medium hidden sm:table-cell">{a.sProgress}</th>
+              <th className="py-1 px-1 text-right font-medium">{a.kDoneToday}</th>
+              <th className="py-1 pl-1 text-right font-medium">{a.kWait}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {owners.map(([w, wait, prog, done, avg]) => (
+              <tr key={w} className="border-t border-slate-700/60">
+                <td className="py-1.5 font-semibold text-slate-200">{w}</td>
+                <td className="py-1.5 px-1 text-right text-amber-300">{n(wait)}</td>
+                <td className="py-1.5 px-1 text-right text-slate-300 hidden sm:table-cell">{n(prog)}</td>
+                <td className="py-1.5 px-1 text-right text-emerald-300">{n(done)}</td>
+                <td className="py-1.5 pl-1 text-right text-white">{mins(n(avg))}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  );
+}
+
+function Donut({ parts, anim, size = 64 }: { parts: [number, string][]; anim: number; size?: number }) {
+  const R = 15.9155, CIRC = 2 * Math.PI * R;
+  const total = parts.reduce((s, [v]) => s + v, 0) || 1;
+  const fracs = parts.map(([v]) => (v / total) * anim);
+  const starts = fracs.map((_, i) => fracs.slice(0, i).reduce((s, x) => s + x, 0));
+  return (
+    <svg viewBox="0 0 36 36" width={size} height={size} className="-rotate-90 shrink-0">
+      <circle cx="18" cy="18" r={R} fill="none" stroke="#334155" strokeWidth="4" />
+      {parts.map(([, c], i) => (
+        <circle key={i} cx="18" cy="18" r={R} fill="none" stroke={c} strokeWidth="4" strokeDasharray={`${fracs[i] * CIRC} ${CIRC}`} strokeDashoffset={-starts[i] * CIRC} />
+      ))}
+    </svg>
+  );
+}
+
+function DispatcherView({ a, n, anim }: ViewProps) {
+  const util = 75;
+  const types: [number, string, string][] = [[3, C.loading, a.tLoading], [2, C.unloading, a.tUnloading], [1, C.both, a.tBoth]];
+  return (
+    <div className="flex flex-col gap-3 lg:gap-4">
+      <div className="flex flex-wrap items-center gap-2">
+        {[a.dFrozen, a.dVeg, a.dDry].map((d, i) => (
+          <span key={i} className={`rounded-full border px-3 py-1 text-xs font-semibold ${i === 0 ? "border-cyan-400/60 bg-cyan-500/20 text-cyan-100" : "border-slate-600 bg-slate-800/60 text-slate-400"}`}>{d}</span>
+        ))}
+        <span className="text-[11px] text-slate-400">· {a.deptScope}</span>
+      </div>
+      <LiveRow a={a} n={n} v={[2, 1, 2, 3]} />
+      <div className="grid gap-3 lg:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={card}>
+          <div className="flex items-center justify-between gap-2">
+            <span className={cardTitle}>{a.pToday}</span>
+            <Chips items={[a.pToday, a.pYesterday]} active={0} />
+          </div>
+          <Figures a={a} n={n} f={[12, 1, 11, 37]} />
+        </div>
+        <div className={card}>
+          <div className="flex items-baseline justify-between gap-2">
+            <span className={cardTitle}>{a.ramps} · {a.dFrozen}</span>
+            <span className="text-xs text-slate-300 tabular-nums"><b className="text-white">{n(3)}/4</b> {a.rampsOcc}</span>
+          </div>
+          <Ramps total={4} busy={[0, 1, 3]} label={(i) => `${i + 1}`} />
+          <div className="mt-3 flex items-center justify-between text-[11px] lg:text-xs text-slate-400">
+            <span>{a.kUtil}</span>
+            <span className="font-bold tabular-nums" style={{ color: utilColor(util) }}>{n(util)}%</span>
+          </div>
+          <div className="mt-1"><Gauge pct={util} anim={anim} /></div>
+          <div className="mt-3 grid grid-cols-2 gap-2">
+            <div className="rounded-lg bg-slate-900/50 px-2.5 py-2"><div className="text-lg font-bold text-white tabular-nums">{n(6)}</div><div className="text-[10px] lg:text-[11px] text-slate-400 truncate">{a.kActive}</div></div>
+            <div className="rounded-lg bg-slate-900/50 px-2.5 py-2"><div className="text-lg font-bold text-amber-300 tabular-nums">{n(2)}</div><div className="text-[10px] lg:text-[11px] text-slate-400 truncate">{a.sWaiting}</div></div>
+          </div>
+        </div>
+        <div className={`${card} sm:col-span-2 lg:col-span-1`}>
+          <span className={cardTitle}>{a.cTypes}</span>
+          <div className="mt-3 flex items-center gap-4">
+            <Donut parts={types.map(([v, c]) => [v, c] as [number, string])} anim={anim} size={84} />
+            <ul className="flex-1 space-y-1.5 text-xs text-slate-300 min-w-0">
+              {types.map(([v, c, l], i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: c }} />
+                  <span className="truncate">{l}</span>
+                  <span className="ml-auto tabular-nums font-semibold text-white">{n(v)}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
+
+function CarrierView({ a, n, anim }: ViewProps) {
+  const kpis: [string, string, string][] = [
+    [a.cTotal, n(1284).toLocaleString("en-US").replace(/,/g, " "), C.loading],
+    [a.cMonth, `${n(96)}`, "#6366f1"],
+    [a.cHonoured, `${n(94)}%`, C.ok],
+    [a.cNoShow, `${n(3)}%`, C.crit],
+    [a.cServed, `${n(7)}`, C.both],
+    [a.cTimeAt, mins(n(52)), C.warn],
+  ];
+  const trend = [152, 168, 174, 161, 183, 96];
+  const max = Math.max(...trend);
+  const top: [string, number][] = [["Cluj", 412], ["Iași", 268], ["Timișoara", 197], ["Brașov", 140], ["Arad", 88]];
+  const drivers: [string, number, number, number, number][] = [["Andrei P.", 64, 61, 2, 1], ["Mihai D.", 58, 55, 1, 2], ["Ion S.", 41, 40, 1, 0]];
+  const completion = 91;
+  const R = 15.9155, CIRC = 2 * Math.PI * R;
+  return (
+    <div className="flex flex-col gap-3 lg:gap-4">
+      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 lg:gap-3">
+        {kpis.map(([l, v, c], i) => <Tile key={i} label={l} value={v} dot={c} />)}
+      </div>
+      <div className="grid gap-3 lg:gap-4 sm:grid-cols-2 lg:grid-cols-3">
+        <div className={card}>
+          <span className={cardTitle}>{a.cTrend}</span>
+          <div className="mt-3 flex h-24 lg:h-28 items-end gap-2">
+            {trend.map((v, i) => (
+              <span key={i} className="flex-1 rounded-t-md" style={{ height: `${Math.max(4, (v / max) * 100 * anim)}%`, background: i === trend.length - 1 ? `${C.cyan}80` : C.cyan }} />
+            ))}
+          </div>
+        </div>
+        <div className={`${card} flex items-center gap-4`}>
+          <div className="relative shrink-0">
+            <svg viewBox="0 0 36 36" width={88} height={88} className="-rotate-90">
+              <circle cx="18" cy="18" r={R} fill="none" stroke="#334155" strokeWidth="3.5" />
+              <circle cx="18" cy="18" r={R} fill="none" stroke={C.ok} strokeWidth="3.5" strokeLinecap="round" strokeDasharray={`${(completion / 100) * anim * CIRC} ${CIRC}`} />
+            </svg>
+            <span className="absolute inset-0 flex items-center justify-center text-lg font-bold text-white tabular-nums">{n(completion)}%</span>
+          </div>
+          <div className="min-w-0">
+            <span className={cardTitle}>{a.cCompletion}</span>
+            <ul className="mt-2 space-y-1 text-xs text-slate-300">
+              <li className="flex gap-2"><span className="text-emerald-300 font-semibold tabular-nums">{n(87)}</span> {a.kCompleted}</li>
+              <li className="flex gap-2"><span className="text-red-300 font-semibold tabular-nums">{n(6)}</span> {a.kCancelled}</li>
+              <li className="flex gap-2"><span className="text-orange-300 font-semibold tabular-nums">{n(3)}</span> {a.cNoShows}</li>
+            </ul>
+          </div>
+        </div>
+        <div className={`${card} sm:col-span-2 lg:col-span-1`}>
+          <span className={cardTitle}>{a.cTop}</span>
+          <ul className="mt-2 space-y-1.5">
+            {top.map(([w, v]) => (
+              <li key={w} className="flex items-center gap-2 text-xs">
+                <span className="w-20 shrink-0 truncate text-slate-300">{w}</span>
+                <span className="flex-1 h-1.5 rounded-full bg-slate-700 overflow-hidden"><span className="block h-full rounded-full bg-blue-500" style={{ width: `${(v / top[0][1]) * 100 * anim}%` }} /></span>
+                <span className="w-8 text-right tabular-nums text-slate-300">{n(v)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </div>
+      <div className={card}>
+        <span className={cardTitle}>{a.cDrivers}</span>
+        <table className="mt-2 w-full text-[11px] lg:text-xs tabular-nums">
+          <thead>
+            <tr className="text-slate-500">
+              <th className="py-1 text-left font-medium">{a.cDriver}</th>
+              <th className="py-1 px-1 text-right font-medium">{a.cTrips}</th>
+              <th className="py-1 px-1 text-right font-medium">{a.kCompleted}</th>
+              <th className="py-1 px-1 text-right font-medium">{a.kCancelled}</th>
+              <th className="py-1 pl-1 text-right font-medium">{a.cNoShows}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {drivers.map(([d, trips, done, canc, ns]) => (
+              <tr key={d} className="border-t border-slate-700/60">
+                <td className="py-1.5 font-semibold text-slate-200 whitespace-nowrap">{d}</td>
+                <td className="py-1.5 px-1 text-right text-white">{n(trips)}</td>
+                <td className="py-1.5 px-1 text-right text-emerald-300">{n(done)}</td>
+                <td className="py-1.5 px-1 text-right text-red-300">{n(canc)}</td>
+                <td className="py-1.5 pl-1 text-right text-orange-300">{n(ns)}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
       </div>
     </div>
   );
