@@ -19,6 +19,16 @@ import { PhoneFrame16 } from "./PhoneFrame16";
 // Deliberately NOT drawn (per the reality audit): no delivery/read receipt on an
 // action, no reply affordance, no second card alongside the first — the priority
 // chain renders exactly one. Client player; static frame on reduced-motion.
+//
+// The ramp step shows the per-ramp driver instructions as the product renders them
+// (owner, 2026-11-28; ADR-050): the cycles alternate Dock 4, which follows its
+// department's set ("Dry goods", the catalog's standard preset), and Dock 7, which has
+// its own set (the refrigerated preset). The texts are renderDriverInstructions' own
+// output in each language (packages/shared/src/driver-instructions, f10Page.rampSetA/B),
+// one row per group with the group's icon and ⚠ warnings; then the app's
+// "I have read and accept the instructions", which the driver taps, and the acceptance
+// travels back to the dispatcher's "Ramp instructions" panel ("Not accepted yet" ->
+// "Accepted at 14:36 (from the app)"). Labels are the driver web's and the dashboard's own.
 
 // ---- real FontAwesome glyphs, redrawn as stroke paths ----
 const HOURGLASS = <><path d="M6 2h12M6 22h12" /><path d="M8 2v4c0 2.2 4 3.8 4 6s-4 3.8-4 6v4" /><path d="M16 2v4c0 2.2-4 3.8-4 6s4 3.8 4 6v4" /></>;
@@ -60,6 +70,20 @@ const ACTIONS: Act[] = [
   { key: "ramp", menuIc: WAREHOUSE, menuCol: "#22c55e", cardIc: WAREHOUSE, pulse: false, wrap: "bg-green-900/25 border-green-500/30", chip: "bg-green-500/20", ic: "text-green-400", head: "text-green-300", ttl: "text-green-200" },
 ];
 
+// The instruction groups' icons, after the catalog's Font Awesome ones (faTruckArrowRight,
+// faTruckRampBox, faPeopleCarryBox, faHelmetSafety, faShieldHalved, faClipboardCheck,
+// faRightFromBracket), redrawn as stroke paths.
+const BOX = <><rect x="4" y="9" width="16" height="11" rx="1.5" /><path d="M4 13.5h16M9.5 9V5.5h5V9" /></>;
+const HELMET = <><path d="M4 16a8 8 0 0 1 16 0" /><path d="M2.5 16h19v2.5h-19z" /><path d="M12 8v4" /></>;
+const SHIELD = <path d="M12 3l7 3v5c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6z" />;
+const CLIPBOARD = <><rect x="5" y="4" width="14" height="17" rx="2" /><path d="M9.5 4h5v3h-5zM9 14l2 2 4-4" /></>;
+const EXIT = <><path d="M14 4h4a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2h-4" /><path d="M10 16l4-4-4-4M14 12H4" /></>;
+const GROUP_IC: Record<string, ReactNode> = {
+  arrival: TRUCK, vehicle: WAREHOUSE, operation: BOX, ppe: HELMET, site_rules: SHIELD, cargo_docs: CLIPBOARD, departure: EXIT,
+};
+type RampLine = { g: string; p: string; sep: string; s: { t: string; w: boolean }[] };
+const ACCEPT_TIME = "14:36";
+
 // ---- dispatcher card geometry, in cqw of the stage ----
 // Fixed on purpose: the simulated cursor is placed with right/top in cqw, so
 // every target must be computable without measuring the DOM. The card is
@@ -79,9 +103,11 @@ const AT_SEND = { r: 8, t: CARD_H - 4.4 };
 // the order the loop sends in. Starts on `call_to_office` so the very first
 // swap is a colour change away from the amber card the phone opens on, and all
 // four types get their turn before it repeats.
-// wait -> office -> parking -> free text -> RAMP. The ramp closes the cycle
-// because it is what the whole exchange was for; the briefing then opens the next.
-const SEQ = [1, 2, 3, 0, 4];
+// Two cycles, each closing on the RAMP because that is what the exchange is for, and
+// alternating the docks so the per-ramp sets differ: wait -> parking -> Dock 4 (its
+// department's set), then office -> free text -> Dock 7 (its own set). All five action
+// types get their turn across the pair; the briefing opens each cycle.
+const CYCLES: { seq: number[]; ramp: 0 | 1 }[] = [{ seq: [0, 2, 4], ramp: 0 }, { seq: [1, 3, 4], ramp: 1 }];
 
 // Every step of the loop is one frame object, so a render never has to stitch
 // several useStates together.
@@ -94,12 +120,17 @@ type Frame = {
   card: number; // the one "What to do" card the driver has
   pkt: number; // bumped per send -> remounts the packet so its flight replays
   cur: { r: number; t: number; down: boolean; on: boolean };
+  ramp: 0 | 1;     // which dock the ramp step assigns (and so which instruction set)
+  panel: boolean;  // the dispatcher's "Ramp instructions" panel, once the ramp is sent
+  tap: boolean;    // the driver's finger on "I have read and accept"
+  accepted: boolean; // the driver's acceptance, on the phone
+  back: number;    // bumped when the acceptance travels back -> replays the packet
+  seen: boolean;   // the acceptance has reached the dispatcher's panel
 };
-const LIVE_START: Frame = { gate: true, agreed: false, menu: false, hover: null, sel: null, card: 0, pkt: 0, cur: { ...AT_IDLE, down: false, on: false } };
-// reduced motion gets the frame that carries the most meaning: the menu open on
-// Call to Office and its blue card already on the phone — the whole mechanic
-// readable without a single frame of motion.
-const STATIC_FRAME: Frame = { gate: false, agreed: false, menu: true, hover: 1, sel: 1, card: 1, pkt: 0, cur: { ...AT_ITEM(1), down: false, on: true } };
+const LIVE_START: Frame = { gate: true, agreed: false, menu: false, hover: null, sel: null, card: 0, pkt: 0, cur: { ...AT_IDLE, down: false, on: false }, ramp: 0, panel: false, tap: false, accepted: false, back: 0, seen: false };
+// reduced motion gets the frame that carries the most meaning: Dock 4 assigned, its
+// instructions on the phone and accepted, and the dispatcher's panel saying so.
+const STATIC_FRAME: Frame = { gate: false, agreed: false, menu: false, hover: null, sel: 4, card: 4, pkt: 0, cur: { ...AT_SEND, down: false, on: false }, ramp: 0, panel: true, tap: false, accepted: true, back: 0, seen: true };
 
 // prefers-reduced-motion read as an external store rather than synced into state
 // from an effect: setState in an effect body is a cascading render, and the
@@ -158,7 +189,9 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
   // what the driver actually reads under the heading — the real bodies from the
   // driver app, not the dispatcher's menu wording (custom is free text, so it is
   // shown verbatim exactly as the dispatcher typed it)
-  const BODIES = [f.descWait, f.descOffice, f.descParking, f.descCustom, f.descRamp];
+  const BODIES = [f.descWait, f.descOffice, f.descParking, f.descCustom, ""];
+  const RAMPS = [f.uiRampA, f.uiRampB];
+  const SETS = [f.rampSetA, f.rampSetB] as RampLine[][];
 
   const reduced = useSyncExternalStore(rmSubscribe, rmGet, rmGetServer);
   const [s, set] = useState<Frame>(LIVE_START);
@@ -174,44 +207,61 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
     const click = async () => { await down(true); await sleep(160); await down(false); };
     const moveTo = (p: { r: number; t: number }) => set((v) => ({ ...v, cur: { ...v.cur, ...p, on: true } }));
     (async () => {
-      for (let k = 0; !cancelled; k++) {
-        const i = SEQ[k % SEQ.length];
-        // Each full pass is one driver's journey, and every journey starts at the
+      for (let c = 0; !cancelled; c++) {
+        const cyc = CYCLES[c % CYCLES.length];
+        // Each cycle is one driver's journey, and every journey starts at the
         // briefing — so the gate replays per cycle rather than once per mount,
         // which almost nobody would ever see. It is still a ONE-time gate within
         // a check-in: it never reappears between instructions.
-        if (k % SEQ.length === 0) {
-          set((v) => ({ ...v, gate: true, agreed: false, menu: false, sel: null, hover: null }));
-          await sleep(1100);
-          set((v) => ({ ...v, agreed: true }));
-          await sleep(1600);
-          set((v) => ({ ...v, gate: false }));
-          await sleep(500);
+        set((v) => ({ ...v, gate: true, agreed: false, menu: false, sel: null, hover: null, card: 0, ramp: cyc.ramp, panel: false, tap: false, accepted: false, seen: false }));
+        await sleep(1100);
+        set((v) => ({ ...v, agreed: true }));
+        await sleep(1600);
+        set((v) => ({ ...v, gate: false }));
+        await sleep(500);
+        for (const i of cyc.seq) {
+          if (cancelled) break;
+          // 1) open the Actions dropdown
+          moveTo(AT_BTN); await sleep(650);
+          await click();
+          set((v) => ({ ...v, menu: true, sel: null })); await sleep(400);
+          // 2) pick the action
+          moveTo(AT_ITEM(i)); await sleep(620);
+          set((v) => ({ ...v, hover: i })); await sleep(500);
+          await click();
+          set((v) => ({ ...v, menu: false, hover: null, sel: i })); await sleep(400);
+          // 3) press Send Instruction
+          moveTo(AT_SEND); await sleep(600);
+          await click();
+          // 4) it crosses the realtime link and REPLACES the driver's card
+          set((v) => ({ ...v, pkt: v.pkt + 1 })); await sleep(560);
+          if (cancelled) break;
+          if (i !== 4) {
+            set((v) => ({ ...v, card: i })); await sleep(1200);
+            set((v) => ({ ...v, sel: null })); await sleep(400);
+            continue;
+          }
+          // 5) the ramp: its instructions on the phone, the panel waiting on the dashboard
+          set((v) => ({ ...v, card: 4, panel: true, cur: { ...v.cur, on: false } })); await sleep(2600);
+          // 6) the driver reads, then taps "I have read and accept the instructions"
+          set((v) => ({ ...v, tap: true })); await sleep(380);
+          set((v) => ({ ...v, tap: false, accepted: true })); await sleep(450);
+          // 7) the acceptance travels back and the dispatcher's panel shows it
+          set((v) => ({ ...v, back: v.back + 1 })); await sleep(620);
+          set((v) => ({ ...v, seen: true })); await sleep(3200);
         }
-        // 1) open the Actions dropdown
-        moveTo(AT_BTN); await sleep(650);
-        await click();
-        set((v) => ({ ...v, menu: true, sel: null })); await sleep(400);
-        // 2) pick one of the four action types
-        moveTo(AT_ITEM(i)); await sleep(620);
-        set((v) => ({ ...v, hover: i })); await sleep(500);
-        await click();
-        set((v) => ({ ...v, menu: false, hover: null, sel: i })); await sleep(400);
-        // 3) press Send Instruction
-        moveTo(AT_SEND); await sleep(600);
-        await click();
-        // 4) it crosses the realtime link and REPLACES the driver's card
-        set((v) => ({ ...v, pkt: v.pkt + 1 })); await sleep(560);
-        if (cancelled) break;
-        set((v) => ({ ...v, card: i })); await sleep(1200);
-        set((v) => ({ ...v, sel: null })); await sleep(400);
       }
     })();
     return () => { cancelled = true; io.disconnect(); };
   }, [reduced]);
 
-  const { gate, agreed, menu, hover, sel, card, pkt, cur } = reduced ? STATIC_FRAME : s;
+  const { gate, agreed, menu, hover, sel, card, pkt, cur, ramp, panel, tap, accepted, back, seen } = reduced ? STATIC_FRAME : s;
   const a = ACTIONS[card];
+  const rampName = RAMPS[ramp];
+  const lines = SETS[ramp];
+  // the set's source, as the dashboard names it: Dock 4 follows its department, Dock 7 has its own
+  const source = ramp === 0 ? f.uiFromDept.replace("{name}", f.uiDept) : f.uiOwnRamp.replace("{name}", rampName);
+  const segText = (ln: RampLine) => ln.s.map((x) => (x.w ? `⚠ ${x.t}` : x.t)).join(ln.sep);
 
   return (
     <div ref={rootRef} className="@container absolute inset-0 p-[3cqw] flex items-center justify-center gap-[1cqw] text-slate-200 select-none" aria-hidden="true">
@@ -247,6 +297,32 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
                 </span>
               ))}
             </div>
+            {/* the check-in's "Ramp instructions" panel, as the dashboard shows it once a ramp
+                is assigned: the dock, where its set comes from, the lines, and whether the
+                driver accepted them (and from where) */}
+            {panel && (
+              <div className="f10-cardin absolute inset-[1.2cqw] z-10 rounded-[1.1cqw] border border-slate-600/80 bg-slate-800/95 p-[1.3cqw] flex flex-col gap-[0.7cqw]">
+                <span className="flex items-center gap-[1cqw]">
+                  <Ic d={LISTCHECK} className="w-[2cqw] h-[2cqw] text-green-400 shrink-0" w="2" />
+                  <span className="text-white font-semibold text-[1.45cqw] truncate">{f.uiDashInstr}</span>
+                </span>
+                <span className="flex">
+                  <span className={`inline-flex items-center gap-[0.6cqw] rounded-full px-[1cqw] py-[0.35cqw] text-[1.15cqw] font-semibold whitespace-nowrap transition-colors duration-300 ${seen ? "bg-green-500/15 text-green-300 border border-green-500/40" : "bg-amber-500/10 text-amber-300 border border-amber-500/30"}`}>
+                    {seen && <svg viewBox="0 0 24 24" className="w-[1.3cqw] h-[1.3cqw]" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 6" /></svg>}
+                    {seen ? f.uiAcceptedApp.replace("{time}", ACCEPT_TIME) : f.uiPending}
+                  </span>
+                </span>
+                <span className="text-slate-400 text-[1.2cqw] truncate"><span className="text-slate-200 font-semibold">{rampName}</span> · {source}</span>
+                <span className="flex flex-col gap-[0.3cqw] min-h-0 overflow-hidden">
+                  {lines.map((ln, li) => (
+                    <span key={li} className="flex items-center gap-[0.8cqw] text-[1.1cqw] leading-[1.6] text-slate-300 min-w-0">
+                      <Ic d={GROUP_IC[ln.g] ?? LISTCHECK} className="w-[1.5cqw] h-[1.5cqw] text-slate-400 shrink-0" w="2" />
+                      <span className="truncate">{ln.p && <span className="font-semibold text-slate-100">{ln.p} </span>}{segText(ln)}</span>
+                    </span>
+                  ))}
+                </span>
+              </div>
+            )}
             {/* w-26 so the longest localized label (DE "Zum Parkplatz schicken") stays unclipped */}
             {menu && (
               <div className="f10-menu absolute right-[1.8cqw] z-20 w-[26cqw] rounded-[1.1cqw] border border-slate-600 bg-slate-800 shadow-2xl flex flex-col" style={{ top: "1.2cqw", padding: "1cqw", gap: "0.6cqw" }}>
@@ -269,7 +345,7 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
               {sel !== null ? (
                 <span className="inline-flex min-w-0 max-w-full items-center gap-[1cqw] rounded-full border border-slate-600 bg-slate-800 px-[1.4cqw] py-[0.7cqw] text-[1.5cqw] font-semibold text-white">
                   <Ic d={ACTIONS[sel].menuIc} className="w-[2cqw] h-[2cqw] shrink-0" w="1.9" col={ACTIONS[sel].menuCol} />
-                  <span className="truncate">{LABELS[sel]}</span>
+                  <span className="truncate">{sel === 4 ? rampName : LABELS[sel]}</span>
                 </span>
               ) : (
                 <span className="h-[1.4cqw] w-[16cqw] self-center rounded-full bg-slate-700/50" />
@@ -301,6 +377,10 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
         {/* the instruction itself, crossing the postgres_changes subscription */}
         {pkt > 0 && (
           <span key={pkt} className="f10-pkt absolute left-0 top-1/2 -mt-[0.7cqw] w-[1.4cqw] h-[1.4cqw] rounded-full bg-sky-400 shadow-[0_0_1.4cqw_rgba(56,189,248,0.9)]" style={{ ["--f10-dx" as string]: "10cqw" }} />
+        )}
+        {/* the driver's acceptance, travelling back to the dashboard */}
+        {back > 0 && (
+          <span key={`b${back}`} className="f10-pkt absolute right-0 top-1/2 -mt-[0.7cqw] w-[1.4cqw] h-[1.4cqw] rounded-full bg-green-400 shadow-[0_0_1.4cqw_rgba(74,222,128,0.9)]" style={{ ["--f10-dx" as string]: "-10cqw" }} />
         )}
         <span className="relative inline-flex items-center gap-[0.7cqw] rounded-full border border-sky-500/40 bg-slate-900 px-[1cqw] py-[0.5cqw] text-[1.2cqw] font-semibold text-sky-300 whitespace-nowrap">
           <span className="relative flex w-[0.9cqw] h-[0.9cqw] shrink-0">
@@ -370,16 +450,64 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
                   <span className={`w-[9cqw] h-[9cqw] rounded-full flex items-center justify-center shrink-0 ${a.chip} ${a.pulse ? "animate-pulse" : ""}`}>
                     <Ic d={a.cardIc} className={`w-[4.6cqw] h-[4.6cqw] ${a.ic}`} w="1.9" />
                   </span>
-                  <span className={`font-semibold text-[3.2cqw] ${a.head}`}>{f.uiWhatToDo}</span>
+                  <span className={`font-semibold text-[3.2cqw] ${a.head}`}>{a.key === "ramp" ? f.uiAssignedRamp : f.uiWhatToDo}</span>
                 </span>
-                <span className={`font-bold leading-tight ${a.ttl} ${a.small ? "text-[4.4cqw]" : "text-[5.2cqw]"}`}>{LABELS[card]}</span>
-                <span className="text-slate-300 text-[2.7cqw] leading-snug">{BODIES[card]}</span>
+                {a.key === "ramp" ? (
+                  <span className={`font-bold leading-tight ${a.ttl} text-[5.2cqw]`}>{f.goToRamp.replace("{rampName}", rampName)}</span>
+                ) : (
+                  <>
+                    <span className={`font-bold leading-tight ${a.ttl} ${a.small ? "text-[4.4cqw]" : "text-[5.2cqw]"}`}>{LABELS[card]}</span>
+                    <span className="text-slate-300 text-[2.7cqw] leading-snug">{BODIES[card]}</span>
+                  </>
+                )}
+                {/* the ramp's instructions, first in the card: one row per group, ⚠ warnings
+                    in bold amber, then the acceptance the warehouse asks for */}
+                {a.key === "ramp" && (
+                  <span className="flex flex-col gap-[1.9cqw] rounded-[1.8cqw] bg-slate-900/50 border border-slate-700/60 p-[2.4cqw]">
+                    <span className="flex items-center gap-[1.4cqw] text-white font-semibold text-[3.4cqw]">
+                      <Ic d={LISTCHECK} className="w-[3.8cqw] h-[3.8cqw] text-green-400" w="2" />{f.uiAppInstr}
+                    </span>
+                    {lines.map((ln, li) => (
+                      <span key={li} className="flex items-start gap-[1.8cqw] text-[2.95cqw] leading-snug text-slate-300">
+                        <Ic d={GROUP_IC[ln.g] ?? LISTCHECK} className="w-[3.6cqw] h-[3.6cqw] mt-[0.2cqw] text-green-300/80 shrink-0" w="1.9" />
+                        <span>
+                          {ln.p && <span className="font-bold text-slate-100">{ln.p} </span>}
+                          {ln.s.map((x, xi) => (
+                            <span key={xi}>
+                              {xi > 0 && ln.sep}
+                              {x.w ? <span className="font-bold text-amber-300">⚠&nbsp;{x.t}</span> : x.t}
+                            </span>
+                          ))}
+                        </span>
+                      </span>
+                    ))}
+                    <span className="relative mt-[0.6cqw]">
+                      {accepted ? (
+                        <span className="f10-cardin flex items-center justify-center gap-[1.2cqw] rounded-[1.8cqw] border border-green-500/50 bg-green-500/10 text-green-300 font-semibold text-[3.1cqw] py-[2.3cqw]">
+                          <svg viewBox="0 0 24 24" className="w-[3.5cqw] h-[3.5cqw]" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round" strokeLinejoin="round"><path d="M5 12l5 5L20 6" /></svg>
+                          {f.uiAcceptedAt.replace("{time}", ACCEPT_TIME)}
+                        </span>
+                      ) : (
+                        <span className={`block rounded-[1.8cqw] text-white text-center font-semibold text-[3.1cqw] py-[2.3cqw] px-[1.6cqw] transition-transform duration-150 ${tap ? "scale-[0.97]" : ""}`} style={{ background: "#15803d" }}>
+                          {f.uiAccept}
+                        </span>
+                      )}
+                      {/* the driver's finger */}
+                      {tap && (
+                        <span className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-[8cqw] h-[8cqw] pointer-events-none">
+                          <span className="absolute inset-0 rounded-full bg-white/40 animate-ping" />
+                          <span className="absolute inset-[2cqw] rounded-full bg-white/70" />
+                        </span>
+                      )}
+                    </span>
+                  </span>
+                )}
                 {/* Only the ramp card carries these. The photo is the ramp's own
                     (ramps_docks.photos) and Maps is a DEEP LINK into the driver's
                     native app — the product has no embedded map, so none is drawn. */}
                 {a.key === "ramp" && (
                   <>
-                    <span className="relative block h-[17cqw] rounded-[1.8cqw] overflow-hidden bg-gradient-to-b from-slate-500 to-slate-700">
+                    <span className="relative block h-[12cqw] rounded-[1.8cqw] overflow-hidden bg-gradient-to-b from-slate-500 to-slate-700">
                       <svg viewBox="0 0 100 40" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
                         <rect width="100" height="40" fill="#64748b" />
                         <rect y="26" width="100" height="14" fill="#475569" />
@@ -388,7 +516,7 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
                         <rect x="46" y="6" width="28" height="22" rx="1" fill="#334155" />
                         <rect x="49" y="9" width="22" height="16" rx="1" fill="#1e293b" />
                         <rect x="20" y="27" width="60" height="1.6" fill="#fbbf24" />
-                        <text x="22" y="22" fontSize="9" fontWeight="bold" fill="#e2e8f0">4</text>
+                        <text x="22" y="22" fontSize="9" fontWeight="bold" fill="#e2e8f0">{ramp === 0 ? 4 : 7}</text>
                       </svg>
                       <span className="absolute bottom-[1.2cqw] right-[1.2cqw] rounded-full bg-black/60 text-white text-[2cqw] px-[1.8cqw] py-[0.7cqw] flex items-center gap-[0.9cqw]">
                         <Ic d={CAMERA} className="w-[2.4cqw] h-[2.4cqw]" w="1.9" />{f.uiPhotos}
@@ -402,8 +530,9 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
               </div>
             </div>
 
-            {/* the rest of the real status page: the check-in's QR + short id */}
-            <div className="mx-[3cqw] mb-[3cqw] rounded-[2.4cqw] bg-slate-900/50 p-[3cqw] flex flex-col items-center justify-center gap-[2cqw] flex-1 min-h-0">
+            {/* the rest of the real status page: the check-in's QR + short id (below the
+                fold while the ramp card, the longest, fills the screen) */}
+            <div className={`mx-[3cqw] mb-[3cqw] rounded-[2.4cqw] bg-slate-900/50 p-[3cqw] flex-col items-center justify-center gap-[2cqw] flex-1 min-h-0 ${a.key === "ramp" ? "hidden" : "flex"}`}>
               <span className="w-[30cqw] h-[30cqw] rounded-[1.6cqw] bg-white p-[1.6cqw] block shrink-0"><QRBlock /></span>
               <span className="text-[2.2cqw] text-slate-500 font-mono">a3f8c1d2…</span>
             </div>

@@ -178,3 +178,22 @@ describe("cloud scene (f9)", () => {
     expect(links.filter(([x]) => x > 600 && x < 1200).length).toBe(3); // warehouses 2 (two) and 4 on the right
   });
 });
+
+describe("driver instructions scene (f10)", () => {
+  // The ramp step shows renderDriverInstructions' own output (Logistiq packages/shared, the
+  // catalog's standard preset for Dock 4 and refrigerated for Dock 7), one row per group,
+  // and the driver web's and dashboard's own labels (owner, 2026-11-28).
+  const GROUPS = ["arrival", "vehicle", "operation", "ppe", "site_rules", "cargo_docs", "departure"];
+  it.each(locales)("carries two real per-ramp instruction sets, with warnings, in %s", (locale) => {
+    const f = translations[locale].f10Page;
+    for (const set of [f.rampSetA, f.rampSetB]) {
+      for (const line of set) expect(GROUPS, `${locale} ${line.g}`).toContain(line.g);
+      expect(set.some((line) => line.s.some((seg) => seg.w)), locale).toBe(true);
+    }
+    expect(f.rampSetB.some((line) => line.g === "cargo_docs"), locale).toBe(true); // the reefer's seal and temperature
+    expect(f.goToRamp).toContain("{rampName}");
+    expect(f.uiAcceptedAt).toContain("{time}");
+    expect(f.uiAcceptedApp).toContain("{time}");
+    expect(f.uiFromDept).toContain("{name}");
+  });
+});
