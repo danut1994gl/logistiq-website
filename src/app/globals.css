@@ -1102,12 +1102,13 @@ select:focus {
 
 /* ---- Automatic Location Detection (feature 12): geofence draw + on-device test ----
    Map side is driven by React state; these only carry the per-element motion.
+   The truck has no rule here: GeofenceScene's rAF player sets its transform
+   attribute each frame (a CSS transition on it would smear the drive).
    transform-box: view-box makes px transforms resolve in SVG user units, and
    transform-origin: 0 0 pins rotation to the marker's own anchor after translate.
    Phone side reproduces auto_checkin_banner.dart exactly: fadeIn+slideY over
    300ms, and two white rings scaling 0.5 -> 1.5 over 1500ms, 750ms apart. */
 .gf12-cursor { transform-box: view-box; transform-origin: 0 0; transition: transform 520ms cubic-bezier(0.4, 0, 0.2, 1), opacity 300ms ease; }
-.gf12-truck { transform-box: view-box; transform-origin: 0 0; transition: transform 1600ms linear; }
 .gf12-click { transform-box: view-box; animation: gf12-click 440ms ease-out both; }
 @keyframes gf12-click { from { transform: scale(0.2); opacity: 0.9; } to { transform: scale(1.7); opacity: 0; } }
 .gf12-vtx { transform-box: view-box; animation: gf12-vtx 280ms cubic-bezier(0.34, 1.56, 0.64, 1) both; }
@@ -1131,7 +1132,7 @@ select:focus {
 .gf12-ripple { animation: gf12-ripple 520ms ease-out both; }
 @keyframes gf12-ripple { from { transform: scale(0.15); opacity: 0.55; } to { transform: scale(1.8); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) {
-  .gf12-cursor, .gf12-truck { transition: none !important; }
+  .gf12-cursor { transition: none !important; }
   .gf12-click, .gf12-vtx, .gf12-ping, .gf12-fill, .gf12-chip, .gf12-ray, .gf12-xdot,
   .gf12-bannerin, .gf12-pulse, .gf12-coach, .gf12-ripple { animation: none !important; }
   .gf12-ray { stroke-dashoffset: 0 !important; }

@@ -5,6 +5,7 @@ import type { Translations } from "@/lib/i18n/translations";
 import type { Locale } from "@/lib/i18n/config";
 import { PhoneFrame16 } from "./PhoneFrame16";
 import { DRIVER_POOLS } from "./driverPools";
+import { BAYS, DRIVE_MS, ENTRANCE_FLARE as FLARE, GATE_X, POSE_PARKED, POSE_START, bodyTransform, fixMs, poseAt } from "./geofenceDrive";
 
 // Automatic Location Detection (feature 12) — the honest version of the mechanic.
 // LEFT: the operator's map. A cursor arms "Draw Zone" and clicks 4 vertices; the
@@ -37,21 +38,27 @@ const V = [
   { x: 520, y: 330 },
   { x: 166, y: 348 },
 ];
-// the driver's own marker: in off-map on the road, then a left turn through the
-// gate into the yard. Rotation interpolates with the translate, so it arcs.
-const TRUCK = [
-  { x: -60, y: 414, r: 0, d: 0 },
-  { x: 304, y: 414, r: 0, d: 1800 },
-  { x: 304, y: 268, r: -90, d: 1500 },
-];
-// where the ray-cast lands: a horizontal ray right from the marker crosses the
-// right-hand edge V1->V2 (at x=514.7) exactly once => odd => inside. The left
-// edge V3->V0 also spans this y, but it sits at x=160 — behind the marker, so a
-// rightward ray never counts it. That asymmetry is the whole reason the real
-// algorithm only tallies crossings with `P.x < x` (location_service.dart:60-87).
-const RAY_Y = 268;
-const RAY_X0 = 304;
-const HIT_X = 515;
+// The driver's truck: it comes along the bottom road in its own lane, brakes,
+// swings left through the gate, rolls up the yard and pulls into a bay — a towed
+// trailer and a planned speed, precomputed in ./geofenceDrive.
+//
+// The phone's one fix: taken as the truck rolls in through the gate, a truck's
+// length past the polygon's edge (y=300 rather than right on the line, so the
+// ray's crossing dot stays clear of the V2 vertex), so the test fires as the
+// truck is really inside. The
+// truck drives on to its bay; the halo, ray and chip stay on the fix, because
+// they are that one reading — never a trail.
+// where the ray-cast lands: a horizontal ray right from the fix crosses the
+// right-hand edge V1->V2 exactly once => odd => inside. The left edge V3->V0
+// also spans this y, but it sits behind the fix, so a rightward ray never counts
+// it. That asymmetry is the whole reason the real algorithm only tallies
+// crossings with `P.x < x` (location_service.dart:60-87).
+const RAY_Y = 300;
+const RAY_X0 = GATE_X;
+const HIT_X = V[1].x + ((V[2].x - V[1].x) * (RAY_Y - V[1].y)) / (V[2].y - V[1].y);
+const FIX_MS = fixMs(V, RAY_Y);
+// the "On device" chip sits on the ray, clear of the aisle the truck turns in
+const CHIP = { x: 418, y: RAY_Y - 28 };
 
 const CURSOR_HOME = { x: 300, y: 300 };
 const CURSOR_BTN = { x: 60, y: 484 };
@@ -158,7 +165,6 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
   const [cur, setCur] = useState(CURSOR_HOME);
   const [sCurOn, setCurOn] = useState(true);
   const [clickN, setClickN] = useState(0);
-  const [sSeg, setSeg] = useState(0);
   const [sInside, setInside] = useState(false);
   const [sRay, setRay] = useState(false);
   const [fading, setFading] = useState(false);
@@ -166,6 +172,11 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
   // the phone runs one screen behind the map: home -> banner -> tap -> form
   const [sPhone, setPhone] = useState<"home" | "banner" | "tap" | "form">("home");
   const rootRef = useRef<HTMLDivElement>(null);
+  // the truck's two bodies are moved by the drive's rAF player directly, so a
+  // 60 fps drive never re-renders the scene; React only ever sets their
+  // start (or, on reduced motion, parked) pose
+  const cabRef = useRef<SVGGElement>(null);
+  const trailerRef = useRef<SVGGElement>(null);
 
   // Reduced-motion static frame: the zone is drawn, the marker is inside, the
   // test has run and the banner is up with its tap hint — the whole argument of
@@ -174,7 +185,6 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
   const drawing = reduced ? false : sDrawing;
   const closed = reduced ? true : sClosed;
   const curOn = reduced ? false : sCurOn;
-  const seg = reduced ? TRUCK.length - 1 : sSeg;
   const inside = reduced ? true : sInside;
   const ray = reduced ? true : sRay;
   const phone = reduced ? "banner" : sPhone;
@@ -186,6 +196,24 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
     if (rootRef.current) io.observe(rootRef.current);
     const sleep = (ms: number) => new Promise<void>((res) => { const s = Date.now(); const tick = () => { if (cancelled) return res(); if (visible && Date.now() - s >= ms) return res(); setTimeout(tick, visible ? 90 : 150); }; setTimeout(tick, 90); });
     const click = async () => { setClickN((n) => n + 1); await sleep(170); };
+    // the drive: real elapsed time, paused while the scene is off screen, with a
+    // capped step so a background tab resumes where it was instead of jumping
+    let raf = 0;
+    const drive = (onFix: () => void) => new Promise<void>((res) => {
+      let el = 0, last = -1, fixed = false;
+      const step = (now: number) => {
+        if (cancelled) { if (!fixed) onFix(); return res(); }
+        if (last >= 0 && visible) el += Math.min(now - last, 50);
+        last = now;
+        const p = poseAt(el);
+        cabRef.current?.setAttribute("transform", bodyTransform(p, "cab"));
+        trailerRef.current?.setAttribute("transform", bodyTransform(p, "trailer"));
+        if (!fixed && el >= FIX_MS) { fixed = true; onFix(); }
+        if (el >= DRIVE_MS) return res();
+        raf = requestAnimationFrame(step);
+      };
+      raf = requestAnimationFrame(step);
+    });
 
     (async () => {
       await sleep(700);
@@ -222,14 +250,16 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
         if (cancelled) break;
 
         // 4) the driver pulls in. From here on nothing on this map is the
-        //    operator's — it is the phone testing its own single GPS fix.
-        setSeg(1);
-        await sleep(TRUCK[1].d + 150);
-        setSeg(2);
-        await sleep(TRUCK[2].d + 250);
+        //    operator's — it is the phone testing its own single GPS fix,
+        //    taken as the cab passes the gate into the zone.
+        let onFix = () => {};
+        const atFix = new Promise<void>((res) => { onFix = res; });
+        const parked = drive(() => onFix());
+        await atFix;
         if (cancelled) break;
 
-        // 5) ray-cast on the device: one crossing => inside
+        // 5) ray-cast on the device: one crossing => inside. The truck keeps
+        //    rolling to its bay meanwhile.
         setRay(true);
         await sleep(900);
         setInside(true);
@@ -244,23 +274,24 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
         // 8) the normal check-in form — plate, references, documents, as always
         setPhone("form");
         await sleep(3400);
+        await parked;
         if (cancelled) break;
 
         // reset: fade the overlay out so the polygon does not just blink away
         setFading(true);
         setPhone("home");
         await sleep(520);
-        setPts(0); setClosed(false); setSeg(0); setInside(false); setRay(false);
+        setPts(0); setClosed(false); setInside(false); setRay(false);
         setCur(CURSOR_HOME); setLoop((n) => n + 1);
         await sleep(60);
         setFading(false);
         await sleep(500);
       }
     })();
-    return () => { cancelled = true; io.disconnect(); };
+    return () => { cancelled = true; cancelAnimationFrame(raf); io.disconnect(); };
   }, [reduced]);
 
-  const tp = TRUCK[seg];
+  const pose = reduced ? POSE_PARKED : POSE_START;
   const truckCol = inside ? "#10b981" : "#64748b";
   const truckCab = inside ? "#34d399" : "#94a3b8";
   const showBanner = phone !== "home";
@@ -430,6 +461,10 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
             <rect x={2} y={2} width={656} height={450} fill="#131c26" />
             {/* a plain roadmap — the real modal renders an unstyled GoogleMap */}
             {ROADS.map((r, i) => <rect key={i} x={r.x} y={r.y} width={r.w} height={r.h} fill="#232f3e" />)}
+            <g fill="#232f3e">
+              <path d={`M${288 - FLARE} 396H288V${396 - FLARE}A${FLARE} ${FLARE} 0 0 1 ${288 - FLARE} 396Z`} />
+              <path d={`M${320 + FLARE} 396H320V${396 - FLARE}A${FLARE} ${FLARE} 0 0 0 ${320 + FLARE} 396Z`} />
+            </g>
             <g stroke="#3f4a5a" strokeWidth={1.6} strokeDasharray="9 11" opacity={0.7}>
               <line x1={0} y1={52} x2={660} y2={52} />
               <line x1={0} y1={412} x2={660} y2={412} />
@@ -442,10 +477,11 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
             {/* our yard: building + docks + parking bays + gate posts */}
             <rect x={380} y={126} width={120} height={104} rx={4} fill="#1b2532" stroke="#334155" strokeWidth={1.4} />
             {[392, 412, 432, 452, 472].map((x) => <rect key={x} x={x} y={230} width={12} height={7} rx={1.5} fill="#334155" />)}
+            {/* nose-in truck bays off the yard's aisle, each one a trailer long
+                and a truck and a half wide, so a parked truck really fits one */}
             <g stroke="#2f3d4e" strokeWidth={1.5}>
-              <line x1={186} y1={250} x2={306} y2={250} />
-              {[186, 216, 246, 276, 306].map((x) => <line key={x} x1={x} y1={196} x2={x} y2={250} />)}
-              {[186, 216, 246, 276, 306].map((x) => <line key={`b${x}`} x1={x} y1={250} x2={x} y2={304} />)}
+              <line x1={BAYS.x0} y1={BAYS.ys[0]} x2={BAYS.x0} y2={BAYS.ys[BAYS.ys.length - 1]} />
+              {BAYS.ys.map((y) => <line key={y} x1={BAYS.x0} y1={y} x2={BAYS.x1} y2={y} />)}
             </g>
             <g fill="#475569">
               <rect x={284} y={334} width={5} height={12} rx={1} />
@@ -486,21 +522,27 @@ export function GeofenceScene({ t, locale }: { t: Translations; locale: Locale }
                   stays legible on top of the emerald zone rather than merging
                   into it. LocationAccuracy.high, one shot, never a trail. */}
               {inside && <circle className="gf12-fill" cx={RAY_X0} cy={RAY_Y} r={44} fill="#ffffff" fillOpacity={0.09} stroke="#ffffff" strokeOpacity={0.32} strokeWidth={1.6} />}
-              {/* top-down tractor + trailer: ribs and a windscreen, or it just
-                  reads as a green pill once it turns into the yard */}
-              <g key={`truck-${loop}`} className="gf12-truck" style={{ transform: `translate(${tp.x}px, ${tp.y}px) rotate(${tp.r}deg)`, transitionDuration: `${tp.d}ms` }}>
-                <rect x={-34} y={-11} width={36} height={22} rx={3} fill={truckCol} stroke="#0f1720" strokeWidth={1.6} />
-                <g stroke="#0f1720" strokeWidth={1} opacity={0.4}>
-                  {[-26, -18, -10].map((x) => <line key={x} x1={x} y1={-11} x2={x} y2={11} />)}
+              {/* top-down tractor + trailer, two bodies on one fifth wheel: the
+                  trailer is towed, so it cuts inside a turn and straightens
+                  out after it. Ribs and a windscreen, or it just reads as a
+                  green pill once it turns into the yard. */}
+              <g key={`truck-${loop}`}>
+                <g ref={trailerRef} transform={bodyTransform(pose, "trailer")}>
+                  <rect x={-38} y={-9} width={36} height={18} rx={2.5} fill={truckCol} stroke="#0f1720" strokeWidth={1.5} />
+                  <g stroke="#0f1720" strokeWidth={1} opacity={0.4}>
+                    {[-30, -22, -14].map((x) => <line key={x} x1={x} y1={-9} x2={x} y2={9} />)}
+                  </g>
                 </g>
-                <rect x={1} y={-2.5} width={5} height={5} fill="#0f1720" />
-                <rect x={5} y={-10} width={16} height={20} rx={3.5} fill={truckCab} stroke="#0f1720" strokeWidth={1.6} />
-                <rect x={16.5} y={-7} width={3.6} height={14} rx={1.3} fill="#0f1720" opacity={0.55} />
+                <g ref={cabRef} transform={bodyTransform(pose, "cab")}>
+                  <rect x={-3} y={-2.5} width={6} height={5} fill="#0f1720" />
+                  <rect x={2} y={-8.5} width={16} height={17} rx={3.2} fill={truckCab} stroke="#0f1720" strokeWidth={1.5} />
+                  <rect x={13.5} y={-6} width={3.4} height={12} rx={1.2} fill="#0f1720" opacity={0.55} />
+                </g>
               </g>
 
               {/* the point-in-polygon test never leaves the handset */}
               {ray && (
-                <g key={`chip-${loop}`} className="gf12-chip" transform={`translate(${RAY_X0} 206)`}>
+                <g key={`chip-${loop}`} className="gf12-chip" transform={`translate(${CHIP.x} ${CHIP.y})`}>
                   <rect x={-88} y={-16} width={176} height={32} rx={16} fill="#0f1720" fillOpacity={0.95} stroke="#10b981" strokeOpacity={0.55} strokeWidth={1.4} />
                   <g transform="translate(-78 -8) scale(0.66)" fill="none" stroke="#34d399" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">{DeviceIc}</g>
                   <text x={7} y={5} textAnchor="middle" fill="#6ee7b7" style={{ fontSize: 13.5, fontWeight: 600 }}>{f.uiOnDevice}</text>
