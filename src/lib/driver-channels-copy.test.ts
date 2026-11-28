@@ -35,3 +35,33 @@ describe("driver instructions copy (f10)", () => {
     expect(`${f.a1} ${f.v6} ${f.probP2}`).not.toMatch(/no polling|realtime connection|realtime channel/i);
   });
 });
+
+// Dock assignment, chat and the app (f2, f3, f6). Until 2026-11-28 they said the driver "gets
+// the assigned dock automatically by push, SMS and WhatsApp" and "push to the mobile app, plus
+// SMS and WhatsApp". Each channel is the warehouse's to turn on: the status push needs
+// "App Notifications" (chat messages push regardless), SMS goes from the warehouse's own verified
+// Twilio or Vonage account, WhatsApp only when turned on; chat itself starts off for a new
+// warehouse (apps/dashboard/app/dashboard/organizations/actions.ts, chat_enabled: false).
+const APP: Record<Locale, string> = {
+  ro: "Notificări Aplicație", en: "App Notifications", de: "App-Benachrichtigungen", pl: "Powiadomienia w aplikacji",
+  hu: "Alkalmazásértesítések", bg: "Известия в приложението", fr: "Notifications de l'application", nl: "App-meldingen",
+};
+
+describe("dock, chat and app copy: channels the warehouse turns on", () => {
+  it.each(locales)("names the App Notifications switch beside the dock push in %s", (locale) => {
+    const t = translations[locale];
+    for (const [key, text] of Object.entries({
+      "dockPage.a3": t.dockPage.a3, "chatPage.a3": t.chatPage.a3, "chatPage.b2a": t.chatPage.b2a, "f6Page.b2b": t.f6Page.b2b,
+    })) {
+      expect(text, `${locale}.${key}`).toContain(APP[locale]);
+    }
+    expect(t.chatPage.a1).toMatch(/QRGo Self/);
+  });
+
+  it("no longer promises every channel unconditionally", () => {
+    const t = translations.en;
+    expect(t.dockPage.b2a).not.toMatch(/automatically by push, SMS and WhatsApp/);
+    expect(t.chatPage.a3).not.toMatch(/plus SMS and WhatsApp for status alerts/);
+    expect(t.f6Page.b2b).not.toMatch(/every driver instantly/);
+  });
+});
