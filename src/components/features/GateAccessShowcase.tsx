@@ -73,6 +73,7 @@ export function GateAccessShowcase({ t, locale }: { t: Translations; locale: Loc
         idPrefix="ga15"
         title={f.faqTitle}
         items={[
+          { q: f.q5, a: f.a5 },
           { q: f.q1, a: f.a1 },
           { q: f.q2, a: f.a2 },
           { q: f.q3, a: f.a3 },
