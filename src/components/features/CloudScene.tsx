@@ -306,14 +306,14 @@ export function CloudScene({ t }: { t: Translations }) {
           <text x={0} y={5} textAnchor="middle" fill="#4ade80" style={{ fontSize: 13.5, fontWeight: 600 }}>{f.uiBrowser}</text>
         </g>
 
-        {/* what you do NOT need */}
-        <g transform="translate(600 716)">
-          {[f.uiNoServer, f.uiNoInstall, f.uiNoHardware].map((label, i, arr) => {
-            const w = 196, gap = 14;
-            const total = arr.length * w + (arr.length - 1) * gap;
-            const x = -total / 2 + i * (w + gap);
+        {/* what you do NOT need: stacked in the middle, under Live sync (owner, 2026-11-28;
+            until then one row along the bottom, between the lower warehouses' tablets) */}
+        <g transform={`translate(${CX} ${CY + 232})`}>
+          {[f.uiNoServer, f.uiNoInstall, f.uiNoHardware].map((label, i) => {
+            const w = 196, h = 36, gap = 10;
+            const x = -w / 2, y = i * (h + gap);
             return (
-              <g key={i} transform={`translate(${x} 0)`}>
+              <g key={i} transform={`translate(${x} ${y})`}>
                 <rect x={0} y={-18} width={w} height={36} rx={18} fill="#1b2532" stroke="#3f4a5a" />
                 <g stroke="#ef4444" strokeWidth="2.4" strokeLinecap="round">
                   <line x1={22} y1={-6} x2={34} y2={6} /><line x1={34} y1={-6} x2={22} y2={6} />
