@@ -62,6 +62,7 @@ export function DockManagementShowcase({ t, locale }: { t: Translations; locale:
           { q: d.q2, a: d.a2 },
           { q: d.q3, a: d.a3 },
           { q: d.q4, a: d.a4 },
+          { q: d.q5, a: d.a5 },
         ]}
         locale={locale}
         path={featureRel(locale, 2)}

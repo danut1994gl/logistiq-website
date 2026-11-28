@@ -65,3 +65,20 @@ describe("dock, chat and app copy: channels the warehouse turns on", () => {
     expect(t.f6Page.b2b).not.toMatch(/every driver instantly/);
   });
 });
+
+// Ramp changes and the driver's own confirmation (f2, f10). Since 2026-11-17 a changed ramp or
+// spot is told as a change naming the new place and the old one, and one taken back is told as
+// withdrawn (checkin-texts.ts ramp_changed, ramp_withdrawn; QRGo Web status.rampChangedGoTo,
+// rampWithdrawn); every ramp assignment takes an optional 300-character message (text-cap.ts);
+// and a QRGo Web driver confirms "Unloading finished" himself (driverReport.buttonUnloading),
+// which QRGo Driver gets only with its next store version. Until 2026-11-28 f10 said the driver
+// has "no read receipt" and no way to confirm anything.
+describe("ramp changes and the driver's confirmation (f2, f10)", () => {
+  it.each(locales)("says it in %s", (locale) => {
+    const t = translations[locale];
+    expect(t.dockPage.a1).toMatch(/300/);
+    expect(t.dockPage.a5).toMatch(/qrgo\.ro/);
+    expect(t.dockPage.a5).toMatch(/QRGo Driver/);
+    expect(t.f10Page.a4).toContain(t.f10Page.uiAccept);
+  });
+});
