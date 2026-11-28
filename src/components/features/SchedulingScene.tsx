@@ -20,7 +20,11 @@ import { DRIVER_POOLS } from "./driverPools";
 // The loop: three carrier bookings land in the 09:00—10:00 row, the counter ticks
 // 3/3 → 0/3 and the row goes Full; then the first chip walks the real status enum
 // scheduled → confirmed → checked_in (carrier books → operator confirms → the
-// driver's reference matches at the gate).
+// driver finds the booking by its code on qrgo.ro and checks in against it).
+//
+// The drawer carries the booking's 7-character code with its copy button (the
+// dashboard's BookingCodeChip: 7KM 4XPQ, the example the database never mints), and
+// the loop ends on QRGo Web's lookup, „Booking code or order number”, finding it.
 //
 // Deliberately NOT drawn, because the product does not do it: early-arrival
 // detection, real-time lateness, waitlists, auto-suggested alternative slots, or
@@ -53,6 +57,7 @@ const LANDING: Chip[] = [
   { id: 13, ref: "BK-D-0044", status: "scheduled" },
 ];
 const FOCUS = LANDING[0];
+const FOCUS_CODE = "7KM 4XPQ";
 
 // Real dark-mode badge classes from BookingsCalendar.getStatusBadgeColor, and the
 // FontAwesome icons from its getStatusIcon (calendar-check / circle-check / check).
@@ -61,6 +66,7 @@ const CIRCLE_CHECK = <><circle cx="12" cy="12" r="9" /><path d="M8.4 12.2l2.5 2.
 const CHECK = <path d="M4 12.5l5 5L20 6.5" />;
 const CALENDAR = <><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M8 3v4M16 3v4M3 10h18" /></>;
 const CLOCK = <><circle cx="12" cy="12" r="9" /><path d="M12 7v5.2l3.2 1.9" /></>;
+const COPY = <><rect x="9" y="9" width="11" height="11" rx="2" /><path d="M5 15V5a2 2 0 0 1 2-2h8" /></>;
 const LAYERS = <><path d="M12 3 3 7.5l9 4.5 9-4.5L12 3z" /><path d="M3 12l9 4.5 9-4.5" /><path d="M3 16.5 12 21l9-4.5" /></>;
 
 const STATUS_META: Record<Status, { chip: string; icon: ReactNode }> = {
@@ -147,7 +153,7 @@ export function SchedulingScene({ t, locale }: { t: Translations; locale: Locale
         setFocusStatus("confirmed");
         await sleep(1700);
         if (cancelled) return;
-        // 3) …and at the gate the driver's reference matches, so it checks in.
+        // 3) …and the driver finds it by its code on qrgo.ro, so it checks in.
         setFocusStatus("checked_in");
         await sleep(2400);
       }
@@ -236,13 +242,31 @@ export function SchedulingScene({ t, locale }: { t: Translations; locale: Locale
               <Icon d={STATUS_META[focusStatus].icon} className="w-[1.3cqw] h-[1.3cqw] shrink-0" />
               {statusLabel[focusStatus]}
             </span>
+            {/* the booking's code, which never changes, with its copy button */}
+            <span className="flex flex-col gap-[0.5cqw]">
+              <span className="text-[1.05cqw] font-medium uppercase tracking-[0.12em] text-slate-500">{f.uiCode}</span>
+              <span className="self-start inline-flex items-center gap-[0.8cqw] rounded-[0.6cqw] border border-slate-600 bg-slate-800 px-[0.9cqw] py-[0.45cqw]">
+                <span className="font-mono text-[1.5cqw] font-bold tracking-[0.08em] text-white whitespace-nowrap">{FOCUS_CODE}</span>
+                <Icon d={COPY} className="w-[1.3cqw] h-[1.3cqw] text-blue-400 shrink-0" />
+              </span>
+            </span>
             {/* the slot it holds + who is driving it — the booking carries no ETA */}
-            <span className="mt-[0.4cqw] flex flex-col gap-[0.5cqw] border-t border-slate-700/70 pt-[1.1cqw]">
+            <span className="flex flex-col gap-[0.5cqw] border-t border-slate-700/70 pt-[1.1cqw]">
               <span className="flex items-center gap-[0.6cqw] font-mono text-[1.25cqw] text-slate-300">
                 <Icon d={CLOCK} className="w-[1.3cqw] h-[1.3cqw] text-slate-500 shrink-0" />
                 {BASE[ROW_TARGET].start} — {BASE[ROW_TARGET].end}
               </span>
               <span className="text-[1.25cqw] text-slate-400 truncate">{driver.name}</span>
+            </span>
+            {/* the driver's side, once he checks in: QRGo Web finds the booking by its code */}
+            <span className={`mt-auto flex flex-col gap-[0.6cqw] rounded-[1cqw] border border-slate-700 bg-[#0b1219] p-[1cqw] transition-opacity duration-500 ${focusStatus === "checked_in" ? "opacity-100" : "opacity-0"}`}>
+              <span className="text-[1cqw] font-semibold text-slate-500">qrgo.ro</span>
+              <span className="text-[1.05cqw] text-slate-400 leading-snug">{f.uiLookup}</span>
+              <span className="rounded-[0.6cqw] border border-blue-500/70 bg-slate-900 px-[0.8cqw] py-[0.45cqw] font-mono text-[1.35cqw] font-bold tracking-[0.08em] text-white whitespace-nowrap">{FOCUS_CODE}</span>
+              <span className="flex items-start gap-[0.5cqw] text-[1.05cqw] font-semibold text-green-400 leading-snug">
+                <Icon d={CHECK} className="w-[1.2cqw] h-[1.2cqw] shrink-0 mt-[0.15cqw]" />
+                {f.uiFound}
+              </span>
             </span>
           </div>
         </aside>
