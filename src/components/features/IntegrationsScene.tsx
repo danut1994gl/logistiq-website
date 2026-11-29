@@ -6,7 +6,7 @@ import { IntegrationsInfoTip, type TipSide } from "./IntegrationsInfoTip";
 // Systems Integrations & API (feature 16): one clean interconnection map, drawn as a
 // wheel. logistiq.cloud is the hub and eight cards sit around it, each on a spoke aimed
 // at the hub's centre, mirrored left to right and top to bottom:
-//   - above: QRGo Self (the tablet and ticket printer on the office counter);
+//   - above: QRGo Self (the tablet on the office counter, which texts the driver the check-in code);
 //   - left, top to bottom: QRGo Access (the gate scanner, which validates the driver's
 //     check-in against the cloud), the warehouse self-service portal, QRGo Driver;
 //   - below: the carrier portal (a transport company's own dashboard account, booking slots);
@@ -98,8 +98,8 @@ function Card({ x, y, children }: { x: number; y: number; children: ReactNode })
   );
 }
 
-// QRGo Self: the tablet on the office counter, its check-in form confirmed, and the
-// printer beside it handing the driver a ticket.
+// QRGo Self: the tablet on the office counter, its check-in confirmed, and the driver's
+// phone beside it getting the check-in code by SMS.
 function SelfNode({ x, y }: { x: number; y: number }) {
   return (
     <Card x={x} y={y}>
@@ -115,18 +115,15 @@ function SelfNode({ x, y }: { x: number; y: number }) {
       <rect x={-68} y={9} width={30} height={7} rx={3.5} fill="#22c55e" />
       <circle cx={2} cy={-4} r={11} fill="none" stroke="#22c55e" strokeWidth="2.4" />
       <path d="M-3 -4 l3.5 3.5 l6.5 -7" stroke="#22c55e" strokeWidth="2.4" fill="none" strokeLinecap="round" strokeLinejoin="round" />
-      {/* the ticket printer, a ticket coming out */}
-      <rect x={46} y={-38} width={28} height={36} rx={2} fill="#e2e8f0" />
-      {[-31, -25].map((ry) => (
-        <rect key={ry} x={51} y={ry} width={18} height={3} rx={1.5} fill="#94a3b8" />
-      ))}
-      {[[51, -18], [59, -18], [51, -10], [63, -10]].map(([qx, qy]) => (
-        <rect key={`${qx}${qy}`} x={qx} y={qy} width={6} height={6} fill="#334155" />
-      ))}
-      <rect x={38} y={-6} width={44} height={32} rx={5} fill="#243040" stroke="#3f4a5a" />
-      <rect x={44} y={-6} width={32} height={3} fill="#0f1720" />
-      <circle className="ix16-live" cx={74} cy={16} r={3.5} fill="#22c55e" />
-      <rect x={46} y={13} width={18} height={4} rx={2} fill="#334155" />
+      {/* the driver's phone, receiving the check-in code by SMS (there is no printer: the
+          tablet shows the CI-… code and texts it; until 2026-11-29 a ticket printer was drawn) */}
+      <rect x={44} y={-40} width={34} height={64} rx={6} fill="#0f1720" stroke="#475569" strokeWidth="1.5" />
+      <rect x={56} y={-37} width={10} height={2.4} rx={1.2} fill="#475569" />
+      <rect x={48} y={-31} width={26} height={50} rx={3} fill="#141d28" />
+      <rect x={51} y={-24} width={20} height={14} rx={4} fill="#1d4ed8" />
+      <rect x={54} y={-20} width={14} height={2.4} rx={1.2} fill="#bfdbfe" />
+      <rect x={54} y={-15.5} width={9} height={2.4} rx={1.2} fill="#93c5fd" />
+      <circle className="ix16-live" cx={61} cy={4} r={3.5} fill="#22c55e" />
     </Card>
   );
 }
