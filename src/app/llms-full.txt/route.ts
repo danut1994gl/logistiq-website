@@ -1,5 +1,6 @@
 import { translations } from "@/lib/i18n/translations";
 import { SITE_URL } from "@/lib/seo/metadata";
+import { featurePath } from "@/lib/features";
 import { company } from "@/lib/company";
 
 // /llms-full.txt — the full plain-text corpus for LLM ingestion (description +
@@ -26,6 +27,7 @@ export function GET() {
     "## Pages",
     `- Home: ${SITE_URL}/en`,
     `- Contact (request a quote or a demo): ${SITE_URL}/en/contact`,
+    `- Carrier Portal (transport companies book free slots; every booking waits for the warehouse): ${SITE_URL}${featurePath("en", 18)}`,
     `- Privacy Policy: ${SITE_URL}/en/privacy`,
     `- Terms & Conditions: ${SITE_URL}/en/terms`,
     `- Cookie Policy: ${SITE_URL}/en/cookies`,

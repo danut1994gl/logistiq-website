@@ -1,5 +1,6 @@
 import { translations } from "@/lib/i18n/translations";
 import { SITE_URL } from "@/lib/seo/metadata";
+import { featurePath } from "@/lib/features";
 
 // /llms.txt — a curated, machine-readable map of the site for LLM crawlers
 // (ChatGPT, Perplexity, Claude, …). English by convention.
@@ -22,6 +23,7 @@ export function GET() {
     "## Pages",
     `- [Home](${SITE_URL}/en): product overview, features, contact`,
     `- [Contact](${SITE_URL}/en/contact): request a quote or a demo`,
+    `- [Carrier Portal](${SITE_URL}${featurePath("en", 18)}): ${t.features.feature18Desc}`,
     `- [Privacy Policy](${SITE_URL}/en/privacy)`,
     `- [Terms & Conditions](${SITE_URL}/en/terms)`,
     `- [Cookie Policy](${SITE_URL}/en/cookies)`,

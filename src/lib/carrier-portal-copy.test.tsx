@@ -160,3 +160,13 @@ describe("carrier portal scene (f18)", () => {
     expect(a).not.toMatch(/\bAPI\b/);
   });
 });
+
+describe("carrier portal page (f18): llms.txt", () => {
+  it("is listed in /llms.txt and /llms-full.txt", async () => {
+    const { GET: llms } = await import("@/app/llms.txt/route");
+    const { GET: llmsFull } = await import("@/app/llms-full.txt/route");
+    for (const GET of [llms, llmsFull]) {
+      expect(await GET().text()).toContain(`${featurePath("en", 18)}`);
+    }
+  });
+});
