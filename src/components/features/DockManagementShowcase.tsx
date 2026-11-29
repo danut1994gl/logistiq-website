@@ -7,11 +7,15 @@ import { DockBoardPlayer } from "./DockBoardPlayer";
 import { FeatureProblemSection } from "./FeatureProblemSection";
 import { FeatureBenefitsSection } from "./FeatureBenefitsSection";
 import { FeatureFAQSection } from "./FeatureFAQSection";
+import { FeatureSplitSection } from "./sections";
+import { TwoOperationArt } from "./splitArt";
 
 // Dock Management (feature 2) rich showcase: a live operator dock board that
 // loops through 5 real assignment situations (wait -> assign, reassign,
 // call-to-office, complete -> next truck, cancel) + problem narrative +
-// benefits by role + FAQ. Server Component (the board itself is a client leaf).
+// benefits by role + the two-operation visit (unload, then load: Logistiq phase
+// 1b, released 2026-11-24) as a split with its static diagram + FAQ.
+// Server Component (the board itself is a client leaf).
 export function DockManagementShowcase({ t, locale }: { t: Translations; locale: Locale }) {
   const d = t.dockPage;
   return (
@@ -54,6 +58,14 @@ export function DockManagementShowcase({ t, locale }: { t: Translations; locale:
         ]}
       />
 
+      <FeatureSplitSection
+        idPrefix="dm2-two"
+        title={d.twoTitle}
+        body={d.twoBody}
+        side="left"
+        visual={<TwoOperationArt t={t} />}
+      />
+
       <FeatureFAQSection
         idPrefix="dm2"
         title={d.faqTitle}
@@ -63,6 +75,7 @@ export function DockManagementShowcase({ t, locale }: { t: Translations; locale:
           { q: d.q3, a: d.a3 },
           { q: d.q4, a: d.a4 },
           { q: d.q5, a: d.a5 },
+          { q: d.q6, a: d.a6 },
         ]}
         locale={locale}
         path={featureRel(locale, 2)}

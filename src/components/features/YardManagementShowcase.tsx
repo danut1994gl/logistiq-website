@@ -68,6 +68,7 @@ export function YardManagementShowcase({ t, locale }: { t: Translations; locale:
           { q: y.q2, a: y.a2 },
           { q: y.q3, a: y.a3 },
           { q: y.q4, a: y.a4 },
+          { q: y.q5, a: y.a5 },
         ]}
         locale={locale}
         path={featureRel(locale, 13)}
