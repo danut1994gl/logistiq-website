@@ -1372,7 +1372,7 @@ export const translations = {
         "Șoferii primesc rampa alocată, indicații de orientare și instrucțiuni personalizate direct în aplicație. Ideal pentru șoferii care vizitează depozitul pentru prima dată.",
       feature11Title: "Early Check-in & Programare",
       feature11Desc:
-        "Șoferii pot face check-in din drum și pot programa ora estimată de sosire. Depozitul știe din timp cine vine, la ce oră și poate planifica mai eficient fluxul de descărcare / încărcare.",
+        "Firmele de transport rezervă un interval din capacitatea ta reală, iar șoferul găsește rezervarea după codul ei când face check-in-ul. Acolo unde depozitul activează „Early Check-in”, șoferul poate declara și o oră de sosire în loc de „Am ajuns”: o declarație care îi spune echipei cine vine și când, fără să rezerve vreun interval.",
       feature12Title: "Detectare Automată Locație",
       feature12Desc:
         "Aplicația mobilă detectează automat când șoferul ajunge în zona depozitului și îi afișează o notificare de check-in. Proces fluid, complet automatizat.",
@@ -1407,7 +1407,7 @@ export const translations = {
       warehouse6: "Fără echipament suplimentar — totul în cloud",
       drivers1: "Check-in rapid în mai puțin de 30 de secunde",
       drivers2: "Primesc rampa și instrucțiunile direct în aplicație",
-      drivers3: "Își pot programa sosirea încă de pe drum (early check-in)",
+      drivers3: "Pot declara ora de sosire înainte să ajungă, acolo unde depozitul activează „Early Check-in”",
       drivers4: "Notificare automată la sosire — fără să caute biroul",
       drivers5: "Ghidare pas cu pas pentru depozite noi",
       drivers6: "Disponibil în limba lor maternă",
@@ -3588,7 +3588,7 @@ export const translations = {
         "Drivers receive assigned dock, navigation directions and personalized instructions directly in the app. Ideal for drivers visiting the warehouse for the first time.",
       feature11Title: "Early Check-in & Scheduling",
       feature11Desc:
-        "Drivers can check-in while on the road and schedule their estimated arrival time. Warehouse knows in advance who's coming, at what time and can plan the loading/unloading flow more efficiently.",
+        "Transport companies book a slot from your real capacity, and the driver finds the booking by its code when he checks in. Where the warehouse turns on Early Check-in, a driver can also declare an arrival time instead of \"I have arrived\": a note that tells the team who is coming and when, without reserving a slot.",
       feature12Title: "Automatic Location Detection",
       feature12Desc:
         "Mobile app automatically detects when driver arrives in the warehouse area and displays check-in notification. Frictionless, fully automated process.",
@@ -3623,7 +3623,7 @@ export const translations = {
       warehouse6: "No extra equipment - everything in the cloud",
       drivers1: "Quick check-in in less than 30 seconds",
       drivers2: "Receive dock and instructions directly in app",
-      drivers3: "Can schedule arrival while on the road (early check-in)",
+      drivers3: "Can declare an arrival time before they arrive, where the warehouse turns on Early Check-in",
       drivers4: "Automatic notification on arrival - no searching for office",
       drivers5: "Step-by-step guidance for new warehouses",
       drivers6: "Available in their native language",
@@ -5789,7 +5789,7 @@ export const translations = {
         "Fahrer erhalten die zugewiesene Rampe, eine Wegbeschreibung und individuelle Anweisungen direkt in der App. Ideal für Fahrer, die das Lager zum ersten Mal besuchen.",
       feature11Title: "Früher Check-in & Terminplanung",
       feature11Desc:
-        "Fahrer können unterwegs einchecken und ihre voraussichtliche Ankunftszeit angeben. Das Lager weiß im Voraus, wer wann kommt, und kann die Be- und Entladung effizienter planen.",
+        "Transportunternehmen buchen ein Zeitfenster aus Ihrer tatsächlichen Kapazität, und der Fahrer findet die Buchung beim Check-in über ihren Code. Wo das Lager „Früher Check-in“ einschaltet, kann ein Fahrer statt „Ich bin angekommen“ auch eine Ankunftszeit angeben: eine Angabe, die dem Team sagt, wer wann kommt, ohne ein Zeitfenster zu reservieren.",
       feature12Title: "Automatische Standorterkennung",
       feature12Desc:
         "Die mobile App erkennt automatisch, wenn der Fahrer im Lagerbereich ankommt, und zeigt eine Check-in-Benachrichtigung an. Reibungsloser, vollautomatischer Prozess.",
@@ -5824,7 +5824,7 @@ export const translations = {
       warehouse6: "Keine zusätzliche Ausrüstung – alles in der Cloud",
       drivers1: "Schneller Check-in in weniger als 30 Sekunden",
       drivers2: "Erhalten Rampe und Anweisungen direkt in der App",
-      drivers3: "Können ihre Ankunft schon unterwegs planen (früher Check-in)",
+      drivers3: "Können vor der Ankunft eine Ankunftszeit angeben, wo das Lager „Früher Check-in“ einschaltet",
       drivers4: "Automatische Benachrichtigung bei Ankunft – keine Suche nach dem Büro",
       drivers5: "Schritt-für-Schritt-Anleitung für unbekannte Lager",
       drivers6: "Verfügbar in ihrer Muttersprache",
@@ -8258,7 +8258,7 @@ export const translations = {
         "Kierowcy otrzymują przypisany dok, wskazówki nawigacyjne i spersonalizowane instrukcje bezpośrednio w aplikacji. Idealne dla kierowców odwiedzających magazyn po raz pierwszy.",
       feature11Title: "Wczesna rejestracja i planowanie",
       feature11Desc:
-        "Kierowcy mogą się zarejestrować jeszcze w trasie i podać szacowany czas przyjazdu. Magazyn wie z wyprzedzeniem, kto przyjeżdża i o której godzinie, i może sprawniej planować przepływ załadunku/rozładunku.",
+        "Firmy transportowe rezerwują okno z rzeczywistej dostępności magazynu, a kierowca przy check-inie znajduje rezerwację po jej kodzie. Tam, gdzie magazyn włączy opcję „Wczesna odprawa”, kierowca może też podać godzinę przyjazdu zamiast „Przyjechałem”: to deklaracja, która mówi zespołowi, kto i kiedy przyjedzie, bez rezerwowania okna.",
       feature12Title: "Automatyczne wykrywanie lokalizacji",
       feature12Desc:
         "Aplikacja mobilna automatycznie wykrywa, gdy kierowca dojeżdża do strefy magazynu, i wyświetla powiadomienie o rejestracji. Bezproblemowy, w pełni zautomatyzowany proces.",
@@ -8293,7 +8293,7 @@ export const translations = {
       warehouse6: "Bez dodatkowego sprzętu — wszystko w chmurze",
       drivers1: "Szybka rejestracja w mniej niż 30 sekund",
       drivers2: "Otrzymują dok i instrukcje bezpośrednio w aplikacji",
-      drivers3: "Mogą zaplanować przyjazd, będąc jeszcze w trasie (wczesna rejestracja)",
+      drivers3: "Mogą podać godzinę przyjazdu, zanim dotrą, jeśli magazyn włączy opcję „Wczesna odprawa”",
       drivers4: "Automatyczne powiadomienie po przyjeździe — bez szukania biura",
       drivers5: "Wskazówki krok po kroku w nieznanych magazynach",
       drivers6: "Dostępne w ich języku ojczystym",
@@ -10722,7 +10722,7 @@ export const translations = {
         "A sofőrök megkapják a kiosztott dokkot, navigációs útmutatásokat és személyre szabott utasításokat közvetlenül az alkalmazásban. Ideális az először érkező sofőrök számára.",
       feature11Title: "Korai bejelentkezés és időpontfoglalás",
       feature11Desc:
-        "A sofőrök már útközben bejelentkezhetnek, és megadhatják a becsült érkezési idejüket. A raktár előre tudja, ki és mikor érkezik, így hatékonyabban tervezheti a be- és kirakodást.",
+        "A fuvarozók a valós kapacitásból foglalnak idősávot, a sofőr pedig a check-innél a kódja alapján találja meg a foglalást. Ahol a raktár bekapcsolja a „Korai bejelentkezés” opciót, a sofőr a „Megérkeztem” helyett érkezési időt is megadhat: ez egy bejelentés, amelyből a csapat tudja, ki és mikor érkezik, idősávot azonban nem foglal le.",
       feature12Title: "Automatikus helyfelismerés",
       feature12Desc:
         "A mobilalkalmazás automatikusan észleli, amikor a sofőr megérkezik a raktár területére, és megjeleníti a bejelentkezési értesítést. Zökkenőmentes, teljesen automatizált folyamat.",
@@ -10757,7 +10757,7 @@ export const translations = {
       warehouse6: "Nincs extra berendezés - minden a felhőben",
       drivers1: "Gyors bejelentkezés kevesebb mint 30 másodperc alatt",
       drivers2: "Megkapják a dokkot és az utasításokat közvetlenül az alkalmazásban",
-      drivers3: "Megtervezhetik érkezésüket utazás közben (korai bejelentkezés)",
+      drivers3: "Érkezés előtt megadhatják az érkezési időt, ahol a raktár bekapcsolja a „Korai bejelentkezés” opciót",
       drivers4: "Automatikus értesítés érkezéskor - nem kell keresni az irodát",
       drivers5: "Lépésről lépésre útmutatás új raktárakhoz",
       drivers6: "Elérhető az anyanyelvükön",
@@ -13193,7 +13193,7 @@ export const translations = {
         "Шофьорите получават назначената рампа, указания за навигация и персонализирани инструкции директно в приложението. Идеално за шофьори, които посещават склада за първи път.",
       feature11Title: "Ранна регистрация и планиране",
       feature11Desc:
-        "Шофьорите могат да се регистрират още по пътя и да посочат очакваното време на пристигане. Складът знае предварително кой идва и кога и може да планира по-ефективно товаро-разтоварния процес.",
+        "Транспортните фирми запазват слот от реалния капацитет на склада, а шофьорът намира резервацията по нейния код при check-in. Там, където складът включи „Ранно чекиране“, шофьорът може да посочи и час на пристигане вместо „Пристигнах“: декларация, от която екипът знае кой и кога идва, без да се запазва слот.",
       feature12Title: "Автоматично засичане на местоположение",
       feature12Desc:
         "Мобилното приложение автоматично засича кога шофьорът пристига в зоната на склада и показва известие за регистрация. Гладък и напълно автоматизиран процес.",
@@ -13228,7 +13228,7 @@ export const translations = {
       warehouse6: "Без допълнително оборудване — всичко е в облака",
       drivers1: "Бърза регистрация за по-малко от 30 секунди",
       drivers2: "Получават рампата и инструкциите директно в приложението",
-      drivers3: "Могат да планират пристигането си още по пътя (ранна регистрация)",
+      drivers3: "Могат да посочат час на пристигане, преди да пристигнат, където складът включи „Ранно чекиране“",
       drivers4: "Автоматично известие при пристигане — без да търсят офиса",
       drivers5: "Насочване стъпка по стъпка в непознати складове",
       drivers6: "Налично на родния им език",
@@ -15651,7 +15651,7 @@ export const translations = {
         "Les chauffeurs reçoivent le quai attribué, l'itinéraire et des instructions personnalisées directement dans l'application. Idéal pour les chauffeurs qui viennent à l'entrepôt pour la première fois.",
       feature11Title: "Check-in anticipé & planification",
       feature11Desc:
-        "Les chauffeurs peuvent faire leur check-in depuis la route et indiquer leur heure d'arrivée prévue. L'entrepôt sait à l'avance qui arrive et à quelle heure, et peut planifier plus efficacement le flux de chargement/déchargement.",
+        "Les transporteurs réservent un créneau sur votre capacité réelle, et le chauffeur retrouve la réservation par son code au moment du check-in. Là où l'entrepôt active le « Check-in anticipé », un chauffeur peut aussi déclarer une heure d'arrivée au lieu de « Je suis arrivé » : une déclaration qui indique à l'équipe qui arrive et quand, sans réserver de créneau.",
       feature12Title: "Détection automatique de localisation",
       feature12Desc:
         "L'application mobile détecte automatiquement l'arrivée du chauffeur à proximité de l'entrepôt et affiche une notification de check-in. Un processus fluide, entièrement automatisé.",
@@ -15686,7 +15686,7 @@ export const translations = {
       warehouse6: "Aucun équipement supplémentaire — tout est dans le cloud",
       drivers1: "Check-in rapide en moins de 30 secondes",
       drivers2: "Quai attribué et instructions directement dans l'application",
-      drivers3: "Possibilité de planifier leur arrivée depuis la route (check-in anticipé)",
+      drivers3: "Possibilité de déclarer une heure d'arrivée avant d'arriver, là où l'entrepôt active le « Check-in anticipé »",
       drivers4: "Notification automatique à l'arrivée — plus besoin de chercher le bureau",
       drivers5: "Guidage pas à pas dans les entrepôts qu'ils ne connaissent pas encore",
       drivers6: "Disponible dans leur langue maternelle",
@@ -18120,7 +18120,7 @@ export const translations = {
         "Chauffeurs ontvangen het toegewezen dock, routeaanwijzingen en persoonlijke instructies direct in de app. Ideaal voor chauffeurs die het magazijn voor het eerst bezoeken.",
       feature11Title: "Vroege check-in & planning",
       feature11Desc:
-        "Chauffeurs kunnen al onderweg inchecken en hun verwachte aankomsttijd doorgeven. Het magazijn weet vooraf wie er komt en hoe laat, en kan het laden en lossen efficiënter plannen.",
+        "Vervoerders boeken een tijdslot uit uw werkelijke capaciteit, en de chauffeur vindt de boeking bij het inchecken met de code ervan. Waar het magazijn „Vroege check-in” aanzet, kan een chauffeur ook een aankomsttijd opgeven in plaats van „Ik ben aangekomen”: een opgave die het team laat weten wie er komt en wanneer, zonder een slot te reserveren.",
       feature12Title: "Automatische locatiedetectie",
       feature12Desc:
         "De mobiele app herkent automatisch wanneer de chauffeur op het terrein van het magazijn aankomt en toont een melding om in te checken. Naadloos en volledig geautomatiseerd.",
@@ -18155,7 +18155,7 @@ export const translations = {
       warehouse6: "Geen extra apparatuur — alles in de cloud",
       drivers1: "Snelle check-in in minder dan 30 seconden",
       drivers2: "Ontvangen dock en instructies direct in de app",
-      drivers3: "Kunnen onderweg hun aankomst plannen (vroege check-in)",
+      drivers3: "Kunnen vóór aankomst een aankomsttijd opgeven, waar het magazijn „Vroege check-in” aanzet",
       drivers4: "Automatische melding bij aankomst — geen kantoor zoeken",
       drivers5: "Stapsgewijze begeleiding in onbekende magazijnen",
       drivers6: "Beschikbaar in hun moedertaal",
