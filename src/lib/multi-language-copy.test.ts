@@ -66,3 +66,15 @@ describe("mobile-app page (f6)", () => {
     expect(translations.ro.f6Page.f2l).toBe("toată aplicația, tradusă în fiecare limbă");
   });
 });
+
+// Home FAQ a10. Until 2026-11-28 it said the driver's language "is auto-detected". QRGo Web reads
+// only the language the driver picked, else English (Logistiq apps/driver/middleware.ts,
+// lib/locales.ts defaultLocale), and QRGo Driver asks on first launch and keeps the choice
+// (apps/driver-mobile/lib/shared/providers/locale_provider.dart, router's /language-picker).
+describe("home FAQ: the driver's language is chosen, not detected", () => {
+  it("says English until a choice, in English", () => {
+    const a = translations.en.faq.a10;
+    expect(a).not.toMatch(/is auto-detected or/);
+    expect(a).toMatch(/opens in English/);
+  });
+});
