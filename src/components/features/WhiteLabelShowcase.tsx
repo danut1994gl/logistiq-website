@@ -7,8 +7,8 @@ import { FeatureFAQSection } from "./FeatureFAQSection";
 import { FeatureProblemSection } from "./FeatureProblemSection";
 import { FeatureFlowSection, FeatureSpecSection, FeatureCalloutSection } from "./sections";
 
-// White-Label (feature 8): branding the driver check-in page. QRGoBox and the API
-// were split out to their own pages (15 and 16) — nothing here touches either.
+// White-Label (feature 8): branding the driver check-in page. The gate (QRGo Access) and the
+// API were split out to their own pages (15 and 16) — nothing here touches either.
 //
 // Section order is deliberate and specific to this page:
 // problem (recognition at the gate is queue time), then the DNS flow that is the

@@ -144,7 +144,7 @@ export function CheckinJourneyScene({
         <rect x="613" y="270" width="20" height="3" rx="1.5" className="fill-cyan-400" opacity="0.8" />
         <rect x="610" y="288" width="26" height="10" rx="3" className="fill-cyan-500" opacity="0.18" />
         <rect x="610" y="288" width="26" height="10" rx="3" className="stroke-cyan-400" fill="none" strokeWidth="1.5" />
-        {/* No barrier at this gate: opening one on the scan, with QRGoBox, is in
+        {/* No barrier at this gate: opening one on the scan, with QRGo Access, is in
             progress (step3Desc), and a closed arm would have the truck drive through
             it on its way to its dock. The scanner and the booth tell the story. */}
         {/* hero truck: stops short of the scanner, then docks at ramp 12 */}

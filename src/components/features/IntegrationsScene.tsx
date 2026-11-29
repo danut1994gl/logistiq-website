@@ -161,7 +161,7 @@ function CarrierPortalNode({ x, y }: { x: number; y: number }) {
 
 // QRGo Access, the gate scanner: the reader on its post, with the organisation's key it
 // authenticates with (`org_` + 32 hex is the real key format), and the barrier
-// beside it, down, because opening it with QRGoBox is in progress.
+// beside it, down, because opening it with QRGo Access's box is in progress.
 function DeviceNode({ x, y }: { x: number; y: number }) {
   return (
     <Card x={x} y={y}>

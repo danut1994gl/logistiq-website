@@ -399,7 +399,7 @@ body {
   100%      { transform: scale(2.2); opacity: 0; }
 }
 
-/* Scene 3 draws no barrier: opening one on the scan, with QRGoBox, is in progress
+/* Scene 3 draws no barrier: opening one on the scan, with QRGo Access, is in progress
    (checkinJourney.step3Desc). Until 2026-11-24 its arm lifted at 87.5% of the timeline
    (its base state, the reduced-motion frame, lifted too); the same day it stayed down,
    and the hero truck drove across it at about 29 s. */

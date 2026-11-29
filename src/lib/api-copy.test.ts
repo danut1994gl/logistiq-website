@@ -5,8 +5,8 @@ import { translations } from "@/lib/i18n/translations";
 // logistiq.cloud/api/v1), documented in the dashboard's API section (Logistiq
 // documentation/api/README.md). Until 2026-11-24, in all 8 languages, the integrations page
 // (f16Page) said "there is no /api/v1 today" and called the TMS, WMS and ERP API roadmap.
-// Its spec table listed the QRGoBox gate device API, which is being redesigned along with
-// QRGoBox. The FAQ said the API was "available for Enterprise plans", while keys go by
+// Its spec table listed the gate box's device API, which is being redesigned along with
+// the box of QRGo Access. The FAQ said the API was "available for Enterprise plans", while keys go by
 // role: professional and warehouse_manager accounts can create them too.
 const ADDRESS = "api.logistiq.cloud/v1";
 

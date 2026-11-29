@@ -15,7 +15,7 @@ import { QRCodeSVG } from "@/components/mockups/QRCodeSVG";
 //
 // What comes after is in progress (owner, 2026-11-24): the open command will go to
 // the barrier only over a secure (TLS) connection, which is being prepared, and
-// QRGoBox, the box that will open it, is being redesigned. Until then a valid scan
+// QRGo Access's box, which will open it, is being redesigned. Until then a valid scan
 // is answered 503 and kept in the gate log as refused, "Gate did not respond"
 // (Logistiq apps/dashboard/app/api/gate/validate/route.ts). So the box, the cable,
 // the barrier and the timeline row a passage would write ("Entry: <gate>") are drawn
@@ -105,7 +105,7 @@ const SEQ = [true, true, false, true];
 const TX_AWAY = -320;
 const TX_GATE = 713; // nose (local x 247) lands just short of the barrier post
 
-// the control cable QRGoBox will drive, from the box card's output (top edge, x≈1112 —
+// the control cable QRGo Access's box will drive, from the box card's output (top edge, x≈1112 —
 // directly under the box card) down into the barrier's motor housing (≈980,146). Drawn
 // dashed and grey: nothing runs down it today.
 const CABLE = "M1112 4 C1112 74 1046 106 980 146";
@@ -468,7 +468,7 @@ export function GateAccessScene({ t, locale }: { t: Translations; locale: Locale
 
           <Hop active={false} muted />
 
-          {/* ---- 4. QRGoBox, in progress: greyed and dashed, its label says so. It
+          {/* ---- 4. QRGo Access's box, in progress: greyed and dashed, its label says so. It
                 sits low in the row (self-end) so it is right above the gate, and
                 its output terminal lines up with the cable down to the barrier. ---- */}
           <div className="w-[15cqw] shrink-0 self-end rounded-[1cqw] border border-dashed border-slate-600 bg-slate-800/30 p-[0.9cqw] flex flex-col gap-[0.7cqw]">
@@ -498,7 +498,7 @@ export function GateAccessScene({ t, locale }: { t: Translations; locale: Locale
                 </g>
               ))}
             </svg>
-            {/* "QRGoBox · in progress" */}
+            {/* "QRGo Access box · in progress" */}
             <span className="text-[1cqw] leading-tight text-amber-300">{f.uiRelay}</span>
             {/* output terminal, wired down to the barrier motor. It pokes out the
                 card's bottom edge and lines up with the cable. */}

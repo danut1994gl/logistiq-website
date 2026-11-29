@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 
 // splitArt.tsx holds the second illustrations of the feature pages' split sections. Until
 // 2026-11-24 it also kept SchemaArt (f16), which no page rendered, and GateNetworkArt
-// (f15), the network diagram of the redesigned QRGoBox: art that no page shows only keeps
+// (f15), the network diagram of QRGo Access's redesigned box: art that no page shows only keeps
 // stale copy alive in the translations it reads.
 const FEATURES = fileURLToPath(new URL(".", import.meta.url));
 const SPLIT_ART = join(FEATURES, "splitArt.tsx");

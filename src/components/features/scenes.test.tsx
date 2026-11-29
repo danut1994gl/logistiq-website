@@ -12,7 +12,7 @@ import { translations } from "@/lib/i18n/translations";
 import { locales } from "@/lib/i18n/config";
 
 // The feature scenes draw only what works today. Opening the barrier on a valid scan, with
-// QRGoBox, is in progress (owner, 2026-11-24; qrgobox-copy.test.ts), so no scene lifts a
+// QRGo Access, is in progress (owner, 2026-11-24; qrgobox-copy.test.ts), so no scene lifts a
 // barrier as if it were live.
 
 // React escapes text the same way in every scene; compare against the escaped label.
@@ -74,7 +74,7 @@ describe("integrations scene (f16)", () => {
   });
 });
 
-describe("QRGoBox scene (f15)", () => {
+describe("QRGo Access scene (f15)", () => {
   // Until 2026-11-24 the scene's first frame, which the server renders and reduced motion
   // keeps, was ACCESS GRANTED with the barrier lifted, a ramp box on the terminal and the
   // driver's "Entry" row lit; its loop sent the command on, pulsed a relay and lifted the
@@ -87,7 +87,7 @@ describe("QRGoBox scene (f15)", () => {
     expect(html).not.toContain(escape(f.uiDenied));
     expect(html).not.toMatch(/rotate\(/);
     expect(html).not.toContain("#7B1FA2"); // the purple ramp box of a granted answer
-    expect(html).toContain(escape(f.uiRelay)); // "QRGoBox · in progress"
+    expect(html).toContain(escape(f.uiRelay)); // "QRGo Access box · in progress"
     const marks = html.split(escape(f.uiRelay)).join("").split(escape(f.uiInProgress)).length - 1;
     expect(marks).toBeGreaterThanOrEqual(2); // the timeline row and the barrier, besides the box
     expect(html).toContain(escape(f.uiTimeline));
@@ -142,7 +142,7 @@ describe("access-control scene (f17)", () => {
 });
 
 describe("scene CSS", () => {
-  // The white-label page's scene drew a QRGoBox gate call (a POST up the wire, the 200 down,
+  // The white-label page's scene drew a gate call to the box (a POST up the wire, the 200 down,
   // then "the barrier lifts") and a controller LED that "heartbeats to
   // /api/device/heartbeat", the old box design. The scene stopped drawing it, and until
   // 2026-11-25 its rules (.wl8-up, .wl8-down, .wl8-led) stayed in globals.css.
@@ -152,10 +152,10 @@ describe("scene CSS", () => {
     expect(CSS).not.toMatch(/\.wl8-|@keyframes wl8-|heartbeat/);
   });
 
-  // The QRGoBox scene carried four class names no stylesheet ever defined (ga15-packet,
+  // The QRGo Access scene carried four class names no stylesheet ever defined (ga15-packet,
   // -qrpop, -sweep, -tick); they went on 2026-11-25. Its ga15- ids are SVG gradients its
   // truck uses through url(#…), and those must stay defined.
-  it("leaves the QRGoBox scene no class name without a rule, and every gradient it uses defined", () => {
+  it("leaves the QRGo Access scene no class name without a rule, and every gradient it uses defined", () => {
     const SCENE = readFileSync(fileURLToPath(new URL("./GateAccessScene.tsx", import.meta.url)), "utf8");
     expect(SCENE).not.toMatch(/ga15-(packet|qrpop|sweep|tick)/);
     for (const [, id] of SCENE.matchAll(/url\(#(ga15-[a-z]+)\)/g)) {

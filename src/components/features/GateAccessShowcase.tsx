@@ -6,14 +6,16 @@ import { GateAccessScene } from "./GateAccessScene";
 import { FeatureFAQSection } from "./FeatureFAQSection";
 import { FeatureFlowSection, FeatureSpecSection, FeatureCalloutSection } from "./sections";
 
-// Yard Access Control / QRGoBox (feature 15): in progress (owner, 2026-11-24; the client deck
-// says „În lucru” / "In progress"). Built today: the driver's QR, the gate scanner device and
-// the platform's check of the check-in, with every scan by a registered gate device in the
-// gate log (an unknown gate or a wrong key writes no row). In progress: the
-// command to the barrier, which will go out only over a secure (TLS) connection, and QRGoBox
+// Yard Gate Control / QRGo Access (feature 15). QRGo Access is the whole gate product, the
+// scanner and the box (owner, 2026-11-29; the box's old name is retired). Opening the
+// barrier is in progress (owner, 2026-11-24; the client deck says „În lucru” / "In
+// progress"). Built today: the driver's QR, QRGo Access's gate scanner device and the
+// platform's check of the check-in, with every scan by a registered gate device in the gate
+// log (an unknown gate or a wrong key writes no row). In progress: the command to the
+// barrier, which will go out only over a secure (TLS) connection, and QRGo Access's box
 // itself, whose hardware and software are in beta. Until then every valid scan answers 503.
 //
-// Section order: the flow first (built steps, then the two in progress), what QRGoBox will
+// Section order: the flow first (built steps, then the two in progress), what the box will
 // be, the in-progress callout, the FAQ. The network diagram of the old box design (outbound
 // MQTT, a 30 s heartbeat, a LAN admin page as fallback) is gone with that design.
 // Server Component.
