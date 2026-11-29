@@ -31,3 +31,21 @@ describe("privacy policy, section 7", () => {
     expect(note.match(AUTOMATICALLY[locale])?.[0]).toBeUndefined();
   });
 });
+
+// The cloud page (f9) answers where the data lives and for how long, in the privacy policy's
+// own periods (§7: check-ins and operations 2 years or per contract, attachments 1 year after the
+// operation, technical data 6 months, "the longest we intend to keep each kind of data"). Logistiq
+// removes them at those ages since 2026-11-27 (migrations 402 and 403); the page says "at most",
+// as the policy does.
+describe("cloud page: where the data is kept and for how long", () => {
+  it.each(locales)("names the EU region and the policy's periods in %s", (locale) => {
+    const a = translations[locale].f9Page.a5;
+    expect(a).toMatch(/eu-central-1/);
+  });
+  it("says at most two years, one year and six months, in English", () => {
+    const a = translations.en.f9Page.a5;
+    for (const p of ["at most two years", "at most one year after the visit", "at most six months", "unless your contract says otherwise"]) {
+      expect(a).toContain(p);
+    }
+  });
+});
