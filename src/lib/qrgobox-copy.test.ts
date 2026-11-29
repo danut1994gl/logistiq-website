@@ -3,13 +3,15 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { translations } from "@/lib/i18n/translations";
 
-// QRGoBox, the box that opens the barrier, is in progress (owner, 2026-11-24; the client deck
-// says „În lucru” / "In progress"). The command to the barrier will go out only over a secure
+// QRGo Access is the whole gate product (owner, 2026-11-29; until then the box was called
+// QRGoBox): the gate scanner device, which works today, and the box that will open the
+// barrier, which is in progress (owner, 2026-11-24; the client deck says „În lucru” / "In
+// progress"). The command to the barrier will go out only over a secure
 // (TLS) connection, which is being prepared, and until then every valid scan answers 503
 // (Logistiq apps/dashboard/app/api/gate/validate/route.ts). Built today: the gate scanner device
 // validates the check-in, and the gate log keeps every scan by a registered gate device with its
 // outcome (an unknown gate or a wrong gate key writes no row). Until 2026-11-24,
-// in all 8 languages, the site described QRGoBox as working: a relay pulsing the barrier open,
+// in all 8 languages, the site described the box as working: a relay pulsing the barrier open,
 // an HTTPS heartbeat every 30 s, a LAN admin page as the fallback, and in the digital check-in
 // page's journey "a scan opens the barrier". The box's design is being redone, so no detail of
 // the old one may return.
@@ -50,20 +52,32 @@ const BARRIER: Record<string, RegExp> = {
   nl: /slagboom/i,
 };
 
+// The box of QRGo Access, as each language's copy names it (the scene's label).
+const BOX_LABEL: Record<string, string> = {
+  ro: "Cutia QRGo Access",
+  en: "QRGo Access box",
+  de: "Box von QRGo Access",
+  pl: "Moduł QRGo Access",
+  hu: "QRGo Access doboz",
+  bg: "Кутията на QRGo Access",
+  fr: "Boîtier QRGo Access",
+  nl: "QRGo Access-box",
+};
+
 // Details of the old box design: the heartbeat (hu "életjel"), the MQTT session, the ESP32 and
 // the device API's endpoints.
 const OLD_DESIGN = /heartbeat|életjel|MQTT|ESP32|\/api\/device/i;
 
 const GATE_PAGE = fileURLToPath(new URL("../components/features/GateAccessShowcase.tsx", import.meta.url));
 
-describe("QRGoBox copy: in progress", () => {
+describe("QRGo Access copy: the barrier opening is in progress", () => {
   it("knows its words in every language", () => {
-    for (const words of [IN_PROGRESS, ADMIN_PAGE, BARRIER]) {
+    for (const words of [IN_PROGRESS, ADMIN_PAGE, BARRIER, BOX_LABEL]) {
       expect(Object.keys(words).sort()).toEqual(Object.keys(translations).sort());
     }
   });
 
-  it("the QRGoBox page and its feature card say it is in progress", () => {
+  it("the QRGo Access page and its feature card say opening the barrier is in progress", () => {
     for (const [locale, copy] of Object.entries(translations)) {
       const f = copy.f15Page;
       for (const text of [f.title, f.subtitle, f.coTitle, copy.features.feature15Desc]) {
@@ -88,7 +102,7 @@ describe("QRGoBox copy: in progress", () => {
   // Until 2026-11-24 the cloud page (f9Page.b3c, a1) called opening the barrier "the one
   // option that will need equipment" and "the one exception" to nothing being installed,
   // in every language. The gate scanner and the QRGo Self tablet are equipment in use today.
-  it("the cloud page does not make QRGoBox the only equipment, and names the equipment in use", () => {
+  it("the cloud page does not make the QRGo Access box the only equipment, and names the equipment in use", () => {
     const ONLY =
       /singura opțiune|singura excepție|the one option|the one exception|einzige Option|einzige Ausnahme|jedyna opcja|jedynym wyjątkiem|egyetlen lehetőség|egyetlen kivétel|единствената опция|единственото изключение|seule option|seule exception|enige optie|enige uitzondering/i;
     // "in use today" (until the evening of 2026-11-24) said customers use them; they are
@@ -106,7 +120,7 @@ describe("QRGoBox copy: in progress", () => {
 
   // The validate route records a passage once the open command is handed to the broker,
   // acknowledged or not; it cannot know whether the barrier got it (the box sends nothing
-  // back). Until 2026-11-24 the QRGoBox FAQ (f15Page.a4) said "once the open command
+  // back). Until 2026-11-24 the gate page's FAQ (f15Page.a4) said "once the open command
   // reaches the barrier" in every language.
   it("a passage is recorded once the open command has gone out, not once it reaches the barrier", () => {
     const REACHES =
@@ -118,11 +132,11 @@ describe("QRGoBox copy: in progress", () => {
     expect(translations.en.f15Page.a4).toMatch(/has gone out to the barrier/);
   });
 
-  // On the QRGoBox page, "in progress" (en) and "în lucru" (ro) say that QRGoBox is under
+  // On the QRGo Access page, "in progress" (en) and "în lucru" (ro) say that the box is under
   // development. Until 2026-11-24 the same words named the check-in status that lets a truck
   // in (in_progress); it is now "under way" and "în desfășurare", the dashboard's
   // Romanian label.
-  it("the QRGoBox page names the in-progress check-in status apart from under development", () => {
+  it("the QRGo Access page names the in-progress check-in status apart from under development", () => {
     const STATUS: Record<string, [RegExp, RegExp]> = {
       en: [/assigned or in progress/, /confirmed, assigned or under way/],
       ro: [/alocat sau în lucru/, /confirmat, alocat sau în desfășurare/],
@@ -136,9 +150,9 @@ describe("QRGoBox copy: in progress", () => {
     }
   });
 
-  // German says a product is "in der Betaphase"; until 2026-11-24 the QRGoBox page said
+  // German says a product is "in der Betaphase"; until 2026-11-24 the gate page said
   // "in der Beta" three times.
-  it("German says QRGoBox is in der Betaphase", () => {
+  it("German says the QRGo Access box is in der Betaphase", () => {
     const text = JSON.stringify(translations.de.f15Page);
     expect(text).not.toMatch(/in der Beta\b(?!phase)/);
     expect(text.match(/in der Betaphase/g)?.length).toBe(3);
@@ -149,7 +163,7 @@ describe("QRGoBox copy: in progress", () => {
   // fr and nl showed the English one. And the box's label says "in progress" in the same
   // words as the rest of the scene: bg and fr used shorter ones ("в разработка",
   // "en développement").
-  it("the QRGoBox scene's labels use the route's refusal title and one in-progress phrase", () => {
+  it("the QRGo Access scene's labels use the route's refusal title and one in-progress phrase", () => {
     const DENIED: Record<string, string> = {
       ro: "ACCES INTERZIS", en: "ACCESS DENIED", de: "ZUGANG VERWEIGERT", pl: "DOSTĘP ZABRONIONY",
       hu: "HOZZÁFÉRÉS MEGTAGADVA", bg: "ДОСТЪП ОТКАЗАН", fr: "ACCÈS REFUSÉ", nl: "TOEGANG GEWEIGERD",
@@ -158,7 +172,8 @@ describe("QRGoBox copy: in progress", () => {
     for (const [locale, copy] of Object.entries(translations)) {
       const f = copy.f15Page;
       expect(f.uiDenied, locale).toBe(DENIED[locale]);
-      expect(f.uiRelay, locale).toBe(`QRGoBox · ${f.uiInProgress}`);
+      // The box's label names it as QRGo Access's box, in the same words as the copy.
+      expect(f.uiRelay, locale).toBe(`${BOX_LABEL[locale]} · ${f.uiInProgress}`);
       expect(f.uiInProgress, locale).toMatch(IN_PROGRESS[locale]);
     }
   });
@@ -196,7 +211,26 @@ describe("QRGoBox copy: in progress", () => {
     }
   });
 
-  it("the QRGoBox page draws no network diagram of the old design", () => {
+  it("the QRGo Access page draws no network diagram of the old design", () => {
     expect(readFileSync(GATE_PAGE, "utf8")).not.toMatch(/FeatureSplitSection|GateNetworkArt/);
+  });
+
+  // QRGo Access names the scanner that works today as well as the box in progress, so the
+  // page's callout names QRGo Access with what is built before it says what is in progress:
+  // the brand never reads as a product that is wholly in progress.
+  it("the QRGo Access callout names the built gate scanner as QRGo Access before what is in progress", () => {
+    for (const [locale, copy] of Object.entries(translations)) {
+      const body = copy.f15Page.coBody;
+      const progress = body.search(IN_PROGRESS[locale]);
+      expect(progress, locale).toBeGreaterThan(-1);
+      expect(body.indexOf("QRGo Access"), locale).toBeGreaterThan(-1);
+      expect(body.indexOf("QRGo Access"), locale).toBeLessThan(progress);
+    }
+  });
+
+  it("the feature 15 title names QRGo Access in every language", () => {
+    for (const [locale, copy] of Object.entries(translations)) {
+      expect(copy.features.feature15Title, locale).toMatch(/\(QRGo Access\)$/);
+    }
   });
 });

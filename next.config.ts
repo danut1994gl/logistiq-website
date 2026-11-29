@@ -28,6 +28,8 @@ const LOCALES = Object.keys(SEG);
 //               "Helyfelismerés" (its page's own term; the old title was misspelled)
 //   2026-11-08  translation review: ro 5/7, de 10/14, pl 3, hu 2/14, bg 16 and nl
 //               2/4/10/14 retitled to read natively (e.g. "Multilingv", "Czat")
+//   2026-11-29  feature 15 names the gate product QRGo Access (was QRGoBox); en, ro
+//               and fr also say "gate" instead of "access", which the brand now carries
 // The `slug` route resolves by matching the CURRENT title, so a stale slug would
 // otherwise 404 rather than fall through.
 const RENAMED_FEATURE_SLUGS: Record<string, [string, string][]> = {
@@ -36,18 +38,25 @@ const RENAMED_FEATURE_SLUGS: Record<string, [string, string][]> = {
     ["white-label-api", "white-label"],
     ["rapoarte-analytics", "rapoarte-analize"],
     ["multi-limba", "multilingv"],
+    ["control-acces-curte-qrgobox", "control-porti-curte-qrgo-access"],
   ],
-  en: [["multi-language-12-languages", "multi-language"], ["white-label-api", "white-label"]],
+  en: [
+    ["multi-language-12-languages", "multi-language"],
+    ["white-label-api", "white-label"],
+    ["yard-access-control-qrgobox", "yard-gate-control-qrgo-access"],
+  ],
   de: [
     ["mehrsprachig-12-sprachen", "mehrsprachig"],
     ["white-label-api", "white-label"],
     ["fahrer-anweisungen-fuhrung", "fahreranweisungen-wegfuhrung"],
     ["fahrer-self-check", "self-check-in-fur-fahrer"],
+    ["hofzufahrtskontrolle-qrgobox", "hofzufahrtskontrolle-qrgo-access"],
   ],
   pl: [
     ["wielojezycznosc-12-jezykow", "wielojezycznosc"],
     ["white-label-api", "white-label"],
     ["chat-i-powiadomienia-w-czasie-rzeczywistym", "czat-i-powiadomienia-w-czasie-rzeczywistym"],
+    ["kontrola-wjazdu-na-plac-qrgobox", "kontrola-wjazdu-na-plac-qrgo-access"],
   ],
   hu: [
     ["tobbnyelvuseg-12-nyelv", "tobbnyelvuseg"],
@@ -56,6 +65,7 @@ const RENAMED_FEATURE_SLUGS: Record<string, [string, string][]> = {
     ["automatikus-helyzeterkenites", "automatikus-helyfelismeres"],
     ["dokkkezeles", "dokk-kezeles"],
     ["sofor-onkiszolgalo-check-in", "onkiszolgalo-check-in-soforoknek"],
+    ["telephelyi-beleptetes-qrgobox", "telephelyi-beleptetes-qrgo-access"],
   ],
   bg: [
     ["mnogoezinovost-12-ezika", "mnogoezichnost"],
@@ -64,8 +74,13 @@ const RENAMED_FEATURE_SLUGS: Record<string, [string, string][]> = {
     ["instrukcii-i-nasochvane-za-voditeli", "instruktsii-i-nasochvane-za-shofori"],
     ["ranna-registracija-i-planirane", "ranna-registratsiya-i-planirane"],
     ["sistemni-integratsii-api", "sistemni-integratsii-i-api"],
+    ["kontrol-na-dostapa-do-dvora-qrgobox", "kontrol-na-dostapa-do-dvora-qrgo-access"],
   ],
-  fr: [["multi-langue-12-langues", "multi-langue"], ["white-label-api", "white-label"]],
+  fr: [
+    ["multi-langue-12-langues", "multi-langue"],
+    ["white-label-api", "white-label"],
+    ["controle-d-acces-a-la-cour-qrgobox", "controle-des-portails-de-la-cour-qrgo-access"],
+  ],
   nl: [
     ["meertalig-12-talen", "meertalig"],
     ["white-label-api", "white-label"],
@@ -73,6 +88,7 @@ const RENAMED_FEATURE_SLUGS: Record<string, [string, string][]> = {
     ["afdeling-truck-categorieen", "afdelingen-vrachtwagentypes"],
     ["chauffeur-instructies-begeleiding", "chauffeursinstructies-begeleiding"],
     ["chauffeur-self-check-in", "zelf-inchecken-aan-de-balie"],
+    ["toegangscontrole-terrein-qrgobox", "toegangscontrole-terrein-qrgo-access"],
   ],
 };
 
