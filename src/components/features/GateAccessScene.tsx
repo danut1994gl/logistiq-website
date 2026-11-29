@@ -498,8 +498,13 @@ export function GateAccessScene({ t, locale }: { t: Translations; locale: Locale
                 </g>
               ))}
             </svg>
-            {/* "QRGo Access box · in progress" */}
-            <span className="text-[1cqw] leading-tight text-amber-300">{f.uiRelay}</span>
+            {/* "QRGo Access box · in progress": the box's name is too long for one line with
+                its status, so the status starts the second line rather than breaking where
+                the line runs out ("in" / "progress"); a long one (fr) still wraps there. */}
+            <span className="text-[1cqw] leading-tight text-amber-300">
+              {f.uiRelay.slice(0, f.uiRelay.length - f.uiInProgress.length)}
+              <span className="block">{f.uiInProgress}</span>
+            </span>
             {/* output terminal, wired down to the barrier motor. It pokes out the
                 card's bottom edge and lines up with the cable. */}
             <span className="self-center -mb-[1.5cqw] flex flex-col items-center opacity-60">

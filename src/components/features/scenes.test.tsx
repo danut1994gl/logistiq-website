@@ -87,9 +87,12 @@ describe("QRGo Access scene (f15)", () => {
     expect(html).not.toContain(escape(f.uiDenied));
     expect(html).not.toMatch(/rotate\(/);
     expect(html).not.toContain("#7B1FA2"); // the purple ramp box of a granted answer
-    expect(html).toContain(escape(f.uiRelay)); // "QRGo Access box · in progress"
-    const marks = html.split(escape(f.uiRelay)).join("").split(escape(f.uiInProgress)).length - 1;
-    expect(marks).toBeGreaterThanOrEqual(2); // the timeline row and the barrier, besides the box
+    // The box's label, "QRGo Access box · in progress", puts its status on a line of its own.
+    const box = f.uiRelay.slice(0, f.uiRelay.length - f.uiInProgress.length);
+    expect(`${box}${f.uiInProgress}`).toBe(f.uiRelay);
+    expect(html).toContain(`${escape(box)}<span class="block">${escape(f.uiInProgress)}</span>`);
+    const marks = html.split(escape(f.uiInProgress)).length - 1;
+    expect(marks).toBeGreaterThanOrEqual(3); // the box, the timeline row and the barrier
     expect(html).toContain(escape(f.uiTimeline));
   });
 });
