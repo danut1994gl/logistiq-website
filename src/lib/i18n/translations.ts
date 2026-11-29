@@ -1971,7 +1971,7 @@ export const translations = {
             "Multilingv - interfață în 12 limbi europene",
             "Cloud - fără echipament sau instalări locale",
             "Instrucțiuni și ghidare șoferi în aplicație",
-            "Early check-in și programarea orei de sosire",
+            "Check-in anticipat (șoferul declară ora de sosire), când depozitul îl activează",
             "Detectare automată locație (aplicația mobilă)",
             "Check-in-uri, departamente și rampe nelimitate",
             "Suport email",
@@ -2299,7 +2299,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "27 noiembrie 2026",
+      updatedOn: "29 noiembrie 2026",
       backHome: "Înapoi la pagina principală",
       identity: { taxId: "CUI:", regNo: "Nr. Reg. Com.:", country: "România" },
       retentionHeaders: {
@@ -4271,7 +4271,7 @@ export const translations = {
             "Multi-language - interface in 12 European languages",
             "Cloud-based - no equipment or local installation needed",
             "Driver instructions and guidance in-app",
-            "Early check-in and arrival time scheduling",
+            "Early check-in (the driver declares the arrival time), when the warehouse turns it on",
             "Automatic location detection (mobile app)",
             "Unlimited check-ins, departments and docks",
             "Email support",
@@ -4599,7 +4599,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "27 November 2026",
+      updatedOn: "29 November 2026",
       backHome: "Back to home",
       identity: { taxId: "Tax ID (CUI):", regNo: "Trade Register no.:", country: "Romania" },
       retentionHeaders: {
@@ -6743,7 +6743,7 @@ export const translations = {
             "Mehrsprachigkeit - Oberfläche in 12 europäischen Sprachen",
             "Cloudbasiert - ohne Geräte oder lokale Installationen",
             "Anweisungen und Orientierungshilfe für Fahrer in der App",
-            "Early Check-in und Planung der Ankunftszeit",
+            "Früher Check-in (der Fahrer gibt seine Ankunftszeit an), wenn das Lager ihn aktiviert",
             "Automatische Standorterkennung (mobile App)",
             "Unbegrenzte Check-ins, Abteilungen und Rampen",
             "E-Mail-Support",
@@ -7167,7 +7167,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "27. November 2026",
+      updatedOn: "29. November 2026",
       backHome: "Zurück zur Startseite",
       identity: { taxId: "Steuer-ID (CUI):", regNo: "Handelsregister-Nr.:", country: "Rumänien" },
       retentionHeaders: {
@@ -9307,7 +9307,7 @@ export const translations = {
             "Wielojęzyczność - interfejs w 12 językach europejskich",
             "W chmurze - bez sprzętu ani lokalnych instalacji",
             "Instrukcje i wskazówki dla kierowców w aplikacji",
-            "Wczesny check-in i planowanie godziny przyjazdu",
+            "Wczesny check-in (kierowca deklaruje godzinę przyjazdu), gdy magazyn go włączy",
             "Automatyczne wykrywanie lokalizacji (aplikacja mobilna)",
             "Nielimitowana liczba check-inów, działów i ramp",
             "Wsparcie przez e-mail",
@@ -9721,7 +9721,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "27 listopada 2026",
+      updatedOn: "29 listopada 2026",
       backHome: "Powrót do strony głównej",
       identity: { taxId: "Identyfikator podatkowy (CUI):", regNo: "Nr w rejestrze handlowym:", country: "Rumunia" },
       retentionHeaders: {
@@ -11872,7 +11872,7 @@ export const translations = {
             "Többnyelvűség – a felület 12 európai nyelven érhető el",
             "Felhőalapú – nincs szükség berendezésekre vagy helyi telepítésre",
             "Utasítások és útmutatás a sofőrök számára az alkalmazásban",
-            "Korai check-in és az érkezési időpont ütemezése",
+            "Korai check-in (a sofőr megadja az érkezési időt), ha a raktár bekapcsolja",
             "Automatikus helymeghatározás (mobilalkalmazás)",
             "Korlátlan számú check-in, részleg és rámpa",
             "E-mailes támogatás",
@@ -12291,7 +12291,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2026. november 27.",
+      updatedOn: "2026. november 29.",
       backHome: "Vissza a főoldalra",
       identity: { taxId: "Adószám (CUI):", regNo: "Cégjegyzékszám:", country: "Románia" },
       retentionHeaders: {
@@ -14439,7 +14439,7 @@ export const translations = {
             "Многоезичност - интерфейс на 12 европейски езика",
             "В облака - без оборудване или локални инсталации",
             "Инструкции и насочване на шофьорите в приложението",
-            "Ранен check-in и планиране на часа на пристигане",
+            "Ранен check-in (шофьорът декларира часа на пристигане), когато складът го включи",
             "Автоматично засичане на местоположението (мобилно приложение)",
             "Неограничен брой check-in-и, отдели и рампи",
             "Поддръжка по имейл",
@@ -14857,7 +14857,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "27 ноември 2026 г.",
+      updatedOn: "29 ноември 2026 г.",
       backHome: "Обратно към началната страница",
       identity: { taxId: "Данъчен номер (CUI):", regNo: "№ в Търговския регистър:", country: "Румъния" },
       retentionHeaders: {
@@ -17007,7 +17007,7 @@ export const translations = {
             "Multilingue – interface en 12 langues européennes",
             "Cloud – sans équipement ni installation locale",
             "Instructions et guidage des chauffeurs dans l'application",
-            "Check-in anticipé et planification de l'heure d'arrivée",
+            "Check-in anticipé (le chauffeur déclare son heure d'arrivée), lorsque l'entrepôt l'active",
             "Détection automatique de la localisation (application mobile)",
             "Check-ins, départements et quais illimités",
             "Support par e-mail",
@@ -17425,7 +17425,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "27 novembre 2026",
+      updatedOn: "29 novembre 2026",
       backHome: "Retour à l’accueil",
       identity: { taxId: "Identifiant fiscal (CUI) :", regNo: "N° au registre du commerce :", country: "Roumanie" },
       retentionHeaders: {
@@ -19574,7 +19574,7 @@ export const translations = {
             "Meertalig - interface in 12 Europese talen",
             "Cloud - zonder apparatuur of lokale installaties",
             "Instructies en begeleiding voor chauffeurs in de app",
-            "Vroege check-in en planning van het aankomsttijdstip",
+            "Vroege check-in (de chauffeur geeft zijn aankomsttijd op), als het magazijn die aanzet",
             "Automatische locatiedetectie (mobiele app)",
             "Onbeperkt aantal check-ins, afdelingen en docks",
             "Ondersteuning per e-mail",
@@ -19998,7 +19998,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "27 november 2026",
+      updatedOn: "29 november 2026",
       backHome: "Terug naar de homepage",
       identity: { taxId: "Fiscaal nummer (CUI):", regNo: "Handelsregisternr.:", country: "Roemenië" },
       retentionHeaders: {
