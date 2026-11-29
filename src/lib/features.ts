@@ -19,6 +19,8 @@ export type Feature = {
   id: number; // 1..17 -> features.feature{id}Title / feature{id}Desc
   icon: FC;
   color: string;
+  /** The features its page offers as related, in order; without it, the first three. */
+  related?: number[];
 };
 
 export const features: Feature[] = [
@@ -95,6 +97,14 @@ export function featureSlug(id: number, locale: Locale): string {
 
 export function featurePath(locale: Locale, id: number): string {
   return `${featuresIndexPath(locale)}/${featureSlug(id, locale)}`;
+}
+
+// The features a feature's page shows as related: its own list, else the first three others.
+export function relatedFeatures(feature: Feature): Feature[] {
+  if (feature.related) {
+    return feature.related.map((id) => features.find((f) => f.id === id)).filter((f): f is Feature => Boolean(f));
+  }
+  return features.filter((f) => f.id !== feature.id).slice(0, 3);
 }
 
 // Resolve a feature from a localized slug within a locale (for the [slug] route).

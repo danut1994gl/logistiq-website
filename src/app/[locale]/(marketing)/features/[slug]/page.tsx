@@ -16,6 +16,7 @@ import {
   featureTitle,
   featureDesc,
   featureColorMap,
+  relatedFeatures,
 } from "@/lib/features";
 import { CTASection } from "@/components/sections/CTASection";
 import { PageHero } from "@/components/site/PageHero";
@@ -73,7 +74,7 @@ export default async function FeaturePage({ params }: { params: Promise<{ locale
   const description = featureDesc(t, feature.id);
   const colors = featureColorMap[feature.color];
   const Icon = feature.icon;
-  const related = features.filter((f) => f.id !== feature.id).slice(0, 3);
+  const related = relatedFeatures(feature);
   const Showcase = featureShowcases[feature.id];
 
   return (
