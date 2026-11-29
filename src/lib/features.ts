@@ -16,7 +16,7 @@ import {
 // localizing the segment (/de/funktionen/) is a follow-up that needs next.config
 // rewrites and native-slug review.
 export type Feature = {
-  id: number; // 1..17 -> features.feature{id}Title / feature{id}Desc
+  id: number; // 1..18 -> features.feature{id}Title / feature{id}Desc
   icon: FC;
   color: string;
   /** The features its page offers as related, in order; without it, the first three. */
@@ -41,6 +41,9 @@ export const features: Feature[] = [
   { id: 15, icon: GateIcon, color: "cyan" },
   { id: 16, icon: ApiIcon, color: "teal" },
   { id: 17, icon: ShieldIcon, color: "indigo" },
+  // Carrier Portal: scheduling (the warehouse's side of a booking), analytics (the carrier's
+  // figures) and QRGo Self (where the driver uses the booking's code).
+  { id: 18, icon: TruckIcon, color: "sky", related: [11, 5, 14] },
 ];
 
 // Path helpers. The public segment is localized per locale (see lib/i18n/segments

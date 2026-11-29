@@ -18,6 +18,7 @@ import { SelfCheckShowcase } from "./SelfCheckShowcase";
 import { GateAccessShowcase } from "./GateAccessShowcase";
 import { IntegrationsShowcase } from "./IntegrationsShowcase";
 import { AccessControlShowcase } from "./AccessControlShowcase";
+import { CarrierPortalShowcase } from "./CarrierPortalShowcase";
 
 // Per-feature showcase slot: feature id -> rich content rendered under the
 // hero on that feature's page (animation, narrative, benefits, FAQ — each
@@ -41,4 +42,5 @@ export const featureShowcases: Partial<Record<number, FC<{ t: Translations; loca
   15: GateAccessShowcase,
   16: IntegrationsShowcase,
   17: AccessControlShowcase,
+  18: CarrierPortalShowcase,
 };
