@@ -183,13 +183,16 @@ function Ic({ d, className, w = "2", col }: { d: ReactNode; className?: string; 
 export function InstructionsScene({ t, locale }: { t: Translations; locale: Locale }) {
   const f = t.f10Page;
   const driver = DRIVER_POOLS[locale][0];
-  // labels are index-aligned with ACTIONS — the same string the dispatcher picks
-  // is the one the driver's card is headed with
+  // the dispatcher's menu labels, index-aligned with ACTIONS (logistiq.cloud's words)
   const LABELS = [f.actWait, f.actOffice, f.actParking, f.actCustom, f.actRamp];
-  // what the driver actually reads under the heading — the real bodies from the
-  // driver app, not the dispatcher's menu wording (custom is free text, so it is
-  // shown verbatim exactly as the dispatcher typed it)
-  const BODIES = [f.descWait, f.descOffice, f.descParking, f.descCustom, ""];
+  // what the driver reads under "What to do" — QRGo Web's own words, never the
+  // dispatcher's menu label (Logistiq apps/driver/components/StatusView.tsx, the
+  // `status` messages): wait = "Please wait" over "You need to wait {minutes}";
+  // office = "Please come to the office"; parking = "Go to parking: {spot}"; other =
+  // the dispatcher's free text, verbatim. Until 2026-11-29 the card was headed with
+  // the menu label ("Wait", RO „Așteaptă”), a word the driver's screen never shows.
+  const TITLES = [f.uiPleaseWait, f.descOffice, f.descParking, f.descCustom, ""];
+  const BODIES = [f.descWait, "", "", "", ""];
   const RAMPS = [f.uiRampA, f.uiRampB];
   const SETS = [f.rampSetA, f.rampSetB] as RampLine[][];
 
@@ -456,8 +459,8 @@ export function InstructionsScene({ t, locale }: { t: Translations; locale: Loca
                   <span className={`font-bold leading-tight ${a.ttl} text-[5.2cqw]`}>{f.goToRamp.replace("{rampName}", rampName)}</span>
                 ) : (
                   <>
-                    <span className={`font-bold leading-tight ${a.ttl} ${a.small ? "text-[4.4cqw]" : "text-[5.2cqw]"}`}>{LABELS[card]}</span>
-                    <span className="text-slate-300 text-[2.7cqw] leading-snug">{BODIES[card]}</span>
+                    <span className={`font-bold leading-tight ${a.ttl} ${a.small ? "text-[4.4cqw]" : "text-[5.2cqw]"}`}>{TITLES[card]}</span>
+                    {BODIES[card] && <span className="text-slate-300 text-[2.7cqw] leading-snug">{BODIES[card]}</span>}
                   </>
                 )}
                 {/* the ramp's instructions, first in the card: one row per group, ⚠ warnings

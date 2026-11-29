@@ -11,6 +11,12 @@ import { translations } from "@/lib/i18n/translations";
 // QRGODriverSection is a component name, not copy.
 const CAPS = /QRGO(?!DriverSection)/;
 
+// The gate box is one word, QRGoBox, as logistiq.cloud names it (Settings tab and page
+// "QRGoBox", "QRGoBox Management", every device string; Logistiq apps/dashboard/messages,
+// whose own brand-casing test lists QRGoBox). The deck and a few dashboard strings write
+// "QRGo Box"; the site keeps the product's main spelling everywhere (audit A16, 2026-11-29).
+const SPLIT_BOX = /QRGo\s+Box/i;
+
 const SRC = fileURLToPath(new URL("..", import.meta.url));
 
 function sourceFiles(dir: string): string[] {
@@ -26,6 +32,13 @@ describe("brand casing", () => {
     for (const [locale, copy] of Object.entries(translations)) {
       expect(JSON.stringify(copy).match(CAPS)?.[0], locale).toBeUndefined();
     }
+  });
+
+  it("writes the gate box as one word, QRGoBox, in every language and source file", () => {
+    for (const [locale, copy] of Object.entries(translations)) {
+      expect(JSON.stringify(copy).match(SPLIT_BOX)?.[0], locale).toBeUndefined();
+    }
+    expect(sourceFiles(SRC).filter((file) => SPLIT_BOX.test(readFileSync(file, "utf8")))).toEqual([]);
   });
 
   it("no source file under src/ writes the brand in capitals", () => {
