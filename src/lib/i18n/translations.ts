@@ -1431,7 +1431,7 @@ export const translations = {
       q5: "Ce vede un transportator?",
       a5: "Cifrele lui, la toate depozitele la care livrează: check-in-uri, rezervări onorate, neprezentări, rata de finalizare, depozitele cu cele mai multe vizite, statisticile pe șofer și cronologia fiecărei vizite. Vede doar datele propriei firme.",
       q6: "Pot duce datele în sistemele mele?",
-      a6: "Da, prin API-ul de integrare: check-in-urile cu marcajele lor de timp, pe perioadă și stare, fluxul de evenimente și webhook-urile, și curtea live. Un transportator își poate citi rezumatul propriei activități.",
+      a6: "Da, prin API-ul de integrare: check-in-urile cu marcajele lor de timp, pe perioadă și stare, fluxul de evenimente și webhook-urile, și curtea live.",
     },
     features: {
       title: "Tot ce îți trebuie pentru un depozit eficient",
@@ -3746,7 +3746,7 @@ export const translations = {
       q5: "What does a carrier see?",
       a5: "Its own figures, at every warehouse it delivers to: check-ins, bookings honoured, no-shows, the completion rate, the warehouses with the most visits, per-driver statistics and the timeline of every visit. It sees its own company's data only.",
       q6: "Can I take the data into my own systems?",
-      a6: "Yes, through the Integration API: the check-ins with their timestamps, by period and status, the event feed and webhooks, and the live yard. A carrier can read its own activity summary.",
+      a6: "Yes, through the Integration API: the check-ins with their timestamps, by period and status, the event feed and webhooks, and the live yard.",
     },
     features: {
       title: "Everything you need for an efficient warehouse",
@@ -6046,7 +6046,7 @@ export const translations = {
       q5: "Was sieht ein Spediteur?",
       a5: "Seine eigenen Zahlen, in jedem Lager, das er beliefert: Check-ins, eingehaltene Buchungen, No-Shows, die Abschlussquote, die Lager mit den meisten Besuchen, Statistiken pro Fahrer und die Chronik jedes Besuchs. Er sieht nur die Daten seines eigenen Unternehmens.",
       q6: "Kann ich die Daten in meine eigenen Systeme übernehmen?",
-      a6: "Ja, über die Integrations-API: die Check-ins mit ihren Zeitstempeln, nach Zeitraum und Status, den Ereignis-Feed und Webhooks sowie den Live-Hof. Ein Spediteur kann seine eigene Aktivitätsübersicht abrufen.",
+      a6: "Ja, über die Integrations-API: die Check-ins mit ihren Zeitstempeln, nach Zeitraum und Status, den Ereignis-Feed und Webhooks sowie den Live-Hof.",
     },
     features: {
       title: "Alles, was Sie für ein effizientes Lager brauchen",
@@ -8614,7 +8614,7 @@ export const translations = {
       q5: "Co widzi przewoźnik?",
       a5: "Własne liczby, we wszystkich magazynach, do których dowozi: check-iny, dotrzymane rezerwacje, niestawienia, odsetek realizacji, magazyny z największą liczbą wizyt, statystyki wg kierowcy i oś czasu każdej wizyty. Widzi wyłącznie dane własnej firmy.",
       q6: "Czy mogę przenieść dane do własnych systemów?",
-      a6: "Tak, przez API integracyjne: check-iny z ich znacznikami czasu, wg okresu i statusu, strumień zdarzeń i webhooki oraz plac na żywo. Przewoźnik może odczytać podsumowanie własnej aktywności.",
+      a6: "Tak, przez API integracyjne: check-iny z ich znacznikami czasu, wg okresu i statusu, strumień zdarzeń i webhooki oraz plac na żywo.",
     },
     features: {
       title: "Wszystko, czego potrzebujesz do wydajnego magazynu",
@@ -11177,7 +11177,7 @@ export const translations = {
       q5: "Mit lát egy fuvarozó?",
       a5: "A saját számait, minden raktárban, ahová szállít: check-ineket, teljesített foglalásokat, meg nem jelenéseket, a teljesítési arányt, a legtöbbet látogatott raktárakat, sofőrönkénti statisztikákat és minden látogatás idővonalát. Csak a saját cége adatait látja.",
       q6: "Átvihetem az adatokat a saját rendszereimbe?",
-      a6: "Igen, az integrációs API-n keresztül: a check-ineket az időbélyegeikkel, időszak és állapot szerint, az eseményfolyamot és a webhookokat, valamint az élő udvart. Egy fuvarozó a saját tevékenységösszesítőjét olvashatja ki.",
+      a6: "Igen, az integrációs API-n keresztül: a check-ineket az időbélyegeikkel, időszak és állapot szerint, az eseményfolyamot és a webhookokat, valamint az élő udvart.",
     },
     features: {
       title: "Minden, amire hatékony raktárhoz szüksége van",
@@ -13747,7 +13747,7 @@ export const translations = {
       q5: "Какво вижда превозвачът?",
       a5: "Своите показатели, във всички складове, до които доставя: check-in-и, спазени резервации, неявявания, делът на изпълнение, складовете с най-много посещения, статистики по шофьор и хронологията на всяко посещение. Вижда само данните на собствената си фирма.",
       q6: "Мога ли да пренеса данните в собствените си системи?",
-      a6: "Да, чрез интеграционния API: check-in-ите с времевите им отметки, по период и статус, потока от събития и webhook-ите, както и двора на живо. Превозвачът може да чете обобщението на собствената си дейност.",
+      a6: "Да, чрез интеграционния API: check-in-ите с времевите им отметки, по период и статус, потока от събития и webhook-ите, както и двора на живо.",
     },
     features: {
       title: "Всичко, от което се нуждаете за ефективен склад",
@@ -16304,7 +16304,7 @@ export const translations = {
       q5: "Que voit un transporteur ?",
       a5: "Ses propres chiffres, dans tous les entrepôts qu'il livre : check-ins, réservations honorées, non-présentations, taux de réalisation, entrepôts les plus visités, statistiques par chauffeur et chronologie de chaque visite. Il ne voit que les données de sa propre entreprise.",
       q6: "Puis-je exporter les données vers mes propres systèmes ?",
-      a6: "Oui, par l'API d'intégration : les check-ins avec leurs horodatages, par période et par statut, le flux d'événements et les webhooks, ainsi que la cour en direct. Un transporteur peut lire le résumé de sa propre activité.",
+      a6: "Oui, par l'API d'intégration : les check-ins avec leurs horodatages, par période et par statut, le flux d'événements et les webhooks, ainsi que la cour en direct.",
     },
     features: {
       title: "Tout ce dont vous avez besoin pour un entrepôt efficace",
@@ -18872,7 +18872,7 @@ export const translations = {
       q5: "Wat ziet een vervoerder?",
       a5: "Zijn eigen cijfers, in elk magazijn waaraan hij levert: check-ins, nagekomen boekingen, no-shows, het afrondingspercentage, de meest bezochte magazijnen, statistieken per chauffeur en de tijdlijn van elk bezoek. Hij ziet alleen de gegevens van zijn eigen bedrijf.",
       q6: "Kan ik de gegevens naar mijn eigen systemen halen?",
-      a6: "Ja, via de integratie-API: de check-ins met hun tijdstempels, per periode en status, de eventfeed en webhooks, en het live terrein. Een vervoerder kan zijn eigen activiteitenoverzicht ophalen.",
+      a6: "Ja, via de integratie-API: de check-ins met hun tijdstempels, per periode en status, de eventfeed en webhooks, en het live terrein.",
     },
     features: {
       title: "Alles wat u nodig heeft voor een efficiënt magazijn",
