@@ -112,3 +112,23 @@ describe("access-control page (f17)", () => {
     }
   });
 });
+
+// Account protection (f17 q5), only what clients have today (checked 2026-11-28): two-step
+// sign-in by authenticator app or SMS with recovery codes and "sign out other sessions"
+// (apps/dashboard/components/profile/SecurityCard.tsx, components/security/TwoFactorSection.tsx),
+// the owner's "Organization keys" with revocation saved in the audit log (api.orgKeys), and the
+// owner-only invoices and contract (lib/billing/eligibility.server.ts requireBillingOwner).
+// Registered computers ("Devices") are built but not switched on for any warehouse
+// (organizations.device_access_required false everywhere), so the page does not offer them.
+const ORG_KEYS: Record<string, string> = {
+  ro: "Cheile organizației", en: "Organization keys", de: "Organisationsschlüssel", pl: "Klucze organizacji",
+  hu: "Szervezeti kulcsok", bg: "Ключове на организацията", fr: "Clés de l'organisation", nl: "Organisatiesleutels",
+};
+describe("access-control page (f17): account protection", () => {
+  it("names the owner's organization keys and no registered computers", () => {
+    for (const [locale, copy] of Object.entries(translations)) {
+      expect(copy.f17Page.a5, locale).toContain(ORG_KEYS[locale]);
+    }
+    expect(translations.en.f17Page.a5).not.toMatch(/registered computer|one-time code/i);
+  });
+});

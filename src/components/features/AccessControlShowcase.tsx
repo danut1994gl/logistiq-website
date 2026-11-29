@@ -85,6 +85,7 @@ export function AccessControlShowcase({ t, locale }: { t: Translations; locale: 
           { q: f.q2, a: f.a2 },
           { q: f.q3, a: f.a3 },
           { q: f.q4, a: f.a4 },
+          { q: f.q5, a: f.a5 },
         ]}
         locale={locale}
         path={featureRel(locale, 17)}
