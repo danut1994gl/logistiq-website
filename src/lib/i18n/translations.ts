@@ -2074,7 +2074,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Sesiunea dumneavoastră autentificată (autentificare Supabase: token de acces și de reîmprospătare); împărțită în părți numerotate (.0, .1) când este mare",
+                purpose: "Sesiunea dumneavoastră autentificată (autentificare Supabase: token de acces și de reîmprospătare); împărțită în părți numerotate (.0, .1, …) când este mare",
                 duration: "Până la deconectare; altfel, 30 de zile de la ultima folosire",
                 setWhen: "La autentificare; reînnoit cât timp folosiți dashboardul",
               },
@@ -4374,7 +4374,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Your signed-in session (Supabase authentication: access and refresh tokens); split into numbered parts (.0, .1) when large",
+                purpose: "Your signed-in session (Supabase authentication: access and refresh tokens); split into numbered parts (.0, .1, …) when large",
                 duration: "Until you sign out; otherwise 30 days from your last use",
                 setWhen: "When you sign in; renewed while you use the dashboard",
               },
@@ -6918,7 +6918,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Ihre angemeldete Sitzung (Supabase-Authentifizierung: Zugriffs- und Aktualisierungstoken); bei großer Länge in nummerierte Teile (.0, .1) aufgeteilt",
+                purpose: "Ihre angemeldete Sitzung (Supabase-Authentifizierung: Zugriffs- und Aktualisierungstoken); bei großer Länge in nummerierte Teile (.0, .1, …) aufgeteilt",
                 duration: "Bis Sie sich abmelden; andernfalls 30 Tage ab der letzten Nutzung",
                 setWhen: "Bei der Anmeldung; erneuert, solange Sie das Dashboard nutzen",
               },
@@ -9482,7 +9482,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Twoja sesja po zalogowaniu (uwierzytelnianie Supabase: token dostępu i token odświeżania); gdy jest duży, dzielony na numerowane części (.0, .1)",
+                purpose: "Twoja sesja po zalogowaniu (uwierzytelnianie Supabase: token dostępu i token odświeżania); gdy jest duży, dzielony na numerowane części (.0, .1, …)",
                 duration: "Do wylogowania; w przeciwnym razie 30 dni od ostatniego użycia",
                 setWhen: "Przy logowaniu; odnawiany, gdy korzystasz z dashboardu",
               },
@@ -12048,7 +12048,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Az Ön bejelentkezett munkamenete (Supabase-hitelesítés: hozzáférési és frissítési token); ha nagy, számozott részekre (.0, .1) bontva",
+                purpose: "Az Ön bejelentkezett munkamenete (Supabase-hitelesítés: hozzáférési és frissítési token); ha nagy, számozott részekre (.0, .1, …) bontva",
                 duration: "Kijelentkezésig; egyébként az utolsó használattól számított 30 nap",
                 setWhen: "Bejelentkezéskor; megújul, amíg az irányítópultot használja",
               },
@@ -14613,7 +14613,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Вашата сесия след вход (удостоверяване чрез Supabase: токен за достъп и токен за опресняване); разделена на номерирани части (.0, .1), когато е голяма",
+                purpose: "Вашата сесия след вход (удостоверяване чрез Supabase: токен за достъп и токен за опресняване); разделена на номерирани части (.0, .1, …), когато е голяма",
                 duration: "До излизане от профила; иначе 30 дни от последното използване",
                 setWhen: "При вход; подновява се, докато използвате таблото",
               },
@@ -17182,7 +17182,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Votre session connectée (authentification Supabase : jetons d'accès et de rafraîchissement) ; divisée en parties numérotées (.0, .1) lorsqu'elle est volumineuse",
+                purpose: "Votre session connectée (authentification Supabase : jetons d'accès et de rafraîchissement) ; divisée en parties numérotées (.0, .1, …) lorsqu'elle est volumineuse",
                 duration: "Jusqu'à votre déconnexion ; sinon, 30 jours après la dernière utilisation",
                 setWhen: "À la connexion ; renouvelé tant que vous utilisez le tableau de bord",
               },
@@ -19750,7 +19750,7 @@ export const translations = {
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Uw ingelogde sessie (Supabase-authenticatie: toegangs- en vernieuwingstoken); in genummerde delen (.0, .1) gesplitst wanneer ze groot is",
+                purpose: "Uw ingelogde sessie (Supabase-authenticatie: toegangs- en vernieuwingstoken); in genummerde delen (.0, .1, …) gesplitst wanneer ze groot is",
                 duration: "Tot u uitlogt; anders 30 dagen na het laatste gebruik",
                 setWhen: "Bij het inloggen; vernieuwd zolang u het dashboard gebruikt",
               },

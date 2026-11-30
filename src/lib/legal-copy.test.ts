@@ -175,6 +175,25 @@ describe("cookie policy, the session cookie", () => {
       expect(JSON.stringify(copy).match(/sb-access-token|sb-refresh-token/)?.[0], locale).toBeUndefined();
     }
   });
+
+  // @supabase/ssr 0.1.0 writes the session as one cookie up to 3,180 URI-encoded characters and
+  // otherwise as sb-…-auth-token.0, .1, .2 and so on, as many as it needs (dist/index.js,
+  // createChunks). Until 2026-11-30 the row said "(.0, .1)", as if there were at most two. The
+  // PKCE cookie sb-…-auth-token-code-verifier is written only by signUp, signInWithOtp,
+  // signInWithSSO, signInWithOAuth, resetPasswordForEmail or an e-mail change through
+  // updateUser on a session client, and no Logistiq flow calls them (links come from
+  // auth.admin.generateLink, impersonation uses verifyOtp), so the policy does not name it.
+  // qrgo.ro is anonymous and sets no sb- cookie (SITES in cookie-policy.test.tsx).
+  it("names the session cookie's numbered parts, open-ended, and no code-verifier cookie", () => {
+    for (const [locale, copy] of Object.entries(translations)) {
+      const sites = copy.cookies.cookiesWeUse.sites;
+      const session = sites.find((s) => s.site === "logistiq.cloud")?.cookies[0];
+      expect(session?.purpose, locale).toContain("(.0, .1, …)");
+      expect(JSON.stringify(copy).includes("code-verifier"), locale).toBe(false);
+      const others = sites.filter((s) => s.site !== "logistiq.cloud").flatMap((s) => s.cookies.map((c) => c.name));
+      expect(others.filter((name) => name.startsWith("sb-")), locale).toEqual([]);
+    }
+  });
 });
 
 // Privacy policy §10 says what the cookie policy says (2026-11-26, F3): cookies that are
