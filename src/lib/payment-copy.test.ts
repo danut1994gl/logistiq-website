@@ -114,7 +114,8 @@ describe("payment copy: a contract and a bank transfer, no card", () => {
       // list names the companies whose code or files the sites load (cookie-policy.test.tsx);
       // Supabase's session cookie is the dashboard's own, listed under logistiq.cloud, and
       // since 2026-11-27 Supabase is listed as the servers the browsers fetch data from.
-      expect(services, locale).toEqual(["Google reCAPTCHA", "Cloudflare", "Google Maps", "Vercel", "jsDelivr", "Supabase"]);
+      // jsDelivr left it on 2026-11-30: the chats' emoji pickers load nothing from it.
+      expect(services, locale).toEqual(["Google reCAPTCHA", "Cloudflare", "Google Maps", "Vercel", "Supabase"]);
     }
   });
 

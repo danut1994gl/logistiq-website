@@ -94,11 +94,12 @@ const PROCESSORS = [
   // logistiq.be (live: server: cloudflare), limits qrgo.ro's bursts of requests and runs
   // Turnstile on its booking search (documentation/devops/qrgo-rate-limit-and-turnstile.md,
   // apps/driver/components/TurnstileWidget.tsx); Google Maps draws the geofence editor
-  // (apps/dashboard/components/settings/GeofenceConfigModal.tsx); jsDelivr serves the chat
-  // emoji picker's pictures (emoji-picker-react's default picture set).
+  // (apps/dashboard/components/settings/GeofenceConfigModal.tsx). jsDelivr served the chat
+  // emoji picker's pictures (emoji-picker-react's default picture set) until 2026-11-27, when
+  // Logistiq's bundle 4 R1 (D9) gave every picker emojiStyle native, the device's own emojis;
+  // it left this list and the cookie policy's on 2026-11-30.
   "Cloudflare",
   "Google Maps",
-  "jsDelivr",
 ];
 
 // The e-mail hosting provider, as each language names the category.
@@ -208,8 +209,8 @@ describe("privacy policy, section 10", () => {
   });
 });
 
-// Each new partner says where it works, and the cookie policy's §4 says the same of Maps and
-// jsDelivr (2026-11-26). Vercel's purpose names the contact form's bot check (BotID).
+// Each new partner says where it works, and the cookie policy's §4 says the same of Maps
+// (2026-11-26). Vercel's purpose names the contact form's bot check (BotID).
 describe("privacy policy, section 5, the partners added on 2026-11-26", () => {
   it.each(locales)("%s says where each one works", (locale) => {
     const copy = translations[locale];
@@ -219,6 +220,16 @@ describe("privacy policy, section 5, the partners added on 2026-11-26", () => {
     for (const want of ["Turnstile", "qrgo.ro", "logistiq.be"]) expect(purpose("Cloudflare")).toContain(want);
     expect(purpose("Google Maps")).toContain("logistiq.cloud");
     expect(service("Google Maps")).toBe(purpose("Google Maps"));
-    expect(service("jsDelivr")).toBe(purpose("jsDelivr"));
+  });
+});
+
+// No page of logistiq.cloud or qrgo.ro loads anything from jsDelivr since 2026-11-27: the three
+// emoji pickers (Logistiq apps/dashboard components/checkins/chat/ChatInput.tsx and
+// bookings/chat/BookingChatInput.tsx, apps/driver components/chat/ChatInput.tsx) say
+// emojiStyle native, and emoji-picker-react 4.16.1 builds a jsDelivr URL only for the picture
+// styles. Re-check with git grep -i jsdelivr in apps and packages before naming it again.
+describe("jsDelivr", () => {
+  it.each(locales)("%s names it nowhere", (locale) => {
+    expect(JSON.stringify(translations[locale]).match(/jsdelivr/i)?.[0]).toBeUndefined();
   });
 });

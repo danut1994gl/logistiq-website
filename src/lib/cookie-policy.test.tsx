@@ -69,7 +69,6 @@ const SERVICES: [string, string][] = [
   ["Cloudflare", "www.cloudflare.com/privacypolicy"],
   ["Google Maps", "policies.google.com/privacy"],
   ["Vercel", "vercel.com/legal/privacy-notice"],
-  ["jsDelivr", "www.jsdelivr.com/terms/privacy-policy"],
   // The browsers of logistiq.cloud and qrgo.ro fetch data, Realtime updates and Storage files
   // straight from the Supabase project (final review N2, 2026-11-27; apps/dashboard and
   // apps/driver's browser clients, e.g. apps/driver/components/StatusView.tsx).

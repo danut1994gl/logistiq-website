@@ -1820,10 +1820,6 @@ export const translations = {
             purpose: "Rețeaua prin care trece traficul qrgo.ro și logistiq.be; pe qrgo.ro limitează și rafalele de cereri, iar când căutările de programări sunt foarte multe, Cloudflare Turnstile confirmă că o persoană caută, citind semnale din browser și adresa IP a acestuia",
           },
           { name: "Google Maps", purpose: "Harta pe care se desenează geofence-ul unui depozit, în setările depozitului din logistiq.cloud" },
-          {
-            name: "jsDelivr",
-            purpose: "Livrează imaginile emoji din selectorul de emoji al chatului, pe logistiq.cloud și qrgo.ro, la deschiderea selectorului",
-          },
         ],
         note: "Nu vindem și nu partajăm datele dvs. personale cu terți în scopuri de marketing.",
       },
@@ -2262,11 +2258,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID, pe logistiq.ro: o verificare care rulează în browserul dumneavoastră când trimiteți formularul de contact; scriptul ei este servit chiar de logistiq.ro",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "Livrează imaginile emoji din selectorul de emoji al chatului, pe logistiq.cloud și qrgo.ro, la deschiderea selectorului",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
@@ -4135,7 +4126,6 @@ export const translations = {
             purpose: "Carries the traffic of qrgo.ro and logistiq.be; on qrgo.ro it also limits bursts of requests and, when booking searches are under heavy load, Cloudflare Turnstile confirms that a person is searching, reading signals from the browser and its IP address",
           },
           { name: "Google Maps", purpose: "The map on which a warehouse's geofence is drawn, in logistiq.cloud's warehouse settings" },
-          { name: "jsDelivr", purpose: "Delivers the emoji pictures of the chat's emoji picker, on logistiq.cloud and qrgo.ro, when the picker is opened" },
         ],
         note: "We do not sell or share your personal data with third parties for marketing purposes.",
       },
@@ -4562,11 +4552,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID, on logistiq.ro: a check that runs in your browser when you send the contact form; its script is served from logistiq.ro itself",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "Delivers the emoji pictures of the chat's emoji picker, on logistiq.cloud and qrgo.ro, when the picker is opened",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
@@ -6483,7 +6468,6 @@ export const translations = {
             purpose: "Leitet den Datenverkehr von qrgo.ro und logistiq.be; auf qrgo.ro begrenzt es außerdem Spitzen von Anfragen, und wenn sehr viele Buchungssuchen eingehen, bestätigt Cloudflare Turnstile, dass ein Mensch sucht, und liest dazu Signale des Browsers und dessen IP-Adresse",
           },
           { name: "Google Maps", purpose: "Die Karte, auf der der Geofence eines Lagers gezeichnet wird, in den Lagereinstellungen von logistiq.cloud" },
-          { name: "jsDelivr", purpose: "Liefert die Emoji-Bilder der Emoji-Auswahl im Chat auf logistiq.cloud und qrgo.ro, wenn die Auswahl geöffnet wird" },
         ],
         note:
           "Wir verkaufen oder teilen Ihre personenbezogenen Daten nicht zu Marketingzwecken mit Dritten.",
@@ -7112,11 +7096,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID auf logistiq.ro: eine Prüfung, die in Ihrem Browser läuft, wenn Sie das Kontaktformular senden; ihr Skript wird von logistiq.ro selbst ausgeliefert",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "Liefert die Emoji-Bilder der Emoji-Auswahl im Chat auf logistiq.cloud und qrgo.ro, wenn die Auswahl geöffnet wird",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
@@ -9050,7 +9029,6 @@ export const translations = {
             purpose: "Przenosi ruch qrgo.ro i logistiq.be; w qrgo.ro ogranicza też nagłe serie żądań, a gdy wyszukiwań rezerwacji jest bardzo dużo, Cloudflare Turnstile potwierdza, że szuka człowiek, odczytując sygnały z przeglądarki i jej adres IP",
           },
           { name: "Google Maps", purpose: "Mapa, na której rysuje się geofence magazynu, w ustawieniach magazynu w logistiq.cloud" },
-          { name: "jsDelivr", purpose: "Dostarcza obrazki emoji z selektora emoji czatu w logistiq.cloud i qrgo.ro, gdy selektor zostanie otwarty" },
         ],
         note:
           "Nie sprzedajemy Twoich danych osobowych ani nie udostępniamy ich podmiotom trzecim w celach marketingowych.",
@@ -9666,11 +9644,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID w logistiq.ro: weryfikacja uruchamiana w Twojej przeglądarce, gdy wysyłasz formularz kontaktowy; jej skrypt jest serwowany przez samą witrynę logistiq.ro",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "Dostarcza obrazki emoji z selektora emoji czatu w logistiq.cloud i qrgo.ro, gdy selektor zostanie otwarty",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
@@ -11614,10 +11587,6 @@ export const translations = {
             purpose: "Ezen keresztül halad a qrgo.ro és a logistiq.be forgalma; a qrgo.ro-n a hirtelen kéréshullámokat is korlátozza, és ha nagyon sok a foglaláskeresés, a Cloudflare Turnstile megerősíti, hogy ember keres, a böngésző jeleit és IP-címét olvasva",
           },
           { name: "Google Maps", purpose: "A térkép, amelyen egy raktár geofence-ét megrajzolják, a logistiq.cloud raktárbeállításaiban" },
-          {
-            name: "jsDelivr",
-            purpose: "A csevegés emojiválasztójának emojiképeit szállítja a logistiq.cloud-on és a qrgo.ro-n, amikor a választót megnyitják",
-          },
         ],
         note:
           "Személyes adatait nem értékesítjük és nem osztjuk meg harmadik felekkel marketingcélokra.",
@@ -12237,11 +12206,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID a logistiq.ro-n: ellenőrzés, amely az Ön böngészőjében fut, amikor elküldi a kapcsolatfelvételi űrlapot; a szkriptjét maga a logistiq.ro szolgálja ki",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "A csevegés emojiválasztójának emojiképeit szállítja a logistiq.cloud-on és a qrgo.ro-n, amikor a választót megnyitják",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
@@ -14183,7 +14147,6 @@ export const translations = {
             purpose: "През него минава трафикът на qrgo.ro и logistiq.be; в qrgo.ro освен това ограничава внезапните поредици от заявки, а когато търсенията на резервации са много, Cloudflare Turnstile потвърждава, че търси човек, като чете сигнали от браузъра и неговия IP адрес",
           },
           { name: "Google Maps", purpose: "Картата, на която се чертае геозоната на склад, в настройките на склада в logistiq.cloud" },
-          { name: "jsDelivr", purpose: "Доставя изображенията на емоджи от избора на емоджи в чата в logistiq.cloud и qrgo.ro, когато изборът бъде отворен" },
         ],
         note: "Не продаваме и не споделяме вашите лични данни с трети страни за маркетингови цели.",
       },
@@ -14802,11 +14765,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID в logistiq.ro: проверка, която се изпълнява във вашия браузър, когато изпращате формуляра за контакт; скриптът ѝ се предоставя от самия logistiq.ro",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "Доставя изображенията на емоджи от избора на емоджи в чата в logistiq.cloud и qrgo.ro, когато изборът бъде отворен",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
@@ -16745,7 +16703,6 @@ export const translations = {
             name: "Google Maps",
             purpose: "La carte sur laquelle on dessine la zone (geofence) d'un entrepôt, dans les paramètres de l'entrepôt sur logistiq.cloud",
           },
-          { name: "jsDelivr", purpose: "Fournit les images du sélecteur d'emoji du chat, sur logistiq.cloud et qrgo.ro, à l'ouverture du sélecteur" },
         ],
         note:
           "Nous ne vendons ni ne partageons vos données à caractère personnel avec des tiers à des fins de marketing.",
@@ -17371,11 +17328,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID, sur logistiq.ro : une vérification qui s'exécute dans votre navigateur lorsque vous envoyez le formulaire de contact ; son script est servi par logistiq.ro lui-même",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "Fournit les images du sélecteur d'emoji du chat, sur logistiq.cloud et qrgo.ro, à l'ouverture du sélecteur",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
@@ -19309,10 +19261,6 @@ export const translations = {
             purpose: "Draagt het verkeer van qrgo.ro en logistiq.be; op qrgo.ro beperkt het ook pieken van verzoeken, en als er heel veel naar boekingen wordt gezocht, bevestigt Cloudflare Turnstile dat er een persoon zoekt, aan de hand van signalen uit de browser en het IP-adres ervan",
           },
           { name: "Google Maps", purpose: "De kaart waarop de geofence van een magazijn wordt getekend, in de magazijninstellingen van logistiq.cloud" },
-          {
-            name: "jsDelivr",
-            purpose: "Levert de emojiafbeeldingen van de emojikiezer in de chat op logistiq.cloud en qrgo.ro, wanneer de kiezer wordt geopend",
-          },
         ],
         note:
           "Wij verkopen uw persoonsgegevens niet en delen ze niet met derden voor marketingdoeleinden.",
@@ -19944,11 +19892,6 @@ export const translations = {
             name: "Vercel",
             purpose: "Vercel BotID op logistiq.ro: een controle die in uw browser draait wanneer u het contactformulier verstuurt; het script ervan wordt door logistiq.ro zelf geleverd",
             url: "vercel.com/legal/privacy-notice",
-          },
-          {
-            name: "jsDelivr",
-            purpose: "Levert de emojiafbeeldingen van de emojikiezer in de chat op logistiq.cloud en qrgo.ro, wanneer de kiezer wordt geopend",
-            url: "www.jsdelivr.com/terms/privacy-policy",
           },
           {
             name: "Supabase",
