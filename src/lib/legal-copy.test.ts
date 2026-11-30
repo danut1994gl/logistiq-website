@@ -162,9 +162,9 @@ describe("Google reCAPTCHA", () => {
 });
 
 // logistiq.cloud's session is one Supabase cookie, sb-<project-ref>-auth-token, split into
-// .0, .1… when large and removed at sign-out (@supabase/ssr 0.1.0, used without cookie
-// options in Logistiq's packages/shared lib/supabase/server.ts and apps/dashboard/middleware.ts;
-// the project is bhpiugfpkqwxcqbolisb). Until 2026-11-24 the policy named sb-access-token
+// .0, .1… when large and removed at sign-out (@supabase/ssr 0.1.0, through Logistiq's
+// packages/shared lib/supabase/client.ts and server.ts and apps/dashboard/middleware.ts, whose
+// cookie writers cap its lifetime at 30 days since 2026-11-27; the project is bhpiugfpkqwxcqbolisb). Until 2026-11-24 the policy named sb-access-token
 // (1 hour) and sb-refresh-token (7 days), which nothing sets. The whole list, site by site,
 // is pinned in cookie-policy.test.tsx.
 describe("cookie policy, the session cookie", () => {

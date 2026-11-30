@@ -46,9 +46,15 @@ const STORAGE: [string, string][] = [
 ];
 
 // Each lifetime keeps its number in every language (the code's: lib/access, lib/mfa-marker,
-// lib/impersonation, apps/driver/lib/active-checkin and driver-secret, @supabase/ssr).
+// lib/impersonation, apps/driver/lib/active-checkin and driver-secret, and for the session
+// packages/shared lib/supabase/session-cookie.ts).
+// The session cookie lives 30 days from the last use since 2026-11-27 (Logistiq bundle 4 R1,
+// D11): every writer (the browser client's cookie methods, the server client's and the
+// dashboard middleware's set()) caps @supabase/ssr's ~400 days at SESSION_COOKIE_MAX_AGE_S,
+// and the hourly token refresh rewrites it while the dashboard is used. Until then the row
+// said "as long as your browser keeps it (about 400 days)". The "400" left must be lq_device's.
 const DURATIONS: Record<string, RegExp> = {
-  "sb-bhpiugfpkqwxcqbolisb-auth-token": /\b400\b/,
+  "sb-bhpiugfpkqwxcqbolisb-auth-token": /^(?!.*\b400\b).*\b30\b/,
   mfa_passed: /\b12\b/,
   lq_device: /\b400\b/,
   lq_personal: /\b30\b/,
