@@ -5,7 +5,9 @@ import { renderPage } from "@/lib/testing/render-page";
 import PrivacyPage from "@/app/[locale]/privacy/page";
 
 // The terms, the privacy policy and the cookie policy print legal.updatedOn under their
-// title. They changed on 30 November 2026 (the cookie policy's session row says 30 days from the last use, the
+// title. They changed on 2 December 2026 (the privacy policy's section 7 says what the platform deletes by itself,
+// daily since Logistiq's migrations 402 and 403, and check-in data no longer reads "or per contractual terms"); before,
+// on 30 November 2026 (the cookie policy's session row says 30 days from the last use, the
 // numbered parts are open-ended, and jsDelivr is gone); before, on 29 November 2026 (the terms' Article 8 says early check-in is a declared
 // arrival time the warehouse turns on, not arrival scheduling); before, on 26 and 27 November 2026, pushed on the 27th (round 8: the identity from company.ts, no cookie
 // on a visit and no banner, the cookie policy site by site, the controller and processor
@@ -13,14 +15,14 @@ import PrivacyPage from "@/app/[locale]/privacy/page";
 // them); before, on 24 November 2026, and until then they said "Last updated: 26 January
 // 2026". The date is written as each language writes it.
 const UPDATED_ON: Record<string, string> = {
-  ro: "30 noiembrie 2026",
-  en: "30 November 2026",
-  de: "30. November 2026",
-  pl: "30 listopada 2026",
-  hu: "2026. november 30.",
-  bg: "30 ноември 2026 г.",
-  fr: "30 novembre 2026",
-  nl: "30 november 2026",
+  ro: "2 decembrie 2026",
+  en: "2 December 2026",
+  de: "2. Dezember 2026",
+  pl: "2 grudnia 2026",
+  hu: "2026. december 2.",
+  bg: "2 декември 2026 г.",
+  fr: "2 décembre 2026",
+  nl: "2 december 2026",
 };
 
 describe("legal pages", () => {
@@ -28,9 +30,25 @@ describe("legal pages", () => {
     expect(Object.keys(UPDATED_ON).sort()).toEqual(Object.keys(translations).sort());
   });
 
-  it("say they were last updated on 30 November 2026", () => {
+  it("say they were last updated on 2 December 2026", () => {
     for (const [locale, copy] of Object.entries(translations)) {
       expect(copy.legal.updatedOn, locale).toBe(UPDATED_ON[locale]);
+    }
+  });
+});
+
+// The privacy policy's section 7. Since Logistiq's migrations 402 and 403 (applied 2026-11-28/29, daily jobs at 03:25
+// and 03:55 UTC, plus the attachments route at 05:15 UTC) the platform deletes check-ins, bookings and their records
+// after 2 years, attachments after 1 year and IP and browser data after 6 months, whatever a contract says. Until
+// 2026-12-02 the check-in row read "2 years or per contractual terms" and the note listed only the trash, device logs
+// and API request logs.
+describe("privacy policy, section 7", () => {
+  it("states the retention the platform applies by itself", () => {
+    for (const [locale, copy] of Object.entries(translations)) {
+      const r = copy.privacy.retention;
+      const periods = r.periods.map((p) => p.duration).join(" | ");
+      expect(periods.match(/contract|vertrag|umow|szerződés|договор/i)?.[0], locale).toBeUndefined();
+      for (const n of ["2", "1", "6", "30", "7"]) expect(r.note, `${locale}: ${n}`).toMatch(new RegExp(`(^|\\D)${n}(\\D|$)`));
     }
   });
 });

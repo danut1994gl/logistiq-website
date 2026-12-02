@@ -1832,11 +1832,11 @@ export const translations = {
         periods: [
           { type: "Date cont utilizator", duration: "Pe durata contului activ + 30 de zile după ștergere" },
           { type: "Date de facturare", duration: "10 ani (conform Codului Fiscal român)" },
-          { type: "Date check-in și operațiuni", duration: "2 ani sau conform termenilor contractuali" },
+          { type: "Date check-in și operațiuni", duration: "2 ani de la data vizitei" },
           { type: "Date tehnice (IP, loguri)", duration: "6 luni" },
           { type: "Atașamente (CMR, fotografii)", duration: "1 an după finalizarea operațiunii" },
         ],
-        note: "Perioadele de mai sus sunt cele mai lungi pentru care intenționăm să păstrăm fiecare categorie de date. În prezent, platforma șterge singură: check-in-urile mutate în coșul de gunoi, la 30 de zile de la ștergere; jurnalele de diagnosticare ale dispozitivelor, după 7 sau 30 de zile; și jurnalele cererilor API, după 30 de zile.",
+        note: "Perioadele de mai sus sunt cele mai lungi pentru care intenționăm să păstrăm fiecare categorie de date. Platforma șterge singură, în fiecare zi: check-in-urile și programările încheiate, SMS-urile, trecerile pe la poartă, rapoartele despre transportatori și notificările, după 2 ani; atașamentele (CMR, fotografii, fișiere trimise în chat), la 1 an după încheierea vizitei; adresa IP și datele despre browser, după 6 luni (jurnalul de audit se păstrează 2 ani, fără ele). Un check-in sau o programare încă în desfășurare nu se șterge. Tot singură, platforma mai șterge: check-in-urile mutate în coșul de gunoi, la 30 de zile de la ștergere; jurnalele de diagnosticare ale dispozitivelor, după 7 sau 30 de zile; și jurnalele cererilor API, după 30 de zile.",
       },
       rights: {
         title: "8. Drepturile Dumneavoastră",
@@ -2290,7 +2290,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "30 noiembrie 2026",
+      updatedOn: "2 decembrie 2026",
       backHome: "Înapoi la pagina principală",
       identity: { taxId: "CUI:", regNo: "Nr. Reg. Com.:", country: "România" },
       retentionHeaders: {
@@ -4138,11 +4138,11 @@ export const translations = {
         periods: [
           { type: "User account data", duration: "Duration of active account + 30 days after deletion" },
           { type: "Billing data", duration: "10 years (per Romanian Tax Code)" },
-          { type: "Check-in and operation data", duration: "2 years or per contractual terms" },
+          { type: "Check-in and operation data", duration: "2 years from the visit date" },
           { type: "Technical data (IP, logs)", duration: "6 months" },
           { type: "Attachments (CMR, photos)", duration: "1 year after operation completion" },
         ],
-        note: "The periods above are the longest we intend to keep each kind of data. Today the platform deletes by itself: check-ins moved to the trash, 30 days after they were deleted; the diagnostic logs of devices, after 7 or 30 days; and the logs of API requests, after 30 days.",
+        note: "The periods above are the longest we intend to keep each kind of data. The platform deletes by itself, every day: finished check-ins and bookings, SMS messages, gate passages, carrier reports and notifications, after 2 years; attachments (CMR, photos, files sent in chat), 1 year after the visit ended; IP addresses and browser data, after 6 months (the audit log is kept for 2 years without them). A check-in or booking still in progress is not deleted. The platform also deletes by itself: check-ins moved to the trash, 30 days after they were deleted; the diagnostic logs of devices, after 7 or 30 days; and the logs of API requests, after 30 days.",
       },
       rights: {
         title: "8. Your Rights",
@@ -4584,7 +4584,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "30 November 2026",
+      updatedOn: "2 December 2026",
       backHome: "Back to home",
       identity: { taxId: "Tax ID (CUI):", regNo: "Trade Register no.:", country: "Romania" },
       retentionHeaders: {
@@ -6490,7 +6490,7 @@ export const translations = {
           },
           {
             type: "Check-in- und Vorgangsdaten",
-            duration: "2 Jahre oder gemäß den Vertragsbedingungen",
+            duration: "2 Jahre ab dem Datum des Besuchs",
           },
           {
             type: "Technische Daten (IP, Logs)",
@@ -6502,7 +6502,7 @@ export const translations = {
           },
         ],
         note:
-          "Die oben genannten Fristen sind die längsten, für die wir die jeweilige Datenart aufbewahren wollen. Derzeit löscht die Plattform von selbst: in den Papierkorb verschobene Check-ins 30 Tage nach ihrer Löschung; die Diagnoseprotokolle von Geräten nach 7 oder 30 Tagen; und die Protokolle von API-Anfragen nach 30 Tagen.",
+          "Die oben genannten Fristen sind die längsten, für die wir die jeweilige Datenart aufbewahren wollen. Die Plattform löscht von selbst, täglich: abgeschlossene Check-ins und Buchungen, SMS, Durchfahrten am Tor, Berichte über Transportunternehmen und Benachrichtigungen nach 2 Jahren; Anhänge (CMR, Fotos, im Chat gesendete Dateien) 1 Jahr nach dem Ende des Besuchs; IP-Adressen und Browserdaten nach 6 Monaten (das Audit-Protokoll wird ohne sie 2 Jahre aufbewahrt). Ein noch laufender Check-in oder eine noch laufende Buchung wird nicht gelöscht. Außerdem löscht die Plattform von selbst: in den Papierkorb verschobene Check-ins 30 Tage nach ihrer Löschung; die Diagnoseprotokolle von Geräten nach 7 oder 30 Tagen; und die Protokolle von API-Anfragen nach 30 Tagen.",
       },
       rights: {
         title: "8. Ihre Rechte",
@@ -7146,7 +7146,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "30. November 2026",
+      updatedOn: "2. Dezember 2026",
       backHome: "Zurück zur Startseite",
       identity: { taxId: "Steuer-ID (CUI):", regNo: "Handelsregister-Nr.:", country: "Rumänien" },
       retentionHeaders: {
@@ -9051,7 +9051,7 @@ export const translations = {
           },
           {
             type: "Dane check-inów i operacji",
-            duration: "2 lata lub zgodnie z warunkami umowy",
+            duration: "2 lata od daty wizyty",
           },
           {
             type: "Dane techniczne (IP, logi)",
@@ -9062,7 +9062,7 @@ export const translations = {
             duration: "1 rok po zakończeniu operacji",
           },
         ],
-        note: "Powyższe okresy to najdłuższe okresy, przez które zamierzamy przechowywać poszczególne rodzaje danych. Obecnie platforma sama usuwa: check-iny przeniesione do kosza, 30 dni po ich usunięciu; dzienniki diagnostyczne urządzeń, po 7 lub 30 dniach; oraz dzienniki żądań API, po 30 dniach.",
+        note: "Powyższe okresy to najdłuższe okresy, przez które zamierzamy przechowywać poszczególne rodzaje danych. Platforma sama usuwa, codziennie: zakończone check-iny i rezerwacje, SMS-y, przejazdy przez bramę, raporty o przewoźnikach i powiadomienia, po 2 latach; załączniki (CMR, zdjęcia, pliki wysłane na czacie), 1 rok po zakończeniu wizyty; adresy IP i dane przeglądarki, po 6 miesiącach (dziennik audytu jest przechowywany przez 2 lata, bez nich). Check-in ani rezerwacja, które wciąż trwają, nie są usuwane. Platforma sama usuwa również: check-iny przeniesione do kosza, 30 dni po ich usunięciu; dzienniki diagnostyczne urządzeń, po 7 lub 30 dniach; oraz dzienniki żądań API, po 30 dniach.",
       },
       rights: {
         title: "8. Twoje prawa",
@@ -9694,7 +9694,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "30 listopada 2026",
+      updatedOn: "2 grudnia 2026",
       backHome: "Powrót do strony głównej",
       identity: { taxId: "Identyfikator podatkowy (CUI):", regNo: "Nr w rejestrze handlowym:", country: "Rumunia" },
       retentionHeaders: {
@@ -11609,7 +11609,7 @@ export const translations = {
           },
           {
             type: "Check-in- és műveleti adatok",
-            duration: "2 év vagy a szerződéses feltételek szerint",
+            duration: "2 év a látogatás napjától",
           },
           {
             type: "Technikai adatok (IP, naplók)",
@@ -11621,7 +11621,7 @@ export const translations = {
           },
         ],
         note:
-          "A fenti időtartamok azok a leghosszabb idők, ameddig az egyes adatfajtákat meg kívánjuk őrizni. Jelenleg a platform magától törli: a kukába helyezett check-ineket a törlésük után 30 nappal; az eszközök diagnosztikai naplóit 7 vagy 30 nap után; valamint az API-kérések naplóit 30 nap után.",
+          "A fenti időtartamok azok a leghosszabb idők, ameddig az egyes adatfajtákat meg kívánjuk őrizni. A platform magától, naponta törli: a lezárt check-ineket és foglalásokat, az SMS-eket, a kapuáthaladásokat, a fuvarozókról szóló jelentéseket és az értesítéseket 2 év után; a mellékleteket (CMR, fényképek, a csevegésben küldött fájlok) a látogatás befejezése után 1 évvel; az IP-címeket és a böngészőadatokat 6 hónap után (az auditnaplót nélkülük 2 évig őrizzük meg). A még folyamatban lévő check-int vagy foglalást nem törli. A platform ezenkívül magától törli: a kukába helyezett check-ineket a törlésük után 30 nappal; az eszközök diagnosztikai naplóit 7 vagy 30 nap után; valamint az API-kérések naplóit 30 nap után.",
       },
       rights: {
         title: "8. Az Ön jogai",
@@ -12255,7 +12255,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2026. november 30.",
+      updatedOn: "2026. december 2.",
       backHome: "Vissza a főoldalra",
       identity: { taxId: "Adószám (CUI):", regNo: "Cégjegyzékszám:", country: "Románia" },
       retentionHeaders: {
@@ -14168,7 +14168,7 @@ export const translations = {
           },
           {
             type: "Данни за check-in-и и операции",
-            duration: "2 години или съгласно договорните условия",
+            duration: "2 години от датата на посещението",
           },
           {
             type: "Технически данни (IP, логове)",
@@ -14180,7 +14180,7 @@ export const translations = {
           },
         ],
         note:
-          "Посочените по-горе срокове са най-дългите, за които възнамеряваме да пазим всеки вид данни. В момента платформата сама изтрива: check-in-ите, преместени в кошчето, 30 дни след изтриването им; диагностичните журнали на устройствата след 7 или 30 дни; и журналите на заявките към API след 30 дни.",
+          "Посочените по-горе срокове са най-дългите, за които възнамеряваме да пазим всеки вид данни. Платформата сама изтрива, всеки ден: приключилите check-in-и и резервации, SMS съобщенията, преминаванията през портала, докладите за превозвачи и известията – след 2 години; прикачените файлове (CMR, снимки, файлове, изпратени в чата) – 1 година след края на посещението; IP адресите и данните за браузъра – след 6 месеца (журналът за одит се пази 2 години без тях). Check-in или резервация, които още са в ход, не се изтриват. Платформата сама изтрива и: check-in-ите, преместени в кошчето, 30 дни след изтриването им; диагностичните журнали на устройствата след 7 или 30 дни; и журналите на заявките към API след 30 дни.",
       },
       rights: {
         title: "8. Вашите права",
@@ -14815,7 +14815,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "30 ноември 2026 г.",
+      updatedOn: "2 декември 2026 г.",
       backHome: "Обратно към началната страница",
       identity: { taxId: "Данъчен номер (CUI):", regNo: "№ в Търговския регистър:", country: "Румъния" },
       retentionHeaders: {
@@ -16725,7 +16725,7 @@ export const translations = {
           },
           {
             type: "Données de check-in et d'opérations",
-            duration: "2 ans ou selon les conditions contractuelles",
+            duration: "2 ans à compter de la date de la visite",
           },
           {
             type: "Données techniques (IP, journaux)",
@@ -16737,7 +16737,7 @@ export const translations = {
           },
         ],
         note:
-          "Les durées ci-dessus sont les plus longues pendant lesquelles nous entendons conserver chaque catégorie de données. Aujourd'hui, la plateforme supprime d'elle-même : les check-ins placés dans la corbeille, 30 jours après leur suppression ; les journaux de diagnostic des appareils, après 7 ou 30 jours ; et les journaux des requêtes API, après 30 jours.",
+          "Les durées ci-dessus sont les plus longues pendant lesquelles nous entendons conserver chaque catégorie de données. La plateforme supprime d'elle-même, chaque jour : les check-ins et réservations terminés, les SMS, les passages au portail, les rapports sur les transporteurs et les notifications, après 2 ans ; les pièces jointes (CMR, photos, fichiers envoyés dans le chat), 1 an après la fin de la visite ; les adresses IP et les données du navigateur, après 6 mois (le journal d'audit est conservé 2 ans, sans elles). Un check-in ou une réservation encore en cours n'est pas supprimé. La plateforme supprime aussi d'elle-même : les check-ins placés dans la corbeille, 30 jours après leur suppression ; les journaux de diagnostic des appareils, après 7 ou 30 jours ; et les journaux des requêtes API, après 30 jours.",
       },
       rights: {
         title: "8. Vos droits",
@@ -17377,7 +17377,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "30 novembre 2026",
+      updatedOn: "2 décembre 2026",
       backHome: "Retour à l’accueil",
       identity: { taxId: "Identifiant fiscal (CUI) :", regNo: "N° au registre du commerce :", country: "Roumanie" },
       retentionHeaders: {
@@ -19283,7 +19283,7 @@ export const translations = {
           },
           {
             type: "Gegevens over check-ins en operaties",
-            duration: "2 jaar of volgens de contractuele voorwaarden",
+            duration: "2 jaar vanaf de datum van het bezoek",
           },
           {
             type: "Technische gegevens (IP, logs)",
@@ -19295,7 +19295,7 @@ export const translations = {
           },
         ],
         note:
-          "De bovenstaande termijnen zijn de langste waarin wij elk soort gegevens willen bewaren. Op dit moment verwijdert het platform zelf: check-ins die naar de prullenbak zijn verplaatst, 30 dagen nadat ze zijn verwijderd; de diagnostische logboeken van apparaten, na 7 of 30 dagen; en de logboeken van API-verzoeken, na 30 dagen.",
+          "De bovenstaande termijnen zijn de langste waarin wij elk soort gegevens willen bewaren. Het platform verwijdert zelf, elke dag: afgeronde check-ins en boekingen, sms-berichten, doorgangen bij de poort, rapporten over vervoerders en meldingen, na 2 jaar; bijlagen (CMR, foto's, in de chat verzonden bestanden), 1 jaar na het einde van het bezoek; IP-adressen en browsergegevens, na 6 maanden (het auditlogboek wordt zonder deze gegevens 2 jaar bewaard). Een check-in of boeking die nog loopt, wordt niet verwijderd. Daarnaast verwijdert het platform zelf: check-ins die naar de prullenbak zijn verplaatst, 30 dagen nadat ze zijn verwijderd; de diagnostische logboeken van apparaten, na 7 of 30 dagen; en de logboeken van API-verzoeken, na 30 dagen.",
       },
       rights: {
         title: "8. Uw rechten",
@@ -19941,7 +19941,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "30 november 2026",
+      updatedOn: "2 december 2026",
       backHome: "Terug naar de homepage",
       identity: { taxId: "Fiscaal nummer (CUI):", regNo: "Handelsregisternr.:", country: "Roemenië" },
       retentionHeaders: {
