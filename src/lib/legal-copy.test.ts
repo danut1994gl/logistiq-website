@@ -48,7 +48,7 @@ describe("privacy policy, section 7", () => {
       const r = copy.privacy.retention;
       const periods = r.periods.map((p) => p.duration).join(" | ");
       expect(periods.match(/contract|vertrag|umow|szerződés|договор/i)?.[0], locale).toBeUndefined();
-      for (const n of ["2", "1", "6", "30", "7"]) expect(r.note, `${locale}: ${n}`).toMatch(new RegExp(`(^|\\D)${n}(\\D|$)`));
+      for (const n of ["2", "1", "6", "30", "7", "90"]) expect(r.note, `${locale}: ${n}`).toMatch(new RegExp(`(^|\\D)${n}(\\D|$)`));
     }
   });
 });
