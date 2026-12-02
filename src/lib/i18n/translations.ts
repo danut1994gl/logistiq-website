@@ -1833,10 +1833,10 @@ export const translations = {
           { type: "Date cont utilizator", duration: "Pe durata contului activ + 30 de zile după ștergere" },
           { type: "Date de facturare", duration: "10 ani (conform Codului Fiscal român)" },
           { type: "Date check-in și operațiuni", duration: "2 ani de la data vizitei" },
-          { type: "Date tehnice (adresă IP, browser)", duration: "6 luni" },
+          { type: "Date tehnice (adresă IP, browser)", duration: "6 luni (excepțiile, în nota de mai jos)" },
           { type: "Atașamente (CMR, fotografii)", duration: "1 an după finalizarea operațiunii" },
         ],
-        note: "Perioadele de mai sus sunt cele mai lungi pentru care intenționăm să păstrăm fiecare categorie de date. Platforma șterge singură, în fiecare zi: check-in-urile și programările închise, SMS-urile, jurnalul de acces la poartă, rapoartele despre transportatori și notificările, după 2 ani; atașamentele (CMR, fotografii, fișiere trimise în chat), la 1 an după încheierea vizitei; adresele IP și datele despre browser înregistrate la check-in-uri, la evenimentele dispozitivelor, la comentariile de pe blog și în jurnalul de audit, după 6 luni (jurnalul de audit se păstrează 2 ani, fără ele). Un check-in sau o programare care nu a fost închisă niciodată nu se șterge, nici atașamentele lor. Adresa IP și datele despre browser ale unei semnături electronice se păstrează împreună cu contractul, ca dovadă a semnării. Tot singură, platforma mai șterge: check-in-urile mutate în coșul de gunoi, la 30 de zile de la ștergere; jurnalele de diagnosticare ale dispozitivelor, după 7 sau 30 de zile; și jurnalele cererilor API, după 30 de zile (pe cele ale cererilor eșuate, după 90 de zile).",
+        note: "Perioadele de mai sus sunt cele mai lungi pentru care intenționăm să păstrăm fiecare categorie de date. Platforma șterge singură, în fiecare zi: check-in-urile și programările închise, SMS-urile, jurnalul de acces la poartă, rapoartele despre transportatori și notificările, după 2 ani; atașamentele (CMR, fotografii, fișiere trimise în chat), la 1 an după încheierea vizitei; adresele IP și datele despre browser înregistrate la check-in-uri, la evenimentele dispozitivelor, la comentariile de pe blog și în jurnalul de audit, după 6 luni (jurnalul de audit se păstrează 2 ani, fără ele). Un check-in sau o programare care nu a fost închisă niciodată nu se șterge și nici atașamentele lor nu se șterg. Adresa IP și datele despre browser ale unei semnături electronice se păstrează împreună cu contractul, ca dovadă a semnării. Tot singură, platforma mai șterge: check-in-urile mutate în coșul de gunoi, la 30 de zile de la ștergere; jurnalele de diagnosticare ale dispozitivelor, după 7 sau 30 de zile; și jurnalele cererilor API, după 30 de zile (pe cele ale cererilor eșuate, după 90 de zile).",
       },
       rights: {
         title: "8. Drepturile Dumneavoastră",
@@ -4139,7 +4139,7 @@ export const translations = {
           { type: "User account data", duration: "Duration of active account + 30 days after deletion" },
           { type: "Billing data", duration: "10 years (per Romanian Tax Code)" },
           { type: "Check-in and operation data", duration: "2 years from the visit date" },
-          { type: "Technical data (IP address, browser)", duration: "6 months" },
+          { type: "Technical data (IP address, browser)", duration: "6 months (exceptions in the note below)" },
           { type: "Attachments (CMR, photos)", duration: "1 year after operation completion" },
         ],
         note: "The periods above are the longest we intend to keep each kind of data. The platform deletes by itself, every day: closed check-ins and bookings, SMS messages, the gate access log, carrier reports and notifications, after 2 years; attachments (CMR, photos, files sent in chat), 1 year after the visit ended; the IP addresses and browser data recorded with check-ins, device events, blog comments and the audit log, after 6 months (the audit log itself is kept for 2 years, without them). A check-in or booking that was never closed is not deleted, nor are its attachments. The IP address and browser data of an electronic signature are kept with the contract, as evidence of the signing. The platform also deletes by itself: check-ins moved to the trash, 30 days after they were deleted; the diagnostic logs of devices, after 7 or 30 days; and the logs of API requests, after 30 days (those of failed requests, after 90 days).",
@@ -6494,7 +6494,7 @@ export const translations = {
           },
           {
             type: "Technische Daten (IP-Adresse, Browser)",
-            duration: "6 Monate",
+            duration: "6 Monate (Ausnahmen in der Anmerkung unten)",
           },
           {
             type: "Anhänge (CMR, Fotos)",
@@ -6502,7 +6502,7 @@ export const translations = {
           },
         ],
         note:
-          "Die oben genannten Fristen sind die längsten, für die wir die jeweilige Datenart aufbewahren wollen. Die Plattform löscht täglich von selbst: geschlossene Check-ins und Buchungen, SMS, das Zugriffsprotokoll des Tors, Berichte über Transportunternehmen und Benachrichtigungen nach 2 Jahren; Anhänge (CMR, Fotos, im Chat gesendete Dateien) 1 Jahr nach dem Ende des Besuchs; die IP-Adressen und Browserdaten, die bei Check-ins, Geräteereignissen, Blog-Kommentaren und im Audit-Protokoll erfasst werden, nach 6 Monaten (das Audit-Protokoll selbst wird ohne sie 2 Jahre aufbewahrt). Ein Check-in oder eine Buchung, die nie geschlossen wurde, wird nicht gelöscht, ebenso wenig die zugehörigen Anhänge. IP-Adresse und Browserdaten einer elektronischen Signatur werden als Nachweis der Unterzeichnung zusammen mit dem Vertrag aufbewahrt. Außerdem löscht die Plattform von selbst: in den Papierkorb verschobene Check-ins 30 Tage nach ihrer Löschung; die Diagnoseprotokolle von Geräten nach 7 oder 30 Tagen; und die Protokolle von API-Anfragen nach 30 Tagen (die fehlgeschlagener Anfragen nach 90 Tagen).",
+          "Die oben genannten Fristen sind die längsten, für die wir die jeweilige Datenart aufbewahren wollen. Die Plattform löscht täglich von selbst: abgeschlossene Check-ins und Buchungen, SMS, das Zugriffsprotokoll des Tors, Berichte über Transportunternehmen und Benachrichtigungen nach 2 Jahren; Anhänge (CMR, Fotos, im Chat gesendete Dateien) 1 Jahr nach dem Ende des Besuchs; die IP-Adressen und Browserdaten, die bei Check-ins, Geräteereignissen, Blog-Kommentaren und im Audit-Protokoll erfasst werden, nach 6 Monaten (das Audit-Protokoll selbst wird ohne sie 2 Jahre aufbewahrt). Ein Check-in oder eine Buchung, die nie geschlossen wurde, wird nicht gelöscht, ebenso wenig die zugehörigen Anhänge. IP-Adresse und Browserdaten einer elektronischen Signatur werden als Nachweis der Unterzeichnung zusammen mit dem Vertrag aufbewahrt. Außerdem löscht die Plattform von selbst: in den Papierkorb verschobene Check-ins 30 Tage nach ihrer Löschung; die Diagnoseprotokolle von Geräten nach 7 oder 30 Tagen; und die Protokolle von API-Anfragen nach 30 Tagen (die fehlgeschlagener Anfragen nach 90 Tagen).",
       },
       rights: {
         title: "8. Ihre Rechte",
@@ -9055,7 +9055,7 @@ export const translations = {
           },
           {
             type: "Dane techniczne (adres IP, przeglądarka)",
-            duration: "6 miesięcy",
+            duration: "6 miesięcy (wyjątki w uwadze poniżej)",
           },
           {
             type: "Załączniki (CMR, zdjęcia)",
@@ -11613,7 +11613,7 @@ export const translations = {
           },
           {
             type: "Technikai adatok (IP-cím, böngésző)",
-            duration: "6 hónap",
+            duration: "6 hónap (a kivételeket lásd az alábbi megjegyzésben)",
           },
           {
             type: "Mellékletek (CMR, fényképek)",
@@ -11621,7 +11621,7 @@ export const translations = {
           },
         ],
         note:
-          "A fenti időtartamok azok a leghosszabb idők, ameddig az egyes adatfajtákat meg kívánjuk őrizni. A platform naponta magától törli: a lezárt check-ineket és foglalásokat, az SMS-eket, a kapu hozzáférési naplóját, a fuvarozókról szóló jelentéseket és az értesítéseket 2 év után; a mellékleteket (CMR, fényképek, a csevegésben küldött fájlok) a látogatás befejezése után 1 évvel; a check-ineknél, az eszközeseményeknél, a blogkommenteknél és az auditnaplóban rögzített IP-címeket és böngészőadatokat 6 hónap után (magát az auditnaplót nélkülük 2 évig őrizzük meg). A platform nem törli azt a check-int vagy foglalást, amelyet soha nem zártak le, és a mellékleteit sem. Az elektronikus aláírás IP-címét és böngészőadatait a szerződéssel együtt, az aláírás bizonyítékaként őrizzük meg. A platform ezenkívül magától törli: a kukába helyezett check-ineket a törlésük után 30 nappal; az eszközök diagnosztikai naplóit 7 vagy 30 nap után; valamint az API-kérések naplóit 30 nap után (a sikertelen kérésekét 90 nap után).",
+          "A fenti időtartamok azok a leghosszabb idők, ameddig az egyes adatfajtákat meg kívánjuk őrizni. A platform naponta magától törli: a lezárt check-ineket és foglalásokat, az SMS-eket, a kapu hozzáférési naplóját, a fuvarozókról szóló jelentéseket és az értesítéseket 2 év után; a mellékleteket (CMR, fényképek, a csevegésben küldött fájlok) a látogatás befejezése után 1 évvel; a check-ineknél, az eszközeseményeknél, a blogbejegyzésekhez írt hozzászólásoknál és az auditnaplóban rögzített IP-címeket és böngészőadatokat 6 hónap után (magát az auditnaplót nélkülük 2 évig őrizzük meg). A platform nem törli azt a check-int vagy foglalást, amelyet soha nem zártak le, és a mellékleteit sem. Az elektronikus aláírás IP-címét és böngészőadatait a szerződéssel együtt, az aláírás bizonyítékaként őrizzük meg. A platform ezenkívül magától törli: a kukába helyezett check-ineket a törlésük után 30 nappal; az eszközök diagnosztikai naplóit 7 vagy 30 nap után; valamint az API-kérések naplóit 30 nap után (a sikertelen kérésekét 90 nap után).",
       },
       rights: {
         title: "8. Az Ön jogai",
@@ -14172,7 +14172,7 @@ export const translations = {
           },
           {
             type: "Технически данни (IP адрес, браузър)",
-            duration: "6 месеца",
+            duration: "6 месеца (изключенията са в бележката по-долу)",
           },
           {
             type: "Прикачени файлове (CMR, снимки)",
@@ -16729,7 +16729,7 @@ export const translations = {
           },
           {
             type: "Données techniques (adresse IP, navigateur)",
-            duration: "6 mois",
+            duration: "6 mois (exceptions dans la note ci-dessous)",
           },
           {
             type: "Pièces jointes (CMR, photos)",
@@ -16737,7 +16737,7 @@ export const translations = {
           },
         ],
         note:
-          "Les durées ci-dessus sont les plus longues pendant lesquelles nous entendons conserver chaque catégorie de données. La plateforme supprime d'elle-même, chaque jour : les check-ins et réservations clôturés, les SMS, le journal d'accès du portail, les rapports sur les transporteurs et les notifications, après 2 ans ; les pièces jointes (CMR, photos, fichiers envoyés dans le chat), 1 an après la fin de la visite ; les adresses IP et les données du navigateur enregistrées avec les check-ins, les événements des appareils, les commentaires du blog et le journal d'audit, après 6 mois (le journal d'audit lui-même est conservé 2 ans, sans elles). Un check-in ou une réservation qui n'a jamais été clôturé n'est pas supprimé, ni ses pièces jointes. L'adresse IP et les données du navigateur d'une signature électronique sont conservées avec le contrat, comme preuve de la signature. La plateforme supprime aussi d'elle-même : les check-ins placés dans la corbeille, 30 jours après leur suppression ; les journaux de diagnostic des appareils, après 7 ou 30 jours ; et les journaux des requêtes API, après 30 jours (ceux des requêtes en échec, après 90 jours).",
+          "Les durées ci-dessus sont les plus longues pendant lesquelles nous entendons conserver chaque catégorie de données. La plateforme supprime d'elle-même, chaque jour : les check-ins et réservations clôturés, les SMS, le journal d'accès du portail, les rapports sur les transporteurs et les notifications, après 2 ans ; les pièces jointes (CMR, photos, fichiers envoyés dans le chat), 1 an après la fin de la visite ; les adresses IP et les données du navigateur enregistrées avec les check-ins, les événements des appareils, les commentaires du blog et le journal d'audit, après 6 mois (le journal d'audit lui-même est conservé 2 ans, sans elles). Un check-in ou une réservation qui n'a jamais été clôturé n'est pas supprimé, pas plus que ses pièces jointes. L'adresse IP et les données du navigateur d'une signature électronique sont conservées avec le contrat, comme preuve de la signature. La plateforme supprime aussi d'elle-même : les check-ins placés dans la corbeille, 30 jours après leur suppression ; les journaux de diagnostic des appareils, après 7 ou 30 jours ; et les journaux des requêtes API, après 30 jours (ceux des requêtes en échec, après 90 jours).",
       },
       rights: {
         title: "8. Vos droits",
@@ -19287,7 +19287,7 @@ export const translations = {
           },
           {
             type: "Technische gegevens (IP-adres, browser)",
-            duration: "6 maanden",
+            duration: "6 maanden (uitzonderingen in de opmerking hieronder)",
           },
           {
             type: "Bijlagen (CMR, foto's)",
@@ -19295,7 +19295,7 @@ export const translations = {
           },
         ],
         note:
-          "De bovenstaande termijnen zijn de langste waarin wij elk soort gegevens willen bewaren. Het platform verwijdert zelf, elke dag: afgesloten check-ins en boekingen, sms-berichten, de poorttoegangslog, rapporten over vervoerders en meldingen, na 2 jaar; bijlagen (CMR, foto's, in de chat verzonden bestanden), 1 jaar na het einde van het bezoek; de IP-adressen en browsergegevens die bij check-ins, apparaatgebeurtenissen, blogreacties en in het auditlogboek worden vastgelegd, na 6 maanden (het auditlogboek zelf wordt zonder deze gegevens 2 jaar bewaard). Een check-in of boeking die nooit is afgesloten, wordt niet verwijderd, en ook de bijlagen ervan niet. Het IP-adres en de browsergegevens van een elektronische handtekening worden samen met het contract bewaard, als bewijs van de ondertekening. Daarnaast verwijdert het platform zelf: check-ins die naar de prullenbak zijn verplaatst, 30 dagen nadat ze zijn verwijderd; de diagnostische logboeken van apparaten, na 7 of 30 dagen; en de logboeken van API-verzoeken, na 30 dagen (die van mislukte verzoeken na 90 dagen).",
+          "De bovenstaande termijnen zijn de langste waarin wij elk soort gegevens willen bewaren. Het platform verwijdert zelf, elke dag: afgesloten check-ins en boekingen, sms-berichten, het poorttoegangslog, rapporten over vervoerders en meldingen, na 2 jaar; bijlagen (CMR, foto's, in de chat verzonden bestanden), 1 jaar na het einde van het bezoek; de IP-adressen en browsergegevens die bij check-ins, apparaatgebeurtenissen, blogreacties en in het auditlogboek worden vastgelegd, na 6 maanden (het auditlogboek zelf wordt zonder deze gegevens 2 jaar bewaard). Een check-in of boeking die nooit is afgesloten, wordt niet verwijderd, en ook de bijlagen ervan niet. Het IP-adres en de browsergegevens van een elektronische handtekening worden samen met het contract bewaard, als bewijs van de ondertekening. Daarnaast verwijdert het platform zelf: check-ins die naar de prullenbak zijn verplaatst, 30 dagen nadat ze zijn verwijderd; de diagnostische logboeken van apparaten, na 7 of 30 dagen; en de logboeken van API-verzoeken, na 30 dagen (die van mislukte verzoeken na 90 dagen).",
       },
       rights: {
         title: "8. Uw rechten",
