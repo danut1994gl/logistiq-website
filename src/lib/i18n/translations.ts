@@ -16628,7 +16628,7 @@ export const translations = {
           ],
         },
         locationNote: "L'application QRGo Driver lit la position du téléphone à son ouverture, sur le téléphone et avec votre autorisation, pour vous proposer l'entrepôt où vous êtes arrivé. La position ne quitte jamais le téléphone : ni nous ni l'entrepôt ne la recevons.",
-        carrierFleetNote: "Les données de flotte d'un transporteur (la nationalité d'un chauffeur, la norme Euro d'un camion et le pays des immatriculations du camion et de la remorque) peuvent être affichées aux entrepôts auprès desquels le transporteur réserve, lors des visites de ces réservations ; la nationalité et la norme Euro uniquement là où l'entrepôt a activé ces champs.",
+        carrierFleetNote: "Les données de flotte d'un transporteur (la nationalité d'un chauffeur, la norme Euro d'un camion et le pays des immatriculations du camion et de la remorque) peuvent être affichées aux entrepôts auprès desquels le transporteur réserve, lors des visites liées à ces réservations ; la nationalité et la norme Euro, uniquement là où l'entrepôt a activé ces champs.",
       },
       purposes: {
         title: "3. Finalités du traitement",
@@ -16908,7 +16908,7 @@ export const translations = {
           "Le premier compte du Client est créé par le Prestataire après la signature du contrat ; son titulaire reçoit une invitation par e-mail et définit un mot de passe",
           "Les administrateurs du Client créent les comptes des autres utilisateurs du Client",
           "Le compte d'un transporteur est créé à partir d'une invitation envoyée par un entrepôt",
-          "Les données de flotte qu'un transporteur saisit (la nationalité de ses chauffeurs, la norme Euro de ses camions, le pays des immatriculations de ses camions et remorques) peuvent être affichées aux entrepôts auprès desquels il réserve, lors des visites de ces réservations ; la nationalité et la norme Euro uniquement là où l'entrepôt a activé ces champs",
+          "Les données de flotte qu'un transporteur saisit (la nationalité de ses chauffeurs, la norme Euro de ses camions, le pays des immatriculations de ses camions et remorques) peuvent être affichées aux entrepôts auprès desquels il réserve, lors des visites liées à ces réservations ; la nationalité et la norme Euro, uniquement là où l'entrepôt a activé ces champs",
           "Personne ne peut ouvrir un compte de lui-même : il n'y a pas d'inscription libre",
           "Le Client garantit que les informations fournies pour ses comptes sont exactes, complètes et à jour",
           "La sécurité du mot de passe et de l'accès au compte relève de la responsabilité exclusive du Client",
