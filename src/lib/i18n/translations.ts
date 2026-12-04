@@ -6389,7 +6389,7 @@ export const translations = {
           ],
         },
         locationNote: "Die App QRGo Driver liest beim Öffnen den Standort des Telefons, auf dem Telefon und mit Ihrer Erlaubnis, um Ihnen das Lager vorzuschlagen, an dem Sie angekommen sind. Der Standort verlässt das Telefon nie: Weder wir noch das Lager erhalten ihn.",
-        carrierFleetNote: "Die Flottendaten eines Transportunternehmens (die Staatsangehörigkeit eines Fahrers, die Euro-Norm eines Lkw und das Land der Kennzeichen von Lkw und Anhänger) können den Lagern angezeigt werden, bei denen das Transportunternehmen bucht, bei den Besuchen dieser Buchungen; die Staatsangehörigkeit und die Euro-Norm nur dort, wo das Lager diese Felder aktiviert hat.",
+        carrierFleetNote: "Die Flottendaten eines Transportunternehmens (die Staatsangehörigkeit eines Fahrers, die Euro-Norm eines Lkw und das Land der Kennzeichen von Lkw und Anhänger) können den Lagern, bei denen das Transportunternehmen bucht, für die zu diesen Buchungen gehörenden Besuche angezeigt werden; die Staatsangehörigkeit und die Euro-Norm nur dort, wo das Lager diese Felder aktiviert hat.",
       },
       purposes: {
         title: "3. Zwecke der Verarbeitung",
@@ -6663,7 +6663,7 @@ export const translations = {
           "Das erste Konto des Kunden wird nach Unterzeichnung des Vertrags vom Anbieter angelegt; sein Inhaber erhält eine Einladung per E-Mail und legt ein Passwort fest",
           "Die Administratoren des Kunden legen die Konten der weiteren Nutzer des Kunden an",
           "Das Konto eines Transportunternehmens wird über eine Einladung eines Lagers angelegt",
-          "Die Flottendaten, die ein Transportunternehmen erfasst (Staatsangehörigkeit seiner Fahrer, Euro-Norm seiner Lkw, Land der Kennzeichen seiner Lkw und Anhänger), können den Lagern angezeigt werden, bei denen es bucht, bei den Besuchen dieser Buchungen; die Staatsangehörigkeit und die Euro-Norm nur dort, wo das Lager diese Felder aktiviert hat",
+          "Die Flottendaten, die ein Transportunternehmen erfasst (Staatsangehörigkeit seiner Fahrer, Euro-Norm seiner Lkw, Land der Kennzeichen seiner Lkw und Anhänger), können den Lagern, bei denen es bucht, für die zu diesen Buchungen gehörenden Besuche angezeigt werden; die Staatsangehörigkeit und die Euro-Norm nur dort, wo das Lager diese Felder aktiviert hat",
           "Niemand kann selbst ein Konto eröffnen: Eine Selbstregistrierung gibt es nicht",
           "Der Kunde garantiert, dass die für seine Konten angegebenen Informationen richtig, vollständig und aktuell sind",
           "Die Sicherheit des Passworts und des Zugangs zum Konto liegt in der alleinigen Verantwortung des Kunden",
