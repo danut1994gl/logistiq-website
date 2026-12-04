@@ -224,6 +224,8 @@ export default function PrivacyPage({
             <List items={t.dataCollected.activity.items} />
           </SubSection>
           <p className="text-sm text-slate-500 dark:text-slate-400 italic">{t.dataCollected.locationNote}</p>
+          {/* A carrier's fleet data reaches the warehouses it books with (Logistiq's migration 461) */}
+          <Paragraph>{t.dataCollected.carrierFleetNote}</Paragraph>
         </Section>
 
         {/* Section 3: Purposes */}

@@ -22,7 +22,8 @@ const CONTRACT: Record<Locale, RegExp> = {
 describe("terms, article 4", () => {
   it.each(locales)("%s says how accounts are created, and names no logistiq.cloud", (locale) => {
     const { items } = translations[locale].terms.article4;
-    expect(items).toHaveLength(8);
+    // 9 since 2026-12-04: the fourth says which fleet data a carrier's warehouses see (legal-roles.test.tsx).
+    expect(items).toHaveLength(9);
     expect(items[0]).toMatch(CONTRACT[locale]);
     expect(items.filter((i) => i.includes("logistiq.cloud"))).toEqual([]);
   });

@@ -90,3 +90,33 @@ describe("privacy policy and terms, the two roles", () => {
     expect(html).toContain(roles.processor.title);
   });
 });
+
+// A carrier's fleet data reaches the warehouses it books with (Logistiq's migration 461,
+// 2026-12-04, public.checkin_carrier_facts): on the check-ins of those bookings, a warehouse's
+// operators who see the check-in read the linked driver's nationality and the truck's Euro norm
+// (only where the warehouse switched those fields on) and the countries of the truck's and the
+// trailer's plates. The privacy policy says so after the drivers' data, and the terms in
+// article 4, after the carrier's account, in every language.
+describe("a carrier's fleet data shown to the warehouses it books with", () => {
+  const FLEET: Record<Locale, RegExp[]> = {
+    ro: [/naționalitate/, /norma Euro/, /țar/, /activat/],
+    en: [/nationality/, /Euro norm/, /countr/, /turned those fields on/],
+    de: [/Staatsangehörigkeit/, /Euro-Norm/, /Land/, /aktiviert/],
+    pl: [/obywatelstwo/, /norma Euro/, /kraj/, /włączył/],
+    hu: [/állampolgárság/, /Euro-norm/, /ország/, /bekapcsolta/],
+    bg: [/гражданство/, /евро норма/, /държава/, /включил/],
+    fr: [/nationalité/, /norme Euro/, /pays/, /activé/],
+    nl: [/nationaliteit/, /euronorm/, /land/, /ingeschakeld/],
+  };
+  it.each(locales)("%s says it in the privacy policy and in the terms' article 4", (locale) => {
+    const { privacy, terms } = translations[locale];
+    for (const text of [privacy.dataCollected.carrierFleetNote, terms.article4.items[3]]) {
+      for (const fact of FLEET[locale]) expect(text).toMatch(fact);
+    }
+  });
+
+  it.each(locales)("the %s privacy page shows the paragraph", async (locale) => {
+    const html = await renderPage(PrivacyPage, locale);
+    expect(html).toContain(translations[locale].privacy.dataCollected.carrierFleetNote);
+  });
+});
