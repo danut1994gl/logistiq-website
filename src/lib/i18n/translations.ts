@@ -19192,7 +19192,7 @@ export const translations = {
           ],
         },
         locationNote: "De app QRGo Driver leest de locatie van de telefoon wanneer ze wordt geopend, op de telefoon en met uw toestemming, om u het magazijn voor te stellen waar u bent aangekomen. De locatie verlaat de telefoon nooit: noch wij noch het magazijn ontvangen ze.",
-        carrierFleetNote: "De vlootgegevens van een vervoerder (de nationaliteit van een chauffeur, de euronorm van een vrachtwagen en het land van de kentekens van vrachtwagen en aanhanger) kunnen worden getoond aan de magazijnen waar de vervoerder boekt, bij de bezoeken van die boekingen; de nationaliteit en de euronorm alleen waar het magazijn die velden heeft ingeschakeld.",
+        carrierFleetNote: "De vlootgegevens van een vervoerder (de nationaliteit van een chauffeur, de euronorm van een vrachtwagen en het land van de kentekens van vrachtwagen en aanhanger) kunnen worden getoond aan de magazijnen waar de vervoerder boekt, bij de bezoeken in het kader van die boekingen; de nationaliteit en de euronorm alleen waar het magazijn die velden heeft ingeschakeld.",
       },
       purposes: {
         title: "3. Verwerkingsdoeleinden",
@@ -19468,7 +19468,7 @@ export const translations = {
           "Het eerste account van de Klant wordt na de ondertekening van de overeenkomst door de Dienstverlener aangemaakt; de houder ervan ontvangt een uitnodiging per e-mail en stelt een wachtwoord in",
           "De beheerders van de Klant maken de accounts van de andere gebruikers van de Klant aan",
           "Het account van een vervoerder wordt aangemaakt op basis van een uitnodiging van een magazijn",
-          "De vlootgegevens die een vervoerder invoert (de nationaliteit van zijn chauffeurs, de euronorm van zijn vrachtwagens, het land van de kentekens van zijn vrachtwagens en aanhangers) kunnen worden getoond aan de magazijnen waar hij boekt, bij de bezoeken van die boekingen; de nationaliteit en de euronorm alleen waar het magazijn die velden heeft ingeschakeld",
+          "De vlootgegevens die een vervoerder invoert (de nationaliteit van zijn chauffeurs, de euronorm van zijn vrachtwagens, het land van de kentekens van zijn vrachtwagens en aanhangers) kunnen worden getoond aan de magazijnen waar hij boekt, bij de bezoeken in het kader van die boekingen; de nationaliteit en de euronorm alleen waar het magazijn die velden heeft ingeschakeld",
           "Niemand kan zelf een account openen: er is geen zelfregistratie",
           "De Klant garandeert dat de voor zijn accounts verstrekte informatie juist, volledig en actueel is",
           "De beveiliging van het wachtwoord en van de toegang tot het account is uitsluitend de verantwoordelijkheid van de Klant",
