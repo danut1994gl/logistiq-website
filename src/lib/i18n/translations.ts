@@ -8953,7 +8953,7 @@ export const translations = {
           ],
         },
         locationNote: "Aplikacja QRGo Driver odczytuje lokalizację telefonu po otwarciu, na telefonie i za Twoją zgodą, aby zaproponować magazyn, do którego dotarłeś. Lokalizacja nigdy nie opuszcza telefonu: nie otrzymujemy jej ani my, ani magazyn.",
-        carrierFleetNote: "Dane floty przewoźnika (obywatelstwo kierowcy, norma Euro ciężarówki oraz kraj numerów rejestracyjnych ciężarówki i naczepy) mogą być wyświetlane magazynom, w których przewoźnik dokonuje rezerwacji, przy wizytach z tych rezerwacji; obywatelstwo i norma Euro tylko tam, gdzie magazyn włączył te pola.",
+        carrierFleetNote: "Dane floty przewoźnika (obywatelstwo kierowcy, norma Euro ciężarówki oraz kraj rejestracji ciężarówki i naczepy) mogą być wyświetlane magazynom, w których przewoźnik dokonuje rezerwacji, przy wizytach w ramach tych rezerwacji; obywatelstwo i norma Euro — tylko tam, gdzie magazyn włączył te pola.",
       },
       purposes: {
         title: "3. Cele przetwarzania",
@@ -9223,7 +9223,7 @@ export const translations = {
           "Pierwsze konto Klienta zakłada Usługodawca po podpisaniu umowy; jego posiadacz otrzymuje zaproszenie e-mailem i ustala hasło",
           "Administratorzy Klienta zakładają konta pozostałych użytkowników Klienta",
           "Konto przewoźnika zakłada się na podstawie zaproszenia wysłanego przez magazyn",
-          "Dane floty wprowadzone przez przewoźnika (obywatelstwo jego kierowców, norma Euro jego ciężarówek, kraj numerów rejestracyjnych jego ciężarówek i naczep) mogą być wyświetlane magazynom, w których dokonuje rezerwacji, przy wizytach z tych rezerwacji; obywatelstwo i norma Euro tylko tam, gdzie magazyn włączył te pola",
+          "Dane floty wprowadzone przez przewoźnika (obywatelstwo jego kierowców, norma Euro jego ciężarówek, kraj rejestracji jego ciężarówek i naczep) mogą być wyświetlane magazynom, w których dokonuje rezerwacji, przy wizytach w ramach tych rezerwacji; obywatelstwo i norma Euro — tylko tam, gdzie magazyn włączył te pola",
           "Nikt nie może sam założyć konta: nie ma samodzielnej rejestracji",
           "Klient gwarantuje, że informacje podane dla jego kont są prawidłowe, kompletne i aktualne",
           "Za bezpieczeństwo hasła i dostępu do konta odpowiada wyłącznie Klient",
