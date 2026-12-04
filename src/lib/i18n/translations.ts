@@ -1760,8 +1760,8 @@ export const translations = {
         activity: {
           title: "Datele de check-in ale șoferilor",
           items: [
-            "Numele și numărul de telefon al șoferului",
-            "Numerele de înmatriculare ale camionului și remorcii, firma de transport",
+            "Numele și numărul de telefon al șoferului, precum și naționalitatea lui, cerută doar de depozitele care au activat-o",
+            "Numerele de înmatriculare ale camionului și remorcii, cu țara fiecăruia, norma Euro a camionului, firma de transport și țara ei",
             "Detaliile check-in-ului: tipul operațiunii, referințe, observații, ora programată a sosirii, limba aleasă, data și ora",
             "Documentele încărcate la check-in (CMR, fotografii ale documentelor)",
             "Mesajele schimbate cu operatorii depozitului",
@@ -2290,7 +2290,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2 decembrie 2026",
+      updatedOn: "4 decembrie 2026",
       backHome: "Înapoi la pagina principală",
       identity: { taxId: "CUI:", regNo: "Nr. Reg. Com.:", country: "România" },
       retentionHeaders: {
@@ -4066,8 +4066,8 @@ export const translations = {
         activity: {
           title: "Drivers' check-in data",
           items: [
-            "Driver's name and phone number",
-            "Truck and trailer registration numbers, transport company",
+            "Driver's name and phone number, and the driver's nationality, asked only where the warehouse has switched it on",
+            "Truck and trailer registration numbers with the country of each, the truck's Euro norm, transport company and its country",
             "Check-in details: operation type, references, notes, scheduled arrival time, the language chosen, the date and time",
             "Documents uploaded at check-in (CMR, document photos)",
             "Messages exchanged with the warehouse's operators",
@@ -4584,7 +4584,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2 December 2026",
+      updatedOn: "4 December 2026",
       backHome: "Back to home",
       identity: { taxId: "Tax ID (CUI):", regNo: "Trade Register no.:", country: "Romania" },
       retentionHeaders: {
@@ -6376,8 +6376,8 @@ export const translations = {
         activity: {
           title: "Check-in-Daten der Fahrer",
           items: [
-            "Name und Telefonnummer des Fahrers",
-            "Kennzeichen von Lkw und Anhänger, Transportunternehmen",
+            "Name und Telefonnummer des Fahrers sowie seine Staatsangehörigkeit, die nur dort abgefragt wird, wo das Lager sie aktiviert hat",
+            "Kennzeichen von Lkw und Anhänger mit dem jeweiligen Land, Euro-Norm des Lkw, Transportunternehmen und sein Land",
             "Angaben zum Check-in: Vorgangsart, Referenzen, Anmerkungen, geplante Ankunftszeit, gewählte Sprache, Datum und Uhrzeit",
             "Beim Check-in hochgeladene Dokumente (CMR, Fotos von Dokumenten)",
             "Mit den Operatoren des Lagers ausgetauschte Nachrichten",
@@ -7146,7 +7146,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2. Dezember 2026",
+      updatedOn: "4. Dezember 2026",
       backHome: "Zurück zur Startseite",
       identity: { taxId: "Steuer-ID (CUI):", regNo: "Handelsregister-Nr.:", country: "Rumänien" },
       retentionHeaders: {
@@ -8938,8 +8938,8 @@ export const translations = {
         activity: {
           title: "Dane check-inu kierowców",
           items: [
-            "Imię i nazwisko oraz numer telefonu kierowcy",
-            "Numery rejestracyjne ciężarówki i naczepy, firma transportowa",
+            "Imię i nazwisko oraz numer telefonu kierowcy, a także jego obywatelstwo, o które pytają tylko magazyny, które włączyły tę opcję",
+            "Numery rejestracyjne ciężarówki i naczepy wraz z krajem każdego z nich, norma Euro ciężarówki, firma transportowa i jej kraj",
             "Szczegóły check-inu: rodzaj operacji, numery referencyjne, uwagi, planowana godzina przyjazdu, wybrany język, data i godzina",
             "Dokumenty przesłane przy check-inie (CMR, zdjęcia dokumentów)",
             "Wiadomości wymieniane z operatorami magazynu",
@@ -9694,7 +9694,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2 grudnia 2026",
+      updatedOn: "4 grudnia 2026",
       backHome: "Powrót do strony głównej",
       identity: { taxId: "Identyfikator podatkowy (CUI):", regNo: "Nr w rejestrze handlowym:", country: "Rumunia" },
       retentionHeaders: {
@@ -11495,8 +11495,8 @@ export const translations = {
         activity: {
           title: "A sofőrök check-in-adatai",
           items: [
-            "A sofőr neve és telefonszáma",
-            "A teherautó és a pótkocsi rendszáma, a fuvarozó cég",
+            "A sofőr neve és telefonszáma, valamint állampolgársága, amelyet csak azok a raktárak kérnek, amelyek ezt bekapcsolták",
+            "A teherautó és a pótkocsi rendszáma, mindkettő országával, a teherautó Euro-normája, a fuvarozó cég és annak országa",
             "A check-in részletei: a művelet típusa, hivatkozások, megjegyzések, a tervezett érkezési idő, a választott nyelv, a dátum és az időpont",
             "A check-inkor feltöltött dokumentumok (CMR, dokumentumfotók)",
             "A raktár operátoraival váltott üzenetek",
@@ -12255,7 +12255,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2026. december 2.",
+      updatedOn: "2026. december 4.",
       backHome: "Vissza a főoldalra",
       identity: { taxId: "Adószám (CUI):", regNo: "Cégjegyzékszám:", country: "Románia" },
       retentionHeaders: {
@@ -14056,8 +14056,8 @@ export const translations = {
         activity: {
           title: "Данни от check-in на шофьорите",
           items: [
-            "Име и телефонен номер на шофьора",
-            "Регистрационни номера на камиона и ремаркето, транспортна фирма",
+            "Име и телефонен номер на шофьора, както и гражданството му, което се изисква само там, където складът е включил тази опция",
+            "Регистрационни номера на камиона и ремаркето с държавата на всеки от тях, евро норма на камиона, транспортна фирма и нейната държава",
             "Подробности за check-in: вид на операцията, референции, бележки, планиран час на пристигане, избраният език, датата и часът",
             "Документи, качени при check-in (CMR, снимки на документи)",
             "Съобщения, разменени с операторите на склада",
@@ -14815,7 +14815,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2 декември 2026 г.",
+      updatedOn: "4 декември 2026 г.",
       backHome: "Обратно към началната страница",
       identity: { taxId: "Данъчен номер (CUI):", regNo: "№ в Търговския регистър:", country: "Румъния" },
       retentionHeaders: {
@@ -16607,8 +16607,8 @@ export const translations = {
         activity: {
           title: "Données de check-in des chauffeurs",
           items: [
-            "Nom et numéro de téléphone du chauffeur",
-            "Immatriculations du camion et de la remorque, société de transport",
+            "Nom et numéro de téléphone du chauffeur, ainsi que sa nationalité, demandée uniquement là où l'entrepôt l'a activée",
+            "Immatriculations du camion et de la remorque avec le pays de chacune, norme Euro du camion, société de transport et son pays",
             "Détails du check-in : type d'opération, références, remarques, heure d'arrivée prévue, langue choisie, date et heure",
             "Documents téléversés lors du check-in (CMR, photos de documents)",
             "Messages échangés avec les opérateurs de l'entrepôt",
@@ -17377,7 +17377,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2 décembre 2026",
+      updatedOn: "4 décembre 2026",
       backHome: "Retour à l’accueil",
       identity: { taxId: "Identifiant fiscal (CUI) :", regNo: "N° au registre du commerce :", country: "Roumanie" },
       retentionHeaders: {
@@ -19169,8 +19169,8 @@ export const translations = {
         activity: {
           title: "Check-ingegevens van chauffeurs",
           items: [
-            "Naam en telefoonnummer van de chauffeur",
-            "Kentekens van vrachtwagen en aanhanger, transportbedrijf",
+            "Naam en telefoonnummer van de chauffeur, en zijn nationaliteit, alleen gevraagd waar het magazijn dit heeft ingeschakeld",
+            "Kentekens van vrachtwagen en aanhanger met het land van elk, euronorm van de vrachtwagen, transportbedrijf en het land ervan",
             "Gegevens van de check-in: soort operatie, referenties, opmerkingen, geplande aankomsttijd, de gekozen taal, de datum en het tijdstip",
             "Bij de check-in geüploade documenten (CMR, foto's van documenten)",
             "Berichten uitgewisseld met de operators van het magazijn",
@@ -19941,7 +19941,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2 december 2026",
+      updatedOn: "4 december 2026",
       backHome: "Terug naar de homepage",
       identity: { taxId: "Fiscaal nummer (CUI):", regNo: "Handelsregisternr.:", country: "Roemenië" },
       retentionHeaders: {

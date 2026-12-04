@@ -63,6 +63,26 @@ describe("privacy policy and terms, the two roles", () => {
     expect(legalBasis.consent.desc).toContain("QRGo Driver");
   });
 
+  // A check-in also holds the countries of the plates and of the transport company (Logistiq's
+  // migration 317), the truck's Euro norm and, where the warehouse switched it on, the driver's
+  // nationality (Logistiq's migration 458, 2026-12-04); the list names them in every language.
+  const NEW_FACTS: Record<Locale, { nationality: RegExp; country: RegExp }> = {
+    ro: { nationality: /naționalitate/, country: /țar/ },
+    en: { nationality: /nationality/, country: /country/ },
+    de: { nationality: /Staatsangehörigkeit/, country: /Land/ },
+    pl: { nationality: /obywatelstwo/, country: /kraj/ },
+    hu: { nationality: /állampolgárság/, country: /ország/ },
+    bg: { nationality: /гражданство/, country: /държав/ },
+    fr: { nationality: /nationalité/, country: /pays/ },
+    nl: { nationality: /nationaliteit/, country: /land/ },
+  };
+  it.each(locales)("%s lists the nationality, the Euro norm and the plate and company countries", (locale) => {
+    const items = translations[locale].privacy.dataCollected.activity.items;
+    expect(items[0]).toMatch(NEW_FACTS[locale].nationality);
+    expect(items[1]).toMatch(/euro|евро/i);
+    expect(items[1].match(new RegExp(NEW_FACTS[locale].country.source, "g"))?.length ?? 0).toBeGreaterThanOrEqual(2);
+  });
+
   it.each(locales)("the %s privacy page shows both role titles", async (locale) => {
     const html = await renderPage(PrivacyPage, locale);
     const { roles } = translations[locale].privacy.intro;

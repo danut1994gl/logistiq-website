@@ -5,7 +5,9 @@ import { renderPage } from "@/lib/testing/render-page";
 import PrivacyPage from "@/app/[locale]/privacy/page";
 
 // The terms, the privacy policy and the cookie policy print legal.updatedOn under their
-// title. They changed on 2 December 2026 (the privacy policy's section 7 says what the platform deletes by itself,
+// title. They changed on 4 December 2026 (the privacy policy's drivers' check-in data names the driver's nationality,
+// asked only where the warehouse switched it on, the truck's Euro norm and the countries of the plates and of the transport
+// company); before, on 2 December 2026 (the privacy policy's section 7 says what the platform deletes by itself,
 // daily since Logistiq's migrations 402 and 403, and check-in data no longer reads "or per contractual terms"); before,
 // on 30 November 2026 (the cookie policy's session row says 30 days from the last use, the
 // numbered parts are open-ended, and jsDelivr is gone); before, on 29 November 2026 (the terms' Article 8 says early check-in is a declared
@@ -15,14 +17,14 @@ import PrivacyPage from "@/app/[locale]/privacy/page";
 // them); before, on 24 November 2026, and until then they said "Last updated: 26 January
 // 2026". The date is written as each language writes it.
 const UPDATED_ON: Record<string, string> = {
-  ro: "2 decembrie 2026",
-  en: "2 December 2026",
-  de: "2. Dezember 2026",
-  pl: "2 grudnia 2026",
-  hu: "2026. december 2.",
-  bg: "2 декември 2026 г.",
-  fr: "2 décembre 2026",
-  nl: "2 december 2026",
+  ro: "4 decembrie 2026",
+  en: "4 December 2026",
+  de: "4. Dezember 2026",
+  pl: "4 grudnia 2026",
+  hu: "2026. december 4.",
+  bg: "4 декември 2026 г.",
+  fr: "4 décembre 2026",
+  nl: "4 december 2026",
 };
 
 describe("legal pages", () => {
@@ -30,7 +32,7 @@ describe("legal pages", () => {
     expect(Object.keys(UPDATED_ON).sort()).toEqual(Object.keys(translations).sort());
   });
 
-  it("say they were last updated on 2 December 2026", () => {
+  it("say they were last updated on 4 December 2026", () => {
     for (const [locale, copy] of Object.entries(translations)) {
       expect(copy.legal.updatedOn, locale).toBe(UPDATED_ON[locale]);
     }
