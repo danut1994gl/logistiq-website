@@ -2292,7 +2292,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "4 decembrie 2026",
+      updatedOn: "5 decembrie 2026",
       backHome: "Înapoi la pagina principală",
       identity: { taxId: "CUI:", regNo: "Nr. Reg. Com.:", country: "România" },
       retentionHeaders: {
@@ -4588,7 +4588,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "4 December 2026",
+      updatedOn: "5 December 2026",
       backHome: "Back to home",
       identity: { taxId: "Tax ID (CUI):", regNo: "Trade Register no.:", country: "Romania" },
       retentionHeaders: {
@@ -7152,7 +7152,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "4. Dezember 2026",
+      updatedOn: "5. Dezember 2026",
       backHome: "Zurück zur Startseite",
       identity: { taxId: "Steuer-ID (CUI):", regNo: "Handelsregister-Nr.:", country: "Rumänien" },
       retentionHeaders: {
@@ -9702,7 +9702,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "4 grudnia 2026",
+      updatedOn: "5 grudnia 2026",
       backHome: "Powrót do strony głównej",
       identity: { taxId: "Identyfikator podatkowy (CUI):", regNo: "Nr w rejestrze handlowym:", country: "Rumunia" },
       retentionHeaders: {
@@ -12265,7 +12265,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "2026. december 4.",
+      updatedOn: "2026. december 5.",
       backHome: "Vissza a főoldalra",
       identity: { taxId: "Adószám (CUI):", regNo: "Cégjegyzékszám:", country: "Románia" },
       retentionHeaders: {
@@ -14827,7 +14827,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "4 декември 2026 г.",
+      updatedOn: "5 декември 2026 г.",
       backHome: "Обратно към началната страница",
       identity: { taxId: "Данъчен номер (CUI):", regNo: "№ в Търговския регистър:", country: "Румъния" },
       retentionHeaders: {
@@ -17391,7 +17391,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "4 décembre 2026",
+      updatedOn: "5 décembre 2026",
       backHome: "Retour à l’accueil",
       identity: { taxId: "Identifiant fiscal (CUI) :", regNo: "N° au registre du commerce :", country: "Roumanie" },
       retentionHeaders: {
@@ -19957,7 +19957,7 @@ export const translations = {
       },
     },
     legal: {
-      updatedOn: "4 december 2026",
+      updatedOn: "5 december 2026",
       backHome: "Terug naar de homepage",
       identity: { taxId: "Fiscaal nummer (CUI):", regNo: "Handelsregisternr.:", country: "Roemenië" },
       retentionHeaders: {
