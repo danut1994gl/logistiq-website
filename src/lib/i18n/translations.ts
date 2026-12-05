@@ -8880,7 +8880,7 @@ export const translations = {
       intro: {
         title: "1. Wprowadzenie",
         p1:
-          "{company} z siedzibą pod adresem {office}, CUI {cui} („my”), udostępnia platformę Logistiq i szanuje prywatność Twoich danych osobowych.",
+          "{company} z siedzibą pod adresem {office}, CUI {cui} („my”), udostępnia platformę Logistiq i szanuje prywatność Państwa danych osobowych.",
         p2:
           "Niniejsza polityka opisuje, w jaki sposób zbieramy, wykorzystujemy i chronimy dane osobowe zgodnie z ogólnym rozporządzeniem o ochronie danych (RODO - rozporządzenie (UE) 2016/679).",
         roles: {
@@ -8891,7 +8891,7 @@ export const translations = {
           },
           processor: {
             title: "Gdzie jesteśmy podmiotem przetwarzającym",
-            desc: "W przypadku danych kierowców, którzy dokonują check-inu w magazynie (w qrgo.ro, w aplikacji QRGo Driver, na tablecie QRGo Self, wprowadzonych przez personel magazynu lub przesłanych przez jego własne systemy przez API), administratorem danych jest magazyn, w którym dokonuje się check-inu, czyli nasz klient. Przetwarzamy te dane w imieniu magazynu, jako podmiot przetwarzający. Aby skorzystać ze swoich praw dotyczących tych danych, skontaktuj się z magazynem, w którym dokonałeś check-inu, lub napisz do nas.",
+            desc: "W przypadku danych kierowców, którzy dokonują check-inu w magazynie (w qrgo.ro, w aplikacji QRGo Driver, na tablecie QRGo Self, wprowadzonych przez personel magazynu lub przesłanych przez jego własne systemy przez API), administratorem danych jest magazyn, w którym dokonuje się check-inu, czyli nasz klient. Przetwarzamy te dane w imieniu magazynu, jako podmiot przetwarzający. Aby skorzystać ze swoich praw dotyczących tych danych, prosimy skontaktować się z magazynem, w którym dokonali Państwo check-inu, lub napisać do nas.",
           },
         },
       },
@@ -8935,9 +8935,9 @@ export const translations = {
         enquiries: {
           title: "Wiadomości wysłane przez formularz kontaktowy w logistiq.ro",
           items: [
-            "Imię i nazwisko, adres e-mail, numer telefonu, firma (opcjonalnie) i Twoja wiadomość",
-            "Wykorzystujemy je, aby odpowiedzieć na Twoje zapytanie; wiadomość dociera do nas e-mailem i jest przechowywana w naszej bazie danych",
-            "Przy wysyłaniu formularza Vercel BotID uruchamia w Twojej przeglądarce weryfikację, która odróżnia ludzi od automatycznych nadawców",
+            "Imię i nazwisko, adres e-mail, numer telefonu, firma (opcjonalnie) i Państwa wiadomość",
+            "Wykorzystujemy je, aby odpowiedzieć na Państwa zapytanie; wiadomość dociera do nas e-mailem i jest przechowywana w naszej bazie danych",
+            "Przy wysyłaniu formularza Vercel BotID uruchamia w Państwa przeglądarce weryfikację, która odróżnia ludzi od automatycznych nadawców",
           ],
         },
         processorIntro: "Jako podmiot przetwarzający, w imieniu magazynu, w którym dokonuje się check-inu: dane check-inu kierowców.",
@@ -8952,7 +8952,7 @@ export const translations = {
             "Historia check-inów i czas spędzony na każdym etapie",
           ],
         },
-        locationNote: "Aplikacja QRGo Driver odczytuje lokalizację telefonu po otwarciu, na telefonie i za Twoją zgodą, aby zaproponować magazyn, do którego dotarłeś. Lokalizacja nigdy nie opuszcza telefonu: nie otrzymujemy jej ani my, ani magazyn.",
+        locationNote: "Aplikacja QRGo Driver odczytuje lokalizację telefonu po otwarciu, na telefonie i za Państwa zgodą, aby zaproponować magazyn, do którego Państwo przyjeżdżają. Lokalizacja nigdy nie opuszcza telefonu: nie otrzymujemy jej ani my, ani magazyn.",
         carrierFleetNote: "Dane floty przewoźnika (obywatelstwo kierowcy, norma Euro ciężarówki oraz kraj rejestracji ciężarówki i naczepy) mogą być wyświetlane magazynom, w których przewoźnik dokonuje rezerwacji, przy wizytach w ramach tych rezerwacji; obywatelstwo i norma Euro — tylko tam, gdzie magazyn włączył te pola.",
       },
       purposes: {
@@ -8973,7 +8973,7 @@ export const translations = {
         contract: {
           title: "Wykonanie umowy (art. 6 ust. 1 lit. b RODO)",
           desc:
-            "Przetwarzamy dane niezbędne do świadczenia na Twoją rzecz usług objętych umową: cyfrowego check-inu, komunikacji w czasie rzeczywistym, zarządzania rampami.",
+            "Przetwarzamy dane niezbędne do świadczenia na Państwa rzecz usług objętych umową: cyfrowego check-inu, komunikacji w czasie rzeczywistym, zarządzania rampami.",
         },
         legal: {
           title: "Obowiązek prawny (art. 6 ust. 1 lit. c RODO)",
@@ -8988,7 +8988,7 @@ export const translations = {
         consent: {
           title: "Zgoda (art. 6 ust. 1 lit. a RODO)",
           desc:
-            "W przypadku odczytu lokalizacji telefonu w aplikacji QRGo Driver (pozostaje ona na telefonie) i komunikacji marketingowej prosimy o Twoją wyraźną zgodę, którą możesz w dowolnym momencie wycofać.",
+            "W przypadku odczytu lokalizacji telefonu w aplikacji QRGo Driver (pozostaje ona na telefonie) i komunikacji marketingowej prosimy o Państwa wyraźną zgodę, którą mogą Państwo w dowolnym momencie wycofać.",
         },
       },
       thirdParties: {
@@ -9038,7 +9038,7 @@ export const translations = {
           { name: "Google Maps", purpose: "Mapa, na której rysuje się geofence magazynu, w ustawieniach magazynu w logistiq.cloud" },
         ],
         note:
-          "Nie sprzedajemy Twoich danych osobowych ani nie udostępniamy ich podmiotom trzecim w celach marketingowych.",
+          "Nie sprzedajemy Państwa danych osobowych ani nie udostępniamy ich podmiotom trzecim w celach marketingowych.",
       },
       internationalTransfers: {
         title: "6. Międzynarodowe przekazywanie danych",
@@ -9072,46 +9072,46 @@ export const translations = {
         note: "Powyższe okresy to najdłuższe okresy, przez które zamierzamy przechowywać poszczególne rodzaje danych. Platforma sama usuwa, codziennie: zamknięte check-iny i rezerwacje, SMS-y, dziennik dostępu do bramy, raporty o przewoźnikach i powiadomienia, po 2 latach; załączniki (CMR, zdjęcia, pliki wysłane na czacie), 1 rok po zakończeniu wizyty; adresy IP i dane przeglądarki zapisywane przy check-inach, zdarzeniach urządzeń, komentarzach na blogu i w dzienniku audytu, po 6 miesiącach (sam dziennik audytu jest przechowywany przez 2 lata, bez nich). Check-in lub rezerwacja, które nigdy nie zostały zamknięte, nie są usuwane, podobnie jak ich załączniki. Adres IP i dane przeglądarki podpisu elektronicznego są przechowywane wraz z umową jako dowód podpisania. Platforma sama usuwa również: check-iny przeniesione do kosza, 30 dni po ich usunięciu; dzienniki diagnostyczne urządzeń, po 7 lub 30 dniach; oraz dzienniki żądań API, po 30 dniach (żądań zakończonych błędem, po 90 dniach).",
       },
       rights: {
-        title: "8. Twoje prawa",
-        intro: "Zgodnie z RODO przysługują Ci następujące prawa dotyczące Twoich danych osobowych:",
+        title: "8. Państwa prawa",
+        intro: "Zgodnie z RODO przysługują Państwu następujące prawa dotyczące Państwa danych osobowych:",
         list: [
           {
             name: "Prawo dostępu do danych",
             desc:
-              "Możesz zażądać kopii wszystkich danych osobowych, które posiadamy na Twój temat.",
+              "Mogą Państwo zażądać kopii wszystkich danych osobowych, które posiadamy na Państwa temat.",
           },
           {
             name: "Prawo do sprostowania danych",
-            desc: "Możesz poprawić nieprawidłowe lub niekompletne dane na swoim koncie.",
+            desc: "Mogą Państwo poprawić nieprawidłowe lub niekompletne dane na swoim koncie.",
           },
           {
             name: "Prawo do usunięcia danych",
             desc:
-              "Możesz zażądać usunięcia swoich danych („prawo do bycia zapomnianym”), z wyjątkiem danych przechowywanych zgodnie z obowiązkami prawnymi.",
+              "Mogą Państwo zażądać usunięcia swoich danych („prawo do bycia zapomnianym”), z wyjątkiem danych przechowywanych zgodnie z obowiązkami prawnymi.",
           },
           {
             name: "Prawo do ograniczenia przetwarzania",
             desc:
-              "W określonych okolicznościach możesz ograniczyć sposób, w jaki przetwarzamy Twoje dane.",
+              "W określonych okolicznościach mogą Państwo ograniczyć sposób, w jaki przetwarzamy Państwa dane.",
           },
           {
             name: "Prawo do przenoszenia danych",
             desc:
-              "Możesz otrzymać swoje dane w ustrukturyzowanym, powszechnie używanym i interoperacyjnym formacie.",
+              "Mogą Państwo otrzymać swoje dane w ustrukturyzowanym, powszechnie używanym i interoperacyjnym formacie.",
           },
           {
             name: "Prawo do sprzeciwu",
             desc:
-              "Możesz wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionych interesach.",
+              "Mogą Państwo wnieść sprzeciw wobec przetwarzania opartego na prawnie uzasadnionych interesach.",
           },
           {
             name: "Prawo do wycofania zgody",
             desc:
-              "Możesz w dowolnym momencie wycofać udzieloną zgodę, bez wpływu na zgodność z prawem przetwarzania dokonanego przed jej wycofaniem.",
+              "Mogą Państwo w dowolnym momencie wycofać udzieloną zgodę, bez wpływu na zgodność z prawem przetwarzania dokonanego przed jej wycofaniem.",
           },
         ],
         complaint:
-          "Jeżeli uważasz, że Twoje prawa nie są przestrzegane, możesz wnieść skargę do Krajowego Organu Nadzoru nad Przetwarzaniem Danych Osobowych (ANSPDCP, rumuński organ nadzorczy) - www.dataprotection.ro",
+          "Jeżeli uważają Państwo, że Państwa prawa nie są przestrzegane, mogą Państwo wnieść skargę do Krajowego Organu Nadzoru nad Przetwarzaniem Danych Osobowych (ANSPDCP, rumuński organ nadzorczy) - www.dataprotection.ro",
       },
       security: {
         title: "9. Bezpieczeństwo danych",
@@ -9128,22 +9128,22 @@ export const translations = {
       cookies: {
         title: "10. Pliki cookie i podobne technologie",
         content:
-          "Nasze witryny zapisują wyłącznie pliki cookie niezbędne (logowanie i bezpieczeństwo) lub zapamiętujące dokonany przez Ciebie wybór (język, filtr, jasny lub ciemny motyw). Witryna logistiq.ro nie zapisuje żadnego pliku cookie, gdy ją odwiedzasz. Nie używamy plików cookie śledzących w celach reklamowych ani plików cookie podmiotów trzecich służących profilowaniu. Kilka usług podmiotów trzecich wymienionych w Polityce cookies może zapisywać własne pliki cookie. Polityka cookies wymienia każdy plik cookie, witryna po witrynie.",
+          "Nasze witryny zapisują wyłącznie pliki cookie niezbędne (logowanie i bezpieczeństwo) lub zapamiętujące dokonany przez Państwa wybór (język, filtr, jasny lub ciemny motyw). Witryna logistiq.ro nie zapisuje żadnego pliku cookie, gdy ją Państwo odwiedzają. Nie używamy plików cookie śledzących w celach reklamowych ani plików cookie podmiotów trzecich służących profilowaniu. Kilka usług podmiotów trzecich wymienionych w Polityce cookies może zapisywać własne pliki cookie. Polityka cookies wymienia każdy plik cookie, witryna po witrynie.",
       },
       children: {
         title: "11. Dane dzieci",
         content:
-          "Usługi Logistiq są przeznaczone wyłącznie dla użytkowników w wieku co najmniej 16 lat. Nie zbieramy świadomie danych osobowych od osób poniżej tego wieku. Jeżeli dowiesz się, że osoba małoletnia przekazała dane osobowe, prosimy o kontakt z nami w celu ich usunięcia.",
+          "Usługi Logistiq są przeznaczone wyłącznie dla użytkowników w wieku co najmniej 16 lat. Nie zbieramy świadomie danych osobowych od osób poniżej tego wieku. Jeżeli dowiedzą się Państwo, że osoba małoletnia przekazała dane osobowe, prosimy o kontakt z nami w celu ich usunięcia.",
       },
       changes: {
         title: "12. Zmiany polityki",
         content:
-          "Możemy okresowo aktualizować niniejszą politykę, aby uwzględnić zmiany w naszych praktykach lub w wymogach prawnych. O istotnych zmianach powiadomimy Cię e-mailem lub poprzez wyświetlenie banera na platformie. Data ostatniej aktualizacji jest podana na górze tej strony.",
+          "Możemy okresowo aktualizować niniejszą politykę, aby uwzględnić zmiany w naszych praktykach lub w wymogach prawnych. O istotnych zmianach powiadomimy Państwa e-mailem lub poprzez wyświetlenie banera na platformie. Data ostatniej aktualizacji jest podana na górze tej strony.",
       },
       contact: {
         title: "13. Kontakt",
         intro:
-          "W przypadku jakichkolwiek pytań dotyczących Twoich danych osobowych lub w celu skorzystania z praw przysługujących Ci na mocy RODO możesz się z nami skontaktować:",
+          "W przypadku jakichkolwiek pytań dotyczących Państwa danych osobowych lub w celu skorzystania z praw przysługujących Państwu na mocy RODO mogą się Państwo z nami skontaktować:",
         operator: "Administrator kont dashboardu, rozliczeń i wiadomości z formularza kontaktowego; podmiot przetwarzający dane check-inu kierowców",
         email: "E-mail",
         responseTime: "Odpowiemy na zgłoszenia w terminie 30 dni kalendarzowych.",
@@ -9413,12 +9413,12 @@ export const translations = {
         p1:
           "Niniejsza polityka określa, z jakich plików cookie i podobnych technologii korzystają witryny platformy Logistiq: logistiq.ro (oraz logistiq.be), witryna prezentacyjna; logistiq.cloud, dashboard; oraz qrgo.ro, check-in kierowców.",
         p2:
-          "Witryna logistiq.ro nie zapisuje żadnego pliku cookie, gdy ją odwiedzasz, dlatego nie wyświetla banera cookies. Zapisuje jeden tylko wtedy, gdy wybierzesz język z menu języków, aby zapamiętać ten wybór. Witryny logistiq.cloud i qrgo.ro zapisują pliki cookie, gdy się logujesz lub z nich korzystasz: każdy jest opisany poniżej, wraz z celem, okresem przechowywania i chwilą, w której jest zapisywany.",
+          "Witryna logistiq.ro nie zapisuje żadnego pliku cookie, gdy ją Państwo odwiedzają, dlatego nie wyświetla banera cookies. Zapisuje jeden tylko wtedy, gdy wybiorą Państwo język z menu języków, aby zapamiętać ten wybór. Witryny logistiq.cloud i qrgo.ro zapisują pliki cookie, gdy się Państwo logują lub z nich korzystają: każdy jest opisany poniżej, wraz z celem, okresem przechowywania i chwilą, w której jest zapisywany.",
       },
       whatAreCookies: {
         title: "2. Czym są pliki cookie?",
         content:
-          "Pliki cookie to niewielkie pliki tekstowe zapisywane na Twoim urządzeniu (komputerze, telefonie komórkowym, tablecie) podczas odwiedzania strony internetowej. Pozwalają one stronie rozpoznać Twoje urządzenie i zapamiętać określone informacje o Twojej wizycie lub preferencjach.",
+          "Pliki cookie to niewielkie pliki tekstowe zapisywane na Państwa urządzeniu (komputerze, telefonie komórkowym, tablecie) podczas odwiedzania strony internetowej. Pozwalają one stronie rozpoznać Państwa urządzenie i zapamiętać określone informacje o Państwa wizycie lub preferencjach.",
         types: {
           title: "Rodzaje plików cookie:",
           session: {
@@ -9431,7 +9431,7 @@ export const translations = {
           },
           firstParty: {
             name: "Własne pliki cookie",
-            desc: "Umieszczane przez stronę, którą odwiedzasz",
+            desc: "Umieszczane przez stronę, którą Państwo odwiedzają",
           },
           thirdParty: {
             name: "Pliki cookie podmiotów trzecich",
@@ -9441,8 +9441,8 @@ export const translations = {
       },
       cookiesWeUse: {
         title: "3. Pliki cookie, których używamy",
-        intro: "Każdy plik cookie poniżej jest albo niezbędny (utrzymuje Twoje zalogowanie, prowadzi Cię z powrotem do Twojego check-inu albo chroni Twoje konto lub Twój check-in), albo zapisuje wybór, którego dokonałeś sam (język, magazyn lub filtr, widok, jasny lub ciemny motyw). Żaden nie służy reklamie ani analityce ani śledzeniu Cię między witrynami. Okresy przechowywania to te, o które proszą witryny; Twoja przeglądarka może przechowywać plik cookie krócej.",
-        kinds: { necessary: "Niezbędny", choice: "Zapisuje Twój wybór" },
+        intro: "Każdy plik cookie poniżej jest albo niezbędny (utrzymuje Państwa zalogowanie, prowadzi Państwa z powrotem do Państwa check-inu albo chroni Państwa konto lub check-in), albo zapisuje wybór dokonany samodzielnie przez Państwa (język, magazyn lub filtr, widok, jasny lub ciemny motyw). Żaden nie służy reklamie ani analityce, ani śledzeniu Państwa między witrynami. Okresy przechowywania to te, o które proszą witryny; Państwa przeglądarka może przechowywać plik cookie krócej.",
+        kinds: { necessary: "Niezbędny", choice: "Zapisuje Państwa wybór" },
         sites: [
           {
             site: "logistiq.ro",
@@ -9450,37 +9450,37 @@ export const translations = {
             cookies: [
               {
                 name: "LOGISTIQ_LANG",
-                purpose: "Wybrany przez Ciebie język, aby adres witryny bez języka otwierał się w nim",
+                purpose: "Wybrany przez Państwa język, aby adres witryny bez języka otwierał się w nim",
                 duration: "1 rok od wyboru",
-                setWhen: "Tylko gdy wybierzesz język z menu języków",
+                setWhen: "Tylko gdy wybiorą Państwo język z menu języków",
               },
               {
                 name: "LOGISTIQ_LANG_BE",
                 purpose: "To samo, na logistiq.be",
                 duration: "1 rok od wyboru",
-                setWhen: "Tylko gdy wybierzesz język z menu języków na logistiq.be",
+                setWhen: "Tylko gdy wybiorą Państwo język z menu języków na logistiq.be",
               },
             ],
           },
           {
             site: "logistiq.cloud",
-            desc: "Dashboard dla zalogowanych użytkowników oraz strony prezentacji udostępniane przez nas linkiem. Pliki cookie są zapisywane od strony logowania, w miarę jak się logujesz i pracujesz; strona logowania ładuje Google reCAPTCHA, gdy tylko się otworzy, a Google zapisuje wtedy własny plik cookie (_GRECAPTCHA, w google.com, około 6 miesięcy) i przechowuje dane we własnej ramce (sekcja 4). Trzy pliki cookie dostępu z urządzenia (lq_…) istnieją tylko tam, gdzie organizacja używa kodów dostępu dla swoich komputerów.",
+            desc: "Dashboard dla zalogowanych użytkowników oraz strony prezentacji udostępniane przez nas linkiem. Pliki cookie są zapisywane od strony logowania, w miarę jak się Państwo logują i pracują; strona logowania ładuje Google reCAPTCHA, gdy tylko się otworzy, a Google zapisuje wtedy własny plik cookie (_GRECAPTCHA, w google.com, około 6 miesięcy) i przechowuje dane we własnej ramce (sekcja 4). Trzy pliki cookie dostępu z urządzenia (lq_…) istnieją tylko tam, gdzie organizacja używa kodów dostępu dla swoich komputerów.",
             cookies: [
               {
                 name: "sb-bhpiugfpkqwxcqbolisb-auth-token",
-                purpose: "Twoja sesja po zalogowaniu (uwierzytelnianie Supabase: token dostępu i token odświeżania); gdy jest duży, dzielony na numerowane części (.0, .1, …)",
+                purpose: "Państwa sesja po zalogowaniu (uwierzytelnianie Supabase: token dostępu i token odświeżania); gdy jest duży, dzielony na numerowane części (.0, .1, …)",
                 duration: "Do wylogowania; w przeciwnym razie 30 dni od ostatniego użycia",
-                setWhen: "Przy logowaniu; odnawiany, gdy korzystasz z dashboardu",
+                setWhen: "Przy logowaniu; odnawiany, gdy korzystają Państwo z dashboardu",
               },
               {
                 name: "mfa_passed",
                 purpose: "Podpisany znacznik, że ta sesja przeszła kod SMS logowania dwuetapowego",
                 duration: "Do zamknięcia przeglądarki; sam znacznik jest ważny 12 godzin",
-                setWhen: "Gdy wpiszesz poprawny kod SMS",
+                setWhen: "Gdy wpiszą Państwo poprawny kod SMS",
               },
               {
                 name: "lq_device",
-                purpose: "Dowód, że ta przeglądarka to komputer zapisany dla Twojej organizacji (dostęp z urządzenia)",
+                purpose: "Dowód, że ta przeglądarka to komputer zapisany dla Państwa organizacji (dostęp z urządzenia)",
                 duration: "400 dni, liczone od nowa przy każdym zapisie",
                 setWhen: "Gdy przeglądarka zostanie zapisana kodem dostępu",
               },
@@ -9492,9 +9492,9 @@ export const translations = {
               },
               {
                 name: "lq_access_notice",
-                purpose: "Jednorazowa informacja, że Twój osobisty kod dostępu został zastąpiony",
+                purpose: "Jednorazowa informacja, że Państwa osobisty kod dostępu został zastąpiony",
                 duration: "2 minuty",
-                setWhen: "Przy logowaniu, jeśli w międzyczasie Twój kod dostępu został zastąpiony",
+                setWhen: "Przy logowaniu, jeśli w międzyczasie Państwa kod dostępu został zastąpiony",
               },
               {
                 name: "impersonation_context",
@@ -9518,13 +9518,13 @@ export const translations = {
                 name: "users_view",
                 purpose: "Widok, drzewo lub tabela, wybrany na stronie użytkowników; dashboard obecnie go nie odczytuje",
                 duration: "1 rok",
-                setWhen: "Gdy zmienisz widok na stronie użytkowników",
+                setWhen: "Gdy zmienią Państwo widok na stronie użytkowników",
               },
               {
                 name: "NEXT_LOCALE",
-                purpose: "Wybrany przez Ciebie język; jest używany, dopóki nie jesteś zalogowany (język zalogowanego użytkownika jest zapisany w jego koncie)",
+                purpose: "Wybrany przez Państwa język; jest używany bez zalogowania (język zalogowanego użytkownika jest zapisany w jego koncie)",
                 duration: "1 rok",
-                setWhen: "Gdy wybierzesz język z menu języków",
+                setWhen: "Gdy wybiorą Państwo język z menu języków",
               },
             ],
           },
@@ -9536,13 +9536,13 @@ export const translations = {
                 name: "qrgo_checkin_id",
                 purpose: "Check-in wykonany w tej przeglądarce, aby kierowca wrócił na jego stronę statusu",
                 duration: "48 godzin",
-                setWhen: "Po wysłaniu check-inu; usuwany, gdy rozpoczniesz nowy check-in w tej przeglądarce lub gdy otwarta w tej przeglądarce strona statusu pokaże, że wizyta się zakończyła",
+                setWhen: "Po wysłaniu check-inu; usuwany, gdy rozpoczną Państwo nowy check-in w tej przeglądarce lub gdy otwarta w tej przeglądarce strona statusu pokaże, że wizyta się zakończyła",
               },
               {
                 name: "qrgo_driver_secret",
                 purpose: "Dowód, że check-in wykonano w tej przeglądarce; udostępnia przyciski „Rozładunek zakończony” i „Załadunek zakończony”",
                 duration: "Najwyżej 72 godziny; usuwany wcześniej, gdy otwarta w tej przeglądarce strona statusu pokaże, że wizyta się zakończyła",
-                setWhen: "Po wysłaniu check-inu; usuwany, gdy rozpoczniesz nowy check-in w tej przeglądarce lub gdy otwarta w tej przeglądarce strona statusu pokaże, że wizyta się zakończyła",
+                setWhen: "Po wysłaniu check-inu; usuwany, gdy rozpoczną Państwo nowy check-in w tej przeglądarce lub gdy otwarta w tej przeglądarce strona statusu pokaże, że wizyta się zakończyła",
               },
               {
                 name: "NEXT_LOCALE",
@@ -9562,7 +9562,7 @@ export const translations = {
         ],
         storage: {
           title: "Inne dane przechowywane w przeglądarce",
-          intro: "Podobne technologie. Pamięć lokalna i pamięć sesji to dane, które witryna przechowuje w Twojej przeglądarce; w przeciwieństwie do pliku cookie przeglądarka nigdy nie wysyła ich do witryny sama. Witryny logistiq.ro i logistiq.be nie przechowują żadnych. Witryny logistiq.cloud i qrgo.ro przechowują poniższe elementy: ustawienia wyświetlania, krótkotrwałe dane robocze oraz, jeśli korzystasz z selektora emoji, wybrane emoji.",
+          intro: "Podobne technologie. Pamięć lokalna i pamięć sesji to dane, które witryna przechowuje w Państwa przeglądarce; w przeciwieństwie do pliku cookie przeglądarka nigdy nie wysyła ich do witryny sama. Witryny logistiq.ro i logistiq.be nie przechowują żadnych. Witryny logistiq.cloud i qrgo.ro przechowują poniższe elementy: ustawienia wyświetlania, krótkotrwałe dane robocze oraz, jeśli korzystają Państwo z selektora emoji, wybrane emoji.",
           items: [
             {
               site: "logistiq.cloud",
@@ -9631,7 +9631,7 @@ export const translations = {
       thirdParty: {
         title: "4. Usługi podmiotów trzecich",
         intro:
-          "Żadna strona trzech witryn nie ładuje usługi reklamowej ani analitycznej. Niektóre strony i funkcje uruchamiają w Twojej przeglądarce kod innej firmy lub pobierają od niej plik, gdy strona zostaje otwarta lub funkcja zostaje użyta. Ta firma otrzymuje wtedy Twój adres IP i może zapisywać lub odczytywać własne pliki cookie lub podobne dane:",
+          "Żadna strona trzech witryn nie ładuje usługi reklamowej ani analitycznej. Niektóre strony i funkcje uruchamiają w Państwa przeglądarce kod innej firmy lub pobierają od niej plik, gdy strona zostaje otwarta lub funkcja zostaje użyta. Ta firma otrzymuje wtedy Państwa adres IP i może zapisywać lub odczytywać własne pliki cookie lub podobne dane:",
         services: [
           {
             name: "Google reCAPTCHA",
@@ -9650,12 +9650,12 @@ export const translations = {
           },
           {
             name: "Vercel",
-            purpose: "Vercel BotID w logistiq.ro: weryfikacja uruchamiana w Twojej przeglądarce, gdy wysyłasz formularz kontaktowy; jej skrypt jest serwowany przez samą witrynę logistiq.ro",
+            purpose: "Vercel BotID w logistiq.ro: weryfikacja uruchamiana w Państwa przeglądarce, gdy wysyłają Państwo formularz kontaktowy; jej skrypt jest serwowany przez samą witrynę logistiq.ro",
             url: "vercel.com/legal/privacy-notice",
           },
           {
             name: "Supabase",
-            purpose: "W logistiq.cloud i qrgo.ro Twoja przeglądarka pobiera dane platformy, aktualizacje na żywo i pliki bezpośrednio z Supabase, który hostuje bazę danych platformy",
+            purpose: "W logistiq.cloud i qrgo.ro Państwa przeglądarka pobiera dane platformy, aktualizacje na żywo i pliki bezpośrednio z Supabase, który hostuje bazę danych platformy",
             url: "supabase.com/privacy",
           },
         ],
@@ -9665,7 +9665,7 @@ export const translations = {
       manageCookies: {
         title: "5. Jak zarządzać plikami cookie",
         intro:
-          "Nasze witryny nie mają banera cookies ani panelu ustawień plików cookie. Plik cookie lub inne dane, które witryna przechowuje w przeglądarce, możesz usunąć w ustawieniach samej przeglądarki. Oto gdzie je znajdziesz w głównych przeglądarkach:",
+          "Nasze witryny nie mają banera cookies ani panelu ustawień plików cookie. Plik cookie lub inne dane, które witryna przechowuje w przeglądarce, mogą Państwo usunąć w ustawieniach samej przeglądarki. Oto gdzie znajdą je Państwo w głównych przeglądarkach:",
         browsers: [
           {
             name: "Google Chrome",
@@ -9686,7 +9686,7 @@ export const translations = {
           },
         ],
         warning:
-          "Bez plików cookie logistiq.ro nadal działa; jej adres bez języka otwiera się w domyślnym języku domeny. W logistiq.cloud zostaniesz wylogowany i nie zalogujesz się, dopóki pliki cookie są zablokowane. W qrgo.ro przeglądarka nie odnajdzie już wykonanego check-inu, a przyciski „Rozładunek zakończony” i „Załadunek zakończony” nie będą dostępne.",
+          "Bez plików cookie logistiq.ro nadal działa; jej adres bez języka otwiera się w domyślnym języku domeny. W logistiq.cloud nastąpi wylogowanie, a zalogowanie nie będzie możliwe, dopóki pliki cookie są zablokowane. W qrgo.ro przeglądarka nie odnajdzie już wykonanego check-inu, a przyciski „Rozładunek zakończony” i „Załadunek zakończony” nie będą dostępne.",
       },
       changes: {
         title: "6. Zmiany polityki",
@@ -9696,7 +9696,7 @@ export const translations = {
       contact: {
         title: "7. Kontakt",
         intro:
-          "W przypadku pytań dotyczących wykorzystywania plików cookie lub w celu skorzystania z praw przysługujących Ci na mocy RODO:",
+          "W przypadku pytań dotyczących wykorzystywania plików cookie lub w celu skorzystania z praw przysługujących Państwu na mocy RODO:",
         operator: "Spółka prowadząca te witryny",
         email: "E-mail",
       },
@@ -9720,9 +9720,9 @@ export const translations = {
         kept: "Przechowywanie",
       },
       meta: {
-        privacy: "Polityka prywatności Logistiq – jak zbieramy, wykorzystujemy i chronimy Twoje dane osobowe zgodnie z RODO.",
+        privacy: "Polityka prywatności Logistiq – jak zbieramy, wykorzystujemy i chronimy Państwa dane osobowe zgodnie z RODO.",
         terms: "Regulamin Logistiq – platforma do zarządzania magazynem i check-inu kierowców.",
-        cookies: "Polityka cookies Logistiq – jak wykorzystujemy pliki cookie, aby zapewnić Ci jak najlepsze doświadczenia.",
+        cookies: "Polityka cookies Logistiq – jak wykorzystujemy pliki cookie, aby zapewnić Państwu jak najlepsze doświadczenia.",
       },
     },
   },
