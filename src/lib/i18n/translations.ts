@@ -9153,7 +9153,7 @@ export const translations = {
       title: "Regulamin",
       lastUpdated: "Ostatnia aktualizacja",
       intro:
-        "Niniejszy regulamin określa zasady korzystania z platformy Logistiq. Uzyskując dostęp do naszych usług lub korzystając z nich, akceptujesz niniejszy regulamin w całości.",
+        "Niniejszy regulamin określa zasady korzystania z platformy Logistiq. Uzyskując dostęp do naszych usług lub korzystając z nich, akceptują Państwo niniejszy regulamin w całości.",
       article1: {
         title: "Artykuł 1 - Definicje",
         content: "Na potrzeby niniejszej umowy poniższe terminy mają następujące znaczenie:",
